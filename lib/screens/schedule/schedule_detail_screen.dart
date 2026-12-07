@@ -1175,8 +1175,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
             _MoreMenuRow(
               icon: Icons.delete_outline_rounded,
               label: '삭제하기',
-              iconColor: const Color(0xFFFF6B6B),
-              labelColor: const Color(0xFFFF6B6B),
+              iconColor: AppColors.primary,
+              labelColor: AppColors.primary,
               iconBg: const Color(0xFFFFEDED),
               onTap: _onDeleteTap,
             ),
@@ -1196,8 +1196,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               _MoreMenuRow(
                 icon: Icons.block_outlined,
                 label: '작성자 차단하기',
-                iconColor: const Color(0xFFFF6B6B),
-                labelColor: const Color(0xFFFF6B6B),
+                iconColor: AppColors.primary,
+                labelColor: AppColors.primary,
                 iconBg: const Color(0xFFFFEDED),
                 onTap: _onBlockScheduleAuthor,
               ),

@@ -6,6 +6,8 @@ import '../../features/group_room/models/group_room_models.dart';
 import '../../features/ledger/models/ledger_models.dart';
 import '../../features/notification/models/notification_models.dart';
 import '../../theme/colors.dart';
+import '../../theme/season.dart';
+import '../../widgets/winter/winter_decor.dart';
 import '../../widgets/notice_banner.dart';
 import '../../widgets/highlight_entry_card.dart';
 import '../../widgets/notification_bell_icon.dart';
@@ -294,6 +296,8 @@ class _HeroBlock extends StatelessWidget {
   static (String, String) _greeting() {
     final h = DateTime.now().hour;
     if (h < 6) return ('늦은 밤이에요', '🌙');
+    if (kWinterSeason && h < 11) return ('포근한 아침이에요', '❄️');
+    if (kWinterSeason && h < 17) return ('따뜻한 겨울 보내요', '🎄');
     if (h < 11) return ('좋은 아침이에요', '☀️');
     if (h < 17) return ('오늘도 반가워요', '👋');
     if (h < 21) return ('오늘 하루 어땠어요', '🌆');
@@ -319,11 +323,7 @@ class _HeroBlock extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [
-                  Color(0xFFFF9A76),
-                  AppColors.primary,
-                  Color(0xFFF9527F),
-                ],
+                colors: AppColors.heroGradient,
                 stops: [0.0, 0.52, 1.0],
               ),
             ),
@@ -343,8 +343,16 @@ class _HeroBlock extends StatelessWidget {
                     bottom: -66,
                     child: _Blob(size: 158, opacity: 0.12),
                   ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: topPad - 2,
+                    child: const StringLights(),
+                  ),
+                  const Positioned.fill(child: SnowFall(count: 34)),
                   Padding(
-                    padding: EdgeInsets.fromLTRB(20, topPad + 10, 20, 26),
+                    // 겨울엔 전구 줄 아래로 상단 버튼을 내린다.
+                    padding: EdgeInsets.fromLTRB(20, topPad + (kWinterSeason ? 28 : 10), 20, 26),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -1032,7 +1040,7 @@ class _LedgerCard extends StatelessWidget {
             gradient: const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF232A38), Color(0xFF141922)],
+              colors: AppColors.inkCardGradient,
             ),
             boxShadow: [
               BoxShadow(
@@ -1827,7 +1835,9 @@ class HomeCreateFab extends StatelessWidget {
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFFFF9A76), Color(0xFFF9527F)],
+            colors: kWinterSeason
+                ? [Color(0xFFE4616A), Color(0xFF9E2740)]
+                : [Color(0xFFFF9A76), Color(0xFFF9527F)],
           ),
           boxShadow: [
             BoxShadow(

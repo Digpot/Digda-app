@@ -583,7 +583,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: _inBattle && !finished
-                        ? const [Color(0xFFFF8A8A), Color(0xFFFF6B6B)]
+                        ? const [Color(0xFFFF8A8A), AppColors.primary]
                         : const [Color(0xFFF3F4F6), Color(0xFFE5E7EB)],
                   ),
                   borderRadius: BorderRadius.circular(28),

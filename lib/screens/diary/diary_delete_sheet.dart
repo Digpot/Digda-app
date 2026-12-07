@@ -26,7 +26,7 @@ class DiaryDeleteSheet extends StatefulWidget {
 }
 
 class _DiaryDeleteSheetState extends State<DiaryDeleteSheet> {
-  static const Color _coral = Color(0xFFFF6B6B);
+  static const Color _coral = AppColors.primary;
   static const Color _coralSoft = Color(0xFFFFE4E4);
   static const Color _ink = Color(0xFF191F28);
   static const Color _sub = Color(0xFF4E5968);
