@@ -184,7 +184,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
             height: 72,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFFF9A9E), Color(0xFFFF6B6B)],
+                colors: [Color(0xFFFF9A9E), AppColors.primary],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),

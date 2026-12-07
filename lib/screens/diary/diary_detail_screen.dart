@@ -26,7 +26,7 @@ class DiaryDetailScreen extends StatefulWidget {
 }
 
 class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
-  static const Color _coral = Color(0xFFFF6B6B);
+  static const Color _coral = AppColors.primary;
   static const Color _coralSoft = Color(0xFFFFEDED);
   static const Color _ink = Color(0xFF191F28);
   static const Color _sub = Color(0xFF4E5968);
@@ -724,7 +724,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
   (Color, Color) _moodPalette(int mood) {
     switch (mood) {
       case 0: // 행복
-        return (const Color(0xFFFFB199), const Color(0xFFFF6B6B));
+        return (const Color(0xFFFFB199), AppColors.primary);
       case 1: // 평온
         return (const Color(0xFF8FDDC5), const Color(0xFF5BA8E0));
       case 2: // 슬픔
@@ -734,7 +734,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
       case 4: // 피곤
         return (const Color(0xFFC3A9E0), const Color(0xFF8E7AB5));
       default:
-        return (const Color(0xFFFFB199), const Color(0xFFFF6B6B));
+        return (const Color(0xFFFFB199), AppColors.primary);
     }
   }
 
@@ -1303,7 +1303,7 @@ class _Avatar extends StatelessWidget {
             fontFamily: 'Inter',
             fontWeight: FontWeight.w700,
             fontSize: size * 0.4,
-            color: const Color(0xFFFF6B6B),
+            color: AppColors.primary,
           ),
         ),
       );
@@ -1333,7 +1333,7 @@ class _ReactionPill extends StatelessWidget {
           color: active ? const Color(0xFFFFEDED) : const Color(0xFFF6F7F9),
           borderRadius: BorderRadius.circular(999),
           border: Border.all(
-            color: active ? const Color(0xFFFF6B6B) : Colors.transparent,
+            color: active ? AppColors.primary : Colors.transparent,
             width: 1.5,
           ),
         ),
@@ -1349,7 +1349,7 @@ class _ReactionPill extends StatelessWidget {
                 fontWeight: FontWeight.w700,
                 fontSize: 12,
                 color: active
-                    ? const Color(0xFFFF6B6B)
+                    ? AppColors.primary
                     : const Color(0xFF4E5968),
               ),
             ),
@@ -1569,7 +1569,7 @@ class _CommentActionSheet extends StatelessWidget {
           const SizedBox(height: 8),
           row(Icons.flag_outlined, '신고하기', 'report'),
           row(Icons.block_outlined, "'$authorName' 님 차단하기", 'block',
-              color: const Color(0xFFFF6B6B)),
+              color: AppColors.primary),
         ],
       ),
     );
@@ -1646,8 +1646,8 @@ class _MoreMenuOverlay extends StatelessWidget {
                       _MoreMenuRow(
                         icon: Icons.delete_outline_rounded,
                         label: '삭제하기',
-                        iconColor: const Color(0xFFFF6B6B),
-                        labelColor: const Color(0xFFFF6B6B),
+                        iconColor: AppColors.primary,
+                        labelColor: AppColors.primary,
                         iconBg: const Color(0xFFFFEDED),
                         onTap: onDelete!,
                       ),
@@ -1661,8 +1661,8 @@ class _MoreMenuOverlay extends StatelessWidget {
                       _MoreMenuRow(
                         icon: Icons.block_outlined,
                         label: '작성자 차단하기',
-                        iconColor: const Color(0xFFFF6B6B),
-                        labelColor: const Color(0xFFFF6B6B),
+                        iconColor: AppColors.primary,
+                        labelColor: AppColors.primary,
                         iconBg: const Color(0xFFFFEDED),
                         onTap: onBlock!,
                       ),

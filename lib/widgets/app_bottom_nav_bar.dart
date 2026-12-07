@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/di.dart';
 import '../theme/colors.dart';
 import 'app_dialog.dart';
+import 'winter/winter_decor.dart';
 
 class AppBottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -34,7 +35,7 @@ class AppBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bottomPadding = MediaQuery.of(context).padding.bottom;
-    return Container(
+    final bar = Container(
       decoration: const BoxDecoration(
         color: AppColors.white,
         border: Border(
@@ -59,6 +60,19 @@ class AppBottomNavBar extends StatelessWidget {
           SizedBox(height: bottomPadding),
         ],
       ),
+    );
+    // 겨울 시즌 — 바 윗면에 눈이 쌓인다. 레이아웃 높이는 바꾸지 않는다.
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        bar,
+        const Positioned(
+          left: 0,
+          right: 0,
+          top: -8,
+          child: SnowDrift(height: 10, color: Color(0xFFE6F0FA)),
+        ),
+      ],
     );
   }
 
