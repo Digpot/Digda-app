@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/colors.dart';
+import 'winter/winter_decor.dart';
 
 class CenterTitleHeader extends StatelessWidget {
   final String title;
@@ -28,16 +29,22 @@ class CenterTitleHeader extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             Center(
-              child: Text(
-                title,
-                style: const TextStyle(
-                  fontFamily: 'Inter',
-                  fontWeight: FontWeight.w700,
-                  fontSize: 17,
-                  height: 1.21,
-                  letterSpacing: 0,
-                  color: AppColors.gray900,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w700,
+                      fontSize: 17,
+                      height: 1.21,
+                      letterSpacing: 0,
+                      color: AppColors.gray900,
+                    ),
+                  ),
+                  const TitleSnowflake(),
+                ],
               ),
             ),
             Positioned(
