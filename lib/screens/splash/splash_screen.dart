@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/di.dart';
-import '../../core/santa_greeting.dart';
+import '../../core/holiday_chime.dart';
 import '../../theme/colors.dart';
 import '../../widgets/winter/winter_decor.dart';
 import '../../theme/text_styles.dart';
@@ -18,7 +18,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    SantaGreeting.playOnce();
+    HolidayChime.playOnce();
     _decideRoute();
   }
 
