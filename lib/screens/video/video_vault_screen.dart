@@ -422,8 +422,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            '파일당 최대 ${quota.maxSizeMb}MB
-남은 개수는 다음 달로 넘어가지 않아요',
+            '파일당 최대 ${quota.maxSizeMb}MB\n남은 개수는 다음 달로 넘어가지 않아요',
             style: TextStyle(fontSize: 11, color: AppColors.white.withValues(alpha: 0.78)),
           ),
         ],
