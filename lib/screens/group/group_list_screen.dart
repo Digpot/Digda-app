@@ -5,6 +5,7 @@ import '../../features/group_room/models/group_room_models.dart';
 import '../../features/invite/models/invite_models.dart';
 import '../../screens/onboarding/code_input_screen.dart';
 import '../../theme/colors.dart';
+import '../../widgets/winter/winter_decor.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/group_list_tile.dart';
 import '../../widgets/invite_code_sheet.dart';
@@ -171,7 +172,8 @@ class _GroupListScreenState extends State<GroupListScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: SafeArea(
+      body: WinterSafeArea(
+        hills: true,
         child: Column(
           children: [
             Padding(

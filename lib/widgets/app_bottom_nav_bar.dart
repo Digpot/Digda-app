@@ -61,7 +61,7 @@ class AppBottomNavBar extends StatelessWidget {
         ],
       ),
     );
-    // 겨울 시즌 — 바 윗면에 눈이 쌓인다. 레이아웃 높이는 바꾸지 않는다.
+    // 겨울 시즌 — 바 윗면에 눈밭이 깔린다. 레이아웃 높이는 바꾸지 않는다.
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -69,8 +69,8 @@ class AppBottomNavBar extends StatelessWidget {
         const Positioned(
           left: 0,
           right: 0,
-          top: -8,
-          child: SnowDrift(height: 10, color: Color(0xFFE6F0FA)),
+          top: -22,
+          child: SnowGround(),
         ),
       ],
     );

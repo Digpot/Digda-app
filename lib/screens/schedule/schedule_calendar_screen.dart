@@ -9,6 +9,7 @@ import '../../features/common/models/common_models.dart';
 import '../../features/membership/models/membership_models.dart';
 import '../../features/schedule/models/schedule_models.dart' as api;
 import '../../theme/colors.dart';
+import '../../widgets/winter/winter_decor.dart';
 import '../../widgets/ad_banner.dart';
 import '../../widgets/app_bottom_nav_bar.dart';
 import '../../widgets/app_dialog.dart';
@@ -1547,7 +1548,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: SafeArea(
+      body: WinterSafeArea(
         child: Column(
           children: [
             // 헤더 - 제목 "우리 약속" + 우측 아이콘
