@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -13,10 +12,14 @@ import '../../theme/colors.dart';
 import '../../widgets/back_header.dart';
 import '../../widgets/report_block_actions.dart';
 import 'video_player_screen.dart';
+import 'video_upload_dialog.dart';
 
 /// 우리 영상 보관함 — 그룹이 한 달에 올릴 수 있는 개수는 모찌 레벨로 정해진다.
 class VideoVaultScreen extends StatefulWidget {
-  const VideoVaultScreen({super.key});
+  const VideoVaultScreen({super.key, this.initialMonth});
+
+  /// 처음 보여줄 달. 없거나 이번 달보다 뒤면 이번 달.
+  final DateTime? initialMonth;
 
   @override
   State<VideoVaultScreen> createState() => _VideoVaultScreenState();
@@ -25,21 +28,26 @@ class VideoVaultScreen extends StatefulWidget {
 class _VideoVaultScreenState extends State<VideoVaultScreen> {
   VideoVault? _vault;
   String? _error;
-  double? _progress;
-  CancelToken? _cancelToken;
+  bool _picking = false;
 
-  bool get _uploading => _progress != null;
+  /// 보고 있는 달(yyyy-MM). null 이면 이번 달.
+  String? _selectedMonth;
+
+  String get _month {
+    final current = _vault!.quota.month;
+    final selected = _selectedMonth;
+    return selected == null || selected.compareTo(current) > 0 ? current : selected;
+  }
+
+  /// 지난달 보관함은 보기만 할 수 있다.
+  bool get _isPastMonth => _month != _vault!.quota.month;
 
   @override
   void initState() {
     super.initState();
+    final initial = widget.initialMonth;
+    if (initial != null) _selectedMonth = _monthKey(initial);
     _load();
-  }
-
-  @override
-  void dispose() {
-    _cancelToken?.cancel();
-    super.dispose();
   }
 
   Future<void> _load() async {
@@ -47,6 +55,11 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
     if (groupId == null) {
       setState(() => _error = '그룹방 정보를 불러올 수 없어요');
       return;
+    }
+    try {
+      await Di.videoRepository.recoverInterrupted();
+    } catch (_) {
+      // 정리에 실패해도 목록은 보여준다.
     }
     try {
       final vault = await Di.videoRepository.list(groupId);
@@ -68,52 +81,56 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
   Future<void> _pickAndUpload() async {
     final groupId = Di.activeGroup.groupRoomId;
     final quota = _vault?.quota;
-    if (groupId == null || quota == null || _uploading) return;
+    if (groupId == null || quota == null || _picking || _isPastMonth) return;
     if (quota.isFull) {
       _toast('이번 달에는 더 올릴 수 없어요 (${quota.limit}개)');
       return;
     }
 
-    final picked = await ImagePicker().pickVideo(source: ImageSource.gallery);
-    if (picked == null || !mounted) return;
-
-    final contentType = videoContentTypeOf(picked.path);
-    if (contentType == null) {
-      _toast('MP4 또는 MOV 영상만 올릴 수 있어요');
-      return;
-    }
-    final file = File(picked.path);
-    final size = await file.length();
-    if (size > quota.maxSizeBytes) {
-      _toast('영상은 ${quota.maxSizeMb}MB 이하만 올릴 수 있어요');
-      return;
-    }
-    final title = await _askTitle(size);
-    if (title == null || !mounted) return;
-
-    final cancelToken = CancelToken();
-    _cancelToken = cancelToken;
-    setState(() => _progress = 0);
+    _picking = true;
     try {
-      await Di.videoRepository.upload(
-        groupId,
-        file: file,
-        title: title,
-        contentType: contentType,
-        cancelToken: cancelToken,
-        onProgress: (p) {
-          if (mounted) setState(() => _progress = p);
-        },
+      final picked = await ImagePicker().pickVideo(source: ImageSource.gallery);
+      if (picked == null || !mounted) return;
+
+      final contentType = videoContentTypeOf(picked.path);
+      if (contentType == null) {
+        _toast('MP4 또는 MOV 영상만 올릴 수 있어요');
+        return;
+      }
+      final file = File(picked.path);
+      final size = await file.length();
+      if (size > quota.maxSizeBytes) {
+        _toast('영상은 ${quota.maxSizeMb}MB 이하만 올릴 수 있어요');
+        return;
+      }
+      final title = await _askTitle(size);
+      if (title == null || !mounted) return;
+
+      final result = await showVideoUploadDialog(
+        context,
+        upload: (cancelToken, onProgress) => Di.videoRepository.upload(
+          groupId,
+          file: file,
+          title: title,
+          contentType: contentType,
+          cancelToken: cancelToken,
+          onProgress: onProgress,
+        ),
       );
-      _toast('영상을 올렸어요');
+      if (!mounted) return;
+      _toast(switch (result) {
+        VideoUploadDone() => '영상을 올렸어요',
+        VideoUploadCancelled() => '업로드를 취소했어요',
+        VideoUploadFailed(:final error) =>
+          errorMessageOf(error, fallback: '업로드에 실패했어요. 다시 시도해주세요'),
+        null => '업로드가 중단됐어요',
+      });
+      await _load();
     } catch (e) {
-      _toast(cancelToken.isCancelled
-          ? '업로드를 취소했어요'
-          : errorMessageOf(e, fallback: '업로드에 실패했어요. 다시 시도해주세요'));
+      _toast(errorMessageOf(e, fallback: '영상을 불러오지 못했어요'));
+    } finally {
+      _picking = false;
     }
-    if (!mounted) return;
-    setState(() => _progress = null);
-    await _load();
   }
 
   Future<String?> _askTitle(int size) {
@@ -132,7 +149,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
               decoration: const InputDecoration(hintText: '제목 (선택)'),
             ),
             const Text(
-              '용량이 크면 Wi-Fi 를 권장해요. 올리는 동안 앱을 닫지 마세요.',
+              '용량이 크면 Wi-Fi 를 권장해요. 다 올라갈 때까지 다른 화면은 쓸 수 없어요.',
               style: TextStyle(fontSize: 12, color: AppColors.gray500),
             ),
           ],
@@ -178,7 +195,10 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
     if (groupId == null) return;
     switch (action) {
       case 'delete':
-        if (!await _confirm('이 영상을 삭제할까요? 되돌릴 수 없어요.', '삭제')) return;
+        final message = video.uploadMonth == _vault?.quota.month
+            ? '이 영상을 삭제할까요? 되돌릴 수 없어요.'
+            : '지난달 영상은 삭제하면 다시 올릴 수 없어요. 삭제할까요?';
+        if (!await _confirm(message, '삭제')) return;
         try {
           await Di.videoRepository.delete(groupId, video.id);
         } catch (e) {
@@ -208,43 +228,31 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
 
   static String _sizeText(int bytes) => '${(bytes / (1024 * 1024)).toStringAsFixed(1)}MB';
 
+  static String _monthKey(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}';
+
+  static DateTime _monthDate(String key) => DateTime.parse('$key-01');
+
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: !_uploading,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (didPop || !_uploading) return;
-        if (await _confirm('업로드를 취소하고 나갈까요?', '나가기') && context.mounted) {
-          _cancelToken?.cancel();
-          setState(() => _progress = null);
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (context.mounted) Navigator.of(context).pop();
-          });
-        }
-      },
-      child: Scaffold(
-        backgroundColor: AppColors.white,
-        body: SafeArea(
-          child: Column(
-            children: [
-              BackHeader(
-                title: '우리 영상 보관함',
-                onBack: () => Navigator.of(context).maybePop(),
-              ),
-              Expanded(child: _buildBody()),
-            ],
-          ),
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: SafeArea(
+        child: Column(
+          children: [
+            const BackHeader(title: '우리 영상 보관함'),
+            Expanded(child: _buildBody()),
+          ],
         ),
-        floatingActionButton: _vault == null || _uploading
-            ? null
-            : FloatingActionButton.extended(
-                onPressed: _pickAndUpload,
-                backgroundColor: _vault!.quota.isFull ? AppColors.gray400 : AppColors.primary,
-                foregroundColor: AppColors.white,
-                icon: const Icon(Icons.video_call_outlined),
-                label: const Text('영상 올리기'),
-              ),
       ),
+      floatingActionButton: _vault == null || _isPastMonth
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: _pickAndUpload,
+              backgroundColor: _vault!.quota.isFull ? AppColors.gray400 : AppColors.primary,
+              foregroundColor: AppColors.white,
+              icon: const Icon(Icons.video_call_outlined),
+              label: const Text('영상 올리기'),
+            ),
     );
   }
 
@@ -264,6 +272,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
         ),
       );
     }
+    final videos = vault.videos.where((v) => v.uploadMonth == _month).toList();
     return RefreshIndicator(
       onRefresh: _load,
       color: AppColors.primary,
@@ -271,18 +280,18 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
         children: [
-          _buildQuota(vault.quota),
-          if (_uploading) _buildProgress(),
-          if (vault.videos.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 56),
+          _buildMonthSwitcher(vault),
+          _isPastMonth ? _buildPastNotice(videos.length) : _buildQuota(vault.quota),
+          if (videos.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 56),
               child: Text(
-                '아직 영상이 없어요\n함께한 순간을 남겨보세요',
+                _isPastMonth ? '이 달에 남긴 영상이 없어요' : '이번 달 영상이 아직 없어요\n함께한 순간을 남겨보세요',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: AppColors.gray500, height: 1.6),
+                style: const TextStyle(color: AppColors.gray500, height: 1.6),
               ),
             ),
-          ...vault.videos.map(_buildItem),
+          ...videos.map(_buildItem),
         ],
       ),
     );
@@ -293,6 +302,71 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0xFFFFD2C8)),
       );
+
+  Widget _buildMonthSwitcher(VideoVault vault) {
+    final month = _month;
+    final date = _monthDate(month);
+    final hasOlder = vault.videos.any((v) => v.uploadMonth.compareTo(month) < 0);
+
+    void move(int delta) => setState(
+          () => _selectedMonth = _monthKey(DateTime(date.year, date.month + delta)),
+        );
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          IconButton(
+            tooltip: '이전 달',
+            onPressed: hasOlder ? () => move(-1) : null,
+            icon: const Icon(Icons.chevron_left),
+          ),
+          Text(
+            '${date.year}년 ${date.month}월',
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: AppColors.gray900),
+          ),
+          IconButton(
+            tooltip: '다음 달',
+            onPressed: _isPastMonth ? () => move(1) : null,
+            icon: const Icon(Icons.chevron_right),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPastNotice(int count) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppColors.gray100,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.lock_outline, size: 18, color: AppColors.gray500),
+              const SizedBox(width: 6),
+              Text(
+                '${_monthDate(_month).month}월 영상 $count개',
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: AppColors.gray900),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            '지난달에는 더 올릴 수 없어요.\n영상은 계속 볼 수 있어요.',
+            style: TextStyle(fontSize: 12, color: AppColors.gray500),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _buildQuota(VideoQuota quota) {
     return Container(
@@ -323,28 +397,10 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
             ].join(' · '),
             style: const TextStyle(fontSize: 12, color: AppColors.gray500),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildProgress() {
-    final progress = _progress!.clamp(0, 1).toDouble();
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.fromLTRB(18, 10, 8, 14),
-      decoration: _cardDecoration,
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Expanded(child: Text('올리는 중 ${(progress * 100).floor()}%')),
-              TextButton(onPressed: () => _cancelToken?.cancel(), child: const Text('취소')),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 10),
-            child: LinearProgressIndicator(value: progress, color: AppColors.primary),
+          const SizedBox(height: 4),
+          const Text(
+            '남은 개수는 다음 달로 넘어가지 않아요',
+            style: TextStyle(fontSize: 12, color: AppColors.gray500),
           ),
         ],
       ),

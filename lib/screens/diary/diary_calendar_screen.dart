@@ -933,7 +933,9 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
       child: GestureDetector(
         onTap: () {
           Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => const VideoVaultScreen()),
+            MaterialPageRoute(
+              builder: (_) => VideoVaultScreen(initialMonth: _focusedDay),
+            ),
           );
         },
         child: Container(

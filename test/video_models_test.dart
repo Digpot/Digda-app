@@ -10,13 +10,14 @@ void main() {
 
   test('서버 응답을 읽는다', () {
     final vault = VideoVault.fromJson({
-      'quota': {'used': 2, 'limit': 2, 'mochiLevel': 7, 'maxSizeBytes': 524288000, 'nextLevel': 10, 'nextLimit': 3},
+      'quota': {'used': 2, 'limit': 2, 'mochiLevel': 7, 'maxSizeBytes': 524288000, 'month': '2026-12', 'nextLevel': 10, 'nextLimit': 3},
       'videos': [
         {
           'videoId': 1,
           'title': '',
           'sizeBytes': 412090368,
           'createdAt': '2026-12-07T22:00:00.123456',
+          'uploadMonth': '2026-12',
           'uploaderId': 'u',
           'uploaderName': null,
           'mine': true,
