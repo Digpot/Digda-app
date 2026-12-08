@@ -7,6 +7,7 @@ import '../../features/character/widgets/mochi_character_view.dart';
 import '../../features/diary/models/diary_models.dart';
 import '../../theme/colors.dart';
 import '../map/korea_map_screen.dart';
+import '../../widgets/winter/winter_decor.dart';
 import '../../widgets/ad_banner.dart';
 import '../../widgets/app_bottom_nav_bar.dart';
 import '../../widgets/app_dialog.dart';
@@ -146,7 +147,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: SafeArea(
+      body: WinterSafeArea(
         child: Column(
           children: [
             _buildHeader(),
