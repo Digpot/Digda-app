@@ -38,15 +38,6 @@ class AuthRepository {
     await _api.post<void>('/auth/terms', body: agreement.toJson());
   }
 
-  /// 1-3. 약관 본문 조회.
-  Future<TermsDocument> fetchTerms(TermsType type) async {
-    final res = await _api.get<Map<String, dynamic>>(
-      '/auth/terms/${type.path}',
-      options: Options(extra: {'skipAuth': true}),
-    );
-    return TermsDocument.fromJson(res.data!);
-  }
-
   /// 1-5. 로그아웃 + 로컬 토큰 정리.
   Future<void> signOut({SocialProvider? provider}) async {
     try {
@@ -68,57 +59,3 @@ class AuthRepository {
   }
 }
 
-enum TermsType {
-  termsOfService,
-  privacyPolicy,
-  marketing;
-
-  String get path {
-    switch (this) {
-      case TermsType.termsOfService:
-        return 'terms-of-service';
-      case TermsType.privacyPolicy:
-        return 'privacy-policy';
-      case TermsType.marketing:
-        return 'marketing';
-    }
-  }
-
-  static TermsType fromKey(String key) {
-    switch (key) {
-      case 'terms':
-      case 'terms-of-service':
-        return TermsType.termsOfService;
-      case 'privacy':
-      case 'privacy-policy':
-        return TermsType.privacyPolicy;
-      case 'marketing':
-        return TermsType.marketing;
-      default:
-        return TermsType.termsOfService;
-    }
-  }
-}
-
-class TermsDocument {
-  TermsDocument({
-    required this.title,
-    required this.content,
-    required this.version,
-    required this.updatedAt,
-  });
-
-  final String title;
-  final String content;
-  final String version;
-  final String updatedAt;
-
-  factory TermsDocument.fromJson(Map<String, dynamic> json) {
-    return TermsDocument(
-      title: json['title'] as String? ?? '',
-      content: json['content'] as String? ?? '',
-      version: json['version'] as String? ?? '',
-      updatedAt: json['updatedAt'] as String? ?? '',
-    );
-  }
-}

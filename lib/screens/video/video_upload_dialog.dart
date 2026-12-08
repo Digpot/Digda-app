@@ -106,30 +106,38 @@ class _VideoUploadDialogState extends State<_VideoUploadDialog> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.cloud_upload_outlined, size: 40, color: AppColors.primary),
-              const SizedBox(height: 12),
+              SizedBox(
+                width: 132,
+                height: 132,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CircularProgressIndicator(
+                      value: finishing || cancelling ? null : _progress,
+                      strokeWidth: 10,
+                      strokeCap: StrokeCap.round,
+                      color: AppColors.primary,
+                      backgroundColor: AppColors.gray50,
+                    ),
+                    Center(
+                      child: Text(
+                        '${(_progress * 100).floor()}%',
+                        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 28, color: AppColors.gray900),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 22),
               Text(
                 cancelling
                     ? '취소하는 중'
                     : finishing
                         ? '거의 다 됐어요'
                         : '영상을 올리는 중',
-                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17, color: AppColors.gray900),
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18, color: AppColors.gray900),
               ),
-              const SizedBox(height: 16),
-              Text(
-                '${(_progress * 100).floor()}%',
-                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 30, color: AppColors.primary),
-              ),
-              const SizedBox(height: 10),
-              LinearProgressIndicator(
-                value: finishing || cancelling ? null : _progress,
-                color: AppColors.primary,
-                backgroundColor: const Color(0xFFFFF1EE),
-                minHeight: 10,
-                borderRadius: BorderRadius.circular(5),
-              ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 8),
               const Text(
                 '화면을 벗어나지 말고 기다려 주세요.\n앱을 끄면 업로드가 취소돼요.',
                 textAlign: TextAlign.center,
@@ -137,6 +145,7 @@ class _VideoUploadDialogState extends State<_VideoUploadDialog> {
               ),
               const SizedBox(height: 4),
               TextButton(
+                style: TextButton.styleFrom(foregroundColor: AppColors.gray600),
                 onPressed: finishing || cancelling ? null : () => setState(_cancelToken.cancel),
                 child: const Text('업로드 취소'),
               ),

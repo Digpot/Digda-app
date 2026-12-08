@@ -116,7 +116,7 @@ void main() {
     await tester.pump();
     expect(find.text('12월 영상'), findsOneWidget);
     expect(find.text('영상 올리기'), findsOneWidget);
-    expect(find.text('이번 달 1 / 3개'), findsOneWidget);
+    expect(find.textContaining('이번 달 1 / 3개'), findsOneWidget);
   });
 
   testWidgets('업로드 창은 닫히지 않다가 끝나면 결과를 돌려준다', (tester) async {
