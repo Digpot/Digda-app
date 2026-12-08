@@ -18,7 +18,8 @@ class SnowFall extends StatefulWidget {
   State<SnowFall> createState() => _SnowFallState();
 }
 
-class _SnowFallState extends State<SnowFall> with SingleTickerProviderStateMixin {
+class _SnowFallState extends State<SnowFall>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller =
       AnimationController(vsync: this, duration: const Duration(seconds: 14));
 
@@ -55,7 +56,8 @@ class _SnowFallState extends State<SnowFall> with SingleTickerProviderStateMixin
 }
 
 class _SnowPainter extends CustomPainter {
-  _SnowPainter(this.progress, this.count, this.color) : super(repaint: progress);
+  _SnowPainter(this.progress, this.count, this.color)
+      : super(repaint: progress);
 
   final Animation<double> progress;
   final int count;
@@ -71,15 +73,34 @@ class _SnowPainter extends CustomPainter {
       final radius = 1.2 + random.nextDouble() * 2.4;
       // 속도를 정수 배로 둬야 반복 지점에서 튀지 않는다.
       final speed = 1 + random.nextInt(2);
-      final y = ((start + progress.value * speed) % 1.0) * (size.height + 12) - 6;
+      final y =
+          ((start + progress.value * speed) % 1.0) * (size.height + 12) - 6;
       final sway = math.sin((progress.value * speed + start) * math.pi * 4) * 7;
       paint.color = color.withValues(alpha: 0.45 + random.nextDouble() * 0.45);
-      canvas.drawCircle(Offset(x + sway, y), radius, paint);
+      if (i % 5 == 0) {
+        _flake(canvas, Offset(x + sway, y), radius * 2.1, paint.color);
+      } else {
+        canvas.drawCircle(Offset(x + sway, y), radius, paint);
+      }
+    }
+  }
+
+  /// 여섯 갈래 눈 결정.
+  void _flake(Canvas canvas, Offset center, double arm, Color color) {
+    final stroke = Paint()
+      ..color = color
+      ..strokeWidth = 1.2
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 3; i++) {
+      final angle = i * math.pi / 3;
+      final d = Offset(math.cos(angle), math.sin(angle)) * arm;
+      canvas.drawLine(center - d, center + d, stroke);
     }
   }
 
   @override
-  bool shouldRepaint(_SnowPainter old) => old.count != count || old.color != color;
+  bool shouldRepaint(_SnowPainter old) =>
+      old.count != count || old.color != color;
 }
 
 /// 늘어진 전선에 달린 색전구 한 줄.
@@ -92,13 +113,19 @@ class StringLights extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!kWinterSeason) return const SizedBox.shrink();
     return IgnorePointer(
-      child: CustomPaint(size: Size(double.infinity, height), painter: _LightsPainter()),
+      child: CustomPaint(
+          size: Size(double.infinity, height), painter: _LightsPainter()),
     );
   }
 }
 
 class _LightsPainter extends CustomPainter {
-  static const _bulbs = [Color(0xFFFFD166), Color(0xFFFF6B6B), Color(0xFF5FD39A), Color(0xFF7FC4FF)];
+  static const _bulbs = [
+    Color(0xFFFFD166),
+    Color(0xFFFF6B6B),
+    Color(0xFF5FD39A),
+    Color(0xFF7FC4FF)
+  ];
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -121,10 +148,13 @@ class _LightsPainter extends CustomPainter {
         final y = 2 + 2 * (1 - t) * t * sag;
         final center = Offset(x + span * t, y + 6);
         final color = _bulbs[index++ % _bulbs.length];
-        canvas.drawCircle(center, 7, Paint()..color = color.withValues(alpha: 0.22));
-        canvas.drawOval(Rect.fromCenter(center: center, width: 6, height: 8.5), Paint()..color = color);
+        canvas.drawCircle(
+            center, 7, Paint()..color = color.withValues(alpha: 0.22));
+        canvas.drawOval(Rect.fromCenter(center: center, width: 6, height: 8.5),
+            Paint()..color = color);
         canvas.drawRect(
-          Rect.fromCenter(center: center.translate(0, -5), width: 3.5, height: 2.5),
+          Rect.fromCenter(
+              center: center.translate(0, -5), width: 3.5, height: 2.5),
           Paint()..color = const Color(0xFF2E5E4A),
         );
       }
@@ -146,7 +176,8 @@ class SnowDrift extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!kWinterSeason) return const SizedBox.shrink();
     return IgnorePointer(
-      child: CustomPaint(size: Size(double.infinity, height), painter: _DriftPainter(color)),
+      child: CustomPaint(
+          size: Size(double.infinity, height), painter: _DriftPainter(color)),
     );
   }
 }
@@ -165,7 +196,8 @@ class _DriftPainter extends CustomPainter {
     while (x < size.width) {
       final width = 34 + random.nextDouble() * 44;
       final crest = size.height * (random.nextDouble() * 0.5 - 0.25);
-      path.quadraticBezierTo(x + width / 2, crest, x + width, size.height * 0.55);
+      path.quadraticBezierTo(
+          x + width / 2, crest, x + width, size.height * 0.55);
       x += width;
     }
     path.lineTo(x, size.height);
@@ -187,7 +219,8 @@ class WinterHills extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!kWinterSeason) return const SizedBox.shrink();
     return IgnorePointer(
-      child: CustomPaint(size: Size(double.infinity, height), painter: _HillsPainter()),
+      child: CustomPaint(
+          size: Size(double.infinity, height), painter: _HillsPainter()),
     );
   }
 }
@@ -206,10 +239,14 @@ class _HillsPainter extends CustomPainter {
       ..close();
     canvas.drawPath(back, Paint()..color = const Color(0xFFE4EEF7));
 
-    _tree(canvas, Offset(w * 0.08, h * 0.72), h * 0.42, const Color(0xFF2F6B52));
-    _tree(canvas, Offset(w * 0.17, h * 0.76), h * 0.30, const Color(0xFF47876A));
-    _tree(canvas, Offset(w * 0.90, h * 0.70), h * 0.46, const Color(0xFF2F6B52));
-    _tree(canvas, Offset(w * 0.80, h * 0.76), h * 0.28, const Color(0xFF47876A));
+    _tree(
+        canvas, Offset(w * 0.08, h * 0.72), h * 0.42, const Color(0xFF2F6B52));
+    _tree(
+        canvas, Offset(w * 0.17, h * 0.76), h * 0.30, const Color(0xFF47876A));
+    _tree(
+        canvas, Offset(w * 0.90, h * 0.70), h * 0.46, const Color(0xFF2F6B52));
+    _tree(
+        canvas, Offset(w * 0.80, h * 0.76), h * 0.28, const Color(0xFF47876A));
 
     final front = Path()
       ..moveTo(0, h * 0.70)
@@ -236,7 +273,8 @@ class _HillsPainter extends CustomPainter {
       );
     }
     canvas.drawRect(
-      Rect.fromLTWH(base.dx - height * 0.035, base.dy - height * 0.12, height * 0.07, height * 0.14),
+      Rect.fromLTWH(base.dx - height * 0.035, base.dy - height * 0.12,
+          height * 0.07, height * 0.14),
       Paint()..color = const Color(0xFF7A5543),
     );
   }
@@ -259,4 +297,208 @@ class TitleSnowflake extends StatelessWidget {
       child: Icon(Icons.ac_unit_rounded, size: 15, color: color),
     );
   }
+}
+
+/// 화면 본문 위에 전구 줄과 옅은 눈을 두른 [SafeArea].
+/// [hills] 를 켜면 바닥에 설원이 깔린다. 비어 있는 자리가 많은 화면에 쓴다.
+class WinterSafeArea extends StatelessWidget {
+  const WinterSafeArea({super.key, required this.child, this.hills = false});
+
+  final Widget child;
+  final bool hills;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!kWinterSeason) return SafeArea(child: child);
+    return SafeArea(
+      child: Stack(
+        children: [
+          if (hills)
+            const Positioned(
+                left: 0, right: 0, bottom: 0, child: WinterHills(height: 170)),
+          Column(
+            children: [
+              const StringLights(height: 22),
+              Expanded(child: child),
+            ],
+          ),
+          const Positioned.fill(
+              child: SnowFall(count: 24, color: Color(0xFF9CC4E8))),
+        ],
+      ),
+    );
+  }
+}
+
+/// 산타 모자. 카드나 버튼 모서리에 걸쳐 씌운다.
+class SantaHat extends StatelessWidget {
+  const SantaHat({super.key, this.size = 30, this.angle = -0.35});
+
+  final double size;
+  final double angle;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!kWinterSeason) return const SizedBox.shrink();
+    return IgnorePointer(
+      child: Transform.rotate(
+        angle: angle,
+        child: CustomPaint(size: Size.square(size), painter: _HatPainter()),
+      ),
+    );
+  }
+}
+
+class _HatPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final cone = Path()
+      ..moveTo(w * 0.12, h * 0.74)
+      ..quadraticBezierTo(w * 0.28, h * 0.08, w * 0.62, h * 0.14)
+      ..quadraticBezierTo(w * 0.90, h * 0.20, w * 0.94, h * 0.52)
+      ..quadraticBezierTo(w * 0.78, h * 0.36, w * 0.74, h * 0.74)
+      ..close();
+    canvas.drawPath(cone, Paint()..color = const Color(0xFFD7263D));
+    final white = Paint()..color = const Color(0xFFFFF7EC);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(w * 0.04, h * 0.68, w * 0.80, h * 0.22),
+        Radius.circular(h * 0.11),
+      ),
+      white,
+    );
+    canvas.drawCircle(Offset(w * 0.92, h * 0.56), w * 0.12, white);
+  }
+
+  @override
+  bool shouldRepaint(_HatPainter old) => false;
+}
+
+/// 12월 25일까지 남은 날. 그 밖의 날에는 보이지 않는다.
+class ChristmasBadge extends StatelessWidget {
+  const ChristmasBadge({super.key, this.today});
+
+  /// 테스트에서 날짜를 고정할 때만 넣는다.
+  final DateTime? today;
+
+  @override
+  Widget build(BuildContext context) {
+    final now = today ?? DateTime.now();
+    if (!kWinterSeason || now.month != 12 || now.day > 25) {
+      return const SizedBox.shrink();
+    }
+    final left = 25 - now.day;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1F5240),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFFFD166), width: 1.2),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.park_rounded, size: 16, color: Color(0xFF9BE3B5)),
+          const SizedBox(width: 6),
+          Text(
+            left == 0 ? '메리 크리스마스!' : '크리스마스 D-$left',
+            style: const TextStyle(
+              fontFamily: 'Inter',
+              fontWeight: FontWeight.w700,
+              fontSize: 12,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 하단 바 윗면의 눈밭 — 작은 전나무와 눈사람이 서 있다.
+class SnowGround extends StatelessWidget {
+  const SnowGround({super.key, this.height = 28});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!kWinterSeason) return const SizedBox.shrink();
+    return IgnorePointer(
+      child: CustomPaint(
+          size: Size(double.infinity, height), painter: _GroundPainter()),
+    );
+  }
+}
+
+class _GroundPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    _tree(canvas, Offset(w * 0.05, h * 0.82), h * 0.82);
+    _tree(canvas, Offset(w * 0.11, h * 0.84), h * 0.54);
+    _tree(canvas, Offset(w * 0.95, h * 0.82), h * 0.70);
+    _snowman(canvas, Offset(w * 0.375, h * 0.76), h * 0.28);
+
+    final snow = Path()
+      ..moveTo(0, h)
+      ..lineTo(0, h * 0.74);
+    const waves = 6;
+    for (var i = 0; i < waves; i++) {
+      final from = w * i / waves;
+      snow.quadraticBezierTo(from + w / waves / 2, h * (i.isEven ? 0.52 : 0.64),
+          from + w / waves, h * 0.74);
+    }
+    snow
+      ..lineTo(w, h)
+      ..close();
+    canvas.drawPath(snow, Paint()..color = const Color(0xFFE6F0FA));
+  }
+
+  void _tree(Canvas canvas, Offset base, double height) {
+    final green = Paint()..color = const Color(0xFF2F6B52);
+    for (var i = 0; i < 3; i++) {
+      final top = base.dy - height + i * height * 0.22;
+      final half = height * (0.18 + i * 0.08);
+      canvas.drawPath(
+        Path()
+          ..moveTo(base.dx, top)
+          ..lineTo(base.dx + half, top + height * 0.46)
+          ..lineTo(base.dx - half, top + height * 0.46)
+          ..close(),
+        green,
+      );
+    }
+    canvas.drawCircle(Offset(base.dx, base.dy - height), height * 0.09,
+        Paint()..color = const Color(0xFFFFD166));
+  }
+
+  void _snowman(Canvas canvas, Offset base, double r) {
+    final body = Paint()..color = Colors.white;
+    final edge = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..color = const Color(0xFFB9D2E8);
+    final head = base.translate(0, -r * 1.55);
+    for (final (center, radius) in [(base, r), (head, r * 0.72)]) {
+      canvas.drawCircle(center, radius, body);
+      canvas.drawCircle(center, radius, edge);
+    }
+    final eye = Paint()..color = const Color(0xFF3A2A2E);
+    canvas.drawCircle(head.translate(-r * 0.24, -r * 0.1), 0.9, eye);
+    canvas.drawCircle(head.translate(r * 0.24, -r * 0.1), 0.9, eye);
+    canvas.drawRect(
+      Rect.fromCenter(
+          center: base.translate(0, -r * 0.88),
+          width: r * 1.2,
+          height: r * 0.28),
+      Paint()..color = const Color(0xFFD7263D),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GroundPainter old) => false;
 }

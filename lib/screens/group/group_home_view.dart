@@ -359,6 +359,7 @@ class _HeroBlock extends StatelessWidget {
                         // 상단 바 — 벨/설정. 밝은 배경 위 흰 아이콘이라 원형 글래스로 감싼다.
                         Row(
                           children: [
+                            const ChristmasBadge(),
                             const Spacer(),
                             const _GlassIconSlot(
                               child: NotificationBellIcon(color: Colors.white),
@@ -399,12 +400,18 @@ class _HeroBlock extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 18),
-                        _GroupPanel(
-                          group: group,
-                          blockedUserIds: blockedUserIds,
-                          avatarColors: avatarColors,
-                          onSwitch: onSwitchGroup,
-                          onMembers: onMembers,
+                        Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            _GroupPanel(
+                              group: group,
+                              blockedUserIds: blockedUserIds,
+                              avatarColors: avatarColors,
+                              onSwitch: onSwitchGroup,
+                              onMembers: onMembers,
+                            ),
+                            const Positioned(left: -10, top: -18, child: SantaHat(size: 38)),
+                          ],
                         ),
                         const SizedBox(height: 12),
                         _StatRow(
@@ -1827,7 +1834,18 @@ class HomeCreateFab extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          _circle(),
+          const Positioned(left: -6, top: -12, child: SantaHat()),
+        ],
+      ),
+    );
+  }
+
+  Widget _circle() {
+    return Container(
         width: 58,
         height: 58,
         decoration: BoxDecoration(
@@ -1848,7 +1866,6 @@ class HomeCreateFab extends StatelessWidget {
           ],
         ),
         child: const Icon(Icons.add_rounded, size: 30, color: Colors.white),
-      ),
     );
   }
 }
