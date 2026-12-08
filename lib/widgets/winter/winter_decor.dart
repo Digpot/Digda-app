@@ -441,7 +441,7 @@ class _GroundPainter extends CustomPainter {
     _tree(canvas, Offset(w * 0.05, h * 0.82), h * 0.82);
     _tree(canvas, Offset(w * 0.11, h * 0.84), h * 0.54);
     _tree(canvas, Offset(w * 0.95, h * 0.82), h * 0.70);
-    _snowman(canvas, Offset(w * 0.375, h * 0.80), h * 0.20);
+    _snowman(canvas, Offset(w * 0.375, h * 0.76), h * 0.28);
 
     final snow = Path()
       ..moveTo(0, h)
