@@ -124,7 +124,7 @@ class _GroupGameListScreenState extends State<GroupGameListScreen> {
                         gradient: const LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [Color(0xFFFF8A5B), Color(0xFFFF6B6B)],
+                          colors: [Color(0xFFFF8A5B), AppColors.primary],
                         ),
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
@@ -250,7 +250,7 @@ class _GroupGameListScreenState extends State<GroupGameListScreen> {
                       title: '탭배틀',
                       subtitle: '15초 동안 각자 폰에서 연타 대결! 더 많이 탭하면 승리',
                       players: '2인 · 온라인',
-                      gradient: const [Color(0xFFFF6B6B), Color(0xFFB794F6)],
+                      gradient: const [AppColors.primary, Color(0xFFB794F6)],
                       onTap: () => _push(const TapBattleInviteScreen()),
                     ),
                     const SizedBox(height: 12),

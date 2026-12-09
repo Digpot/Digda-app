@@ -42,7 +42,7 @@ class DiaryFormScreen extends StatefulWidget {
 }
 
 class _DiaryFormScreenState extends State<DiaryFormScreen> {
-  static const Color _coral = Color(0xFFFF6B6B);
+  static const Color _coral = AppColors.primary;
   static const Color _coralSoft = Color(0xFFFFEDED);
   static const Color _ink = Color(0xFF191F28);
   static const Color _sub = Color(0xFF4E5968);
@@ -1263,7 +1263,7 @@ class _LocationSearchSheet extends StatefulWidget {
 }
 
 class _LocationSearchSheetState extends State<_LocationSearchSheet> {
-  static const Color _coral = Color(0xFFFF6B6B);
+  static const Color _coral = AppColors.primary;
   static const Color _ink = Color(0xFF191F28);
   static const Color _muted = Color(0xFF8B95A1);
   static const Color _line = Color(0xFFF2F4F6);

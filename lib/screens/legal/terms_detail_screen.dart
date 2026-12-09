@@ -1,126 +1,66 @@
 import 'package:flutter/material.dart';
-import '../../core/di.dart';
-import '../../features/auth/data/auth_repository.dart';
 import '../../theme/colors.dart';
 
-class TermsDetailScreen extends StatefulWidget {
+class TermsDetailScreen extends StatelessWidget {
   const TermsDetailScreen({super.key, this.type = 'terms'});
 
   final String type;
 
-  @override
-  State<TermsDetailScreen> createState() => _TermsDetailScreenState();
-}
-
-class _TermsDetailScreenState extends State<TermsDetailScreen> {
-  late Future<TermsDocument> _future;
-
-  @override
-  void initState() {
-    super.initState();
-    _future = _load();
-  }
-
-  Future<TermsDocument> _load() async {
-    final type = TermsType.fromKey(widget.type);
-    try {
-      return await Di.authRepository.fetchTerms(type);
-    } catch (_) {
-      // 네트워크 실패 시 임베디드 텍스트로 폴백.
-      return TermsDocument(
-        title: _fallbackTitle,
-        content: _fallbackContent,
-        version: 'local',
-        updatedAt: '',
-      );
-    }
-  }
-
-  String get _fallbackTitle {
-    switch (widget.type) {
-      case 'privacy':
-      case 'privacy-policy':
-        return '개인정보처리방침';
-      case 'marketing':
-        return '마케팅 정보 수신 동의';
-      default:
-        return '이용약관';
-    }
-  }
-
-  String get _fallbackContent {
-    switch (widget.type) {
-      case 'privacy':
-      case 'privacy-policy':
-        return _privacyPolicy;
-      case 'marketing':
-        return _marketingTerms;
-      default:
-        return _termsOfService;
-    }
-  }
+  (String, String) get _document => switch (type) {
+        'privacy' || 'privacy-policy' => ('개인정보처리방침', _privacyPolicy),
+        'marketing' => ('마케팅 정보 수신 동의', _marketingTerms),
+        _ => ('이용약관', _termsOfService),
+      };
 
   @override
   Widget build(BuildContext context) {
+    final (title, body) = _document;
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
-        child: FutureBuilder<TermsDocument>(
-          future: _future,
-          builder: (context, snap) {
-            final title = snap.data?.title.isNotEmpty == true
-                ? snap.data!.title
-                : _fallbackTitle;
-            final body = snap.connectionState == ConnectionState.waiting
-                ? null
-                : snap.data?.content ?? _fallbackContent;
-            return Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-                  child: Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.of(context).pop(),
-                        child: const Icon(
-                          Icons.arrow_back_ios,
-                          size: 14,
-                          color: AppColors.gray900,
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Text(
-                        title,
-                        style: const TextStyle(
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w700,
-                          fontSize: 20,
-                          color: AppColors.gray900,
-                        ),
-                      ),
-                    ],
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () => Navigator.of(context).pop(),
+                    child: const Icon(
+                      Icons.arrow_back_ios,
+                      size: 14,
+                      color: AppColors.gray900,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontFamily: 'Inter',
+                      fontWeight: FontWeight.w700,
+                      fontSize: 20,
+                      color: AppColors.gray900,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  body,
+                  style: const TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    height: 1.8,
+                    color: AppColors.gray700,
                   ),
                 ),
-                Expanded(
-                  child: body == null
-                      ? const Center(child: CircularProgressIndicator())
-                      : SingleChildScrollView(
-                          padding: const EdgeInsets.all(24),
-                          child: Text(
-                            body,
-                            style: const TextStyle(
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w400,
-                              fontSize: 14,
-                              height: 1.8,
-                              color: AppColors.gray700,
-                            ),
-                          ),
-                        ),
-                ),
-              ],
-            );
-          },
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -224,84 +164,97 @@ const String _termsOfService = '''제1조 (목적)
 ''';
 
 const String _privacyPolicy = '''태리팟(이하 "회사")은 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 및 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」을 준수합니다.
+본 개인정보처리방침은 회사가 Google Play 및 Apple App Store를 통해 제공하는 모바일 애플리케이션 "디그팟"(이하 "서비스")에 적용됩니다.
+회사는 이용자의 개인정보를 판매하지 않습니다. 서비스에는 광고(Google AdMob)가 표시되며, 광고 식별자 등은 아래에 안내한 범위에서 이용됩니다. 기기의 GPS 위치, 연락처, 카드·계좌 등 결제수단 정보는 수집하지 않습니다.
 
 ─────────────────────────────────────
 
 1. 수집하는 개인정보 항목 및 수집 방법
 
-[소셜 로그인을 통한 수집]
-· 이름: 카카오 / 네이버 / Apple 소셜 로그인 연동 시 제공
-· 이메일 주소: 카카오 / 네이버 / Apple 소셜 로그인 연동 시 제공
-· 프로필 사진: 카카오 / 네이버 / Apple 소셜 로그인 연동 시 제공 (없는 경우 기본 이미지 사용)
+[소셜 로그인을 통한 수집 (카카오 / 네이버 / Apple)]
+· 이름, 이메일 주소, 프로필 사진 — 로그인 연동 시 제공 (사진이 없으면 기본 이미지)
+
+[이용자가 직접 입력·업로드]
+· 프로필 — 닉네임, 프로필 사진
+· 일기·댓글·반응 — 글, 사진, 날짜, 날씨, 기분, 직접 입력하거나 선택한 장소·지역
+· 영상 보관함 — 영상 파일, 제목, 파일 크기, 올린 시각 (영상 파일에 담긴 촬영 정보가 함께 저장될 수 있음)
+· 일정·할 일·가계부 — 이용자가 입력한 일정, 할 일, 지출 내역
+· 문의·의견·신고 — 작성한 내용
 
 [서비스 이용 과정에서 자동 수집]
-· FCM 기기 토큰: 앱 설치 및 실행 시 자동 수집 (푸시 알림 발송 목적)
-
-※ 회사는 위에 명시된 항목 외의 개인정보를 수집하지 않습니다.
+· FCM 기기 토큰 — 푸시 알림 발송
+· 이용 기록 — 로그인, 작성·삭제 등 서비스 이용 및 접속 기록
+· 광고 관련 정보 — 광고 식별자, 기기·앱 정보, IP 주소, 광고 노출·클릭 기록 (Google AdMob SDK가 수집)
+※ 카메라와 사진 보관함은 이용자가 직접 촬영하거나 선택한 사진·영상에만 접근합니다.
 
 ─────────────────────────────────────
 
 2. 개인정보의 수집 및 이용 목적
 
-· 이름: 앱 내 프로필 닉네임 표시, 그룹 구성원 식별
-· 이메일 주소: 회원 식별, 중복 가입 방지, 서비스 관련 공지 발송
-· 프로필 사진: 앱 내 프로필 이미지 표시
-· FCM 기기 토큰: 그룹 활동 알림, 일정·할 일 알림 등 푸시 알림 발송
+· 이름, 닉네임, 프로필 사진 — 프로필 표시, 그룹 구성원 식별
+· 이메일 주소 — 회원 식별, 중복 가입 방지, 서비스 관련 공지
+· 일기·댓글·사진·영상·일정·할 일·가계부 — 그룹 구성원과의 기록·공유 서비스 제공
+· FCM 기기 토큰 — 그룹 활동·일정·할 일 푸시 알림
+· 이용 기록 — 오류 대응, 부정 이용 방지, 신고 처리
+· 광고 관련 정보 — 광고 표시와 성과 측정, 동의한 경우 맞춤 광고
+· 문의·의견·신고 내용 — 문의 응대, 신고 및 이용 제한 처리
+※ 이용자가 올린 게시물과 영상은 해당 그룹 구성원에게 공개됩니다. 신고 처리와 불법·유해 콘텐츠 대응이 필요한 경우 권한 있는 운영자가 열람할 수 있습니다.
 
 ─────────────────────────────────────
 
-3. 개인정보의 제3자 제공
+3. 개인정보의 제3자 제공, 처리 위탁 및 국외 이전
 
-회사는 이용자의 개인정보를 원칙적으로 제3자에게 제공하지 않습니다.
-단, 소셜 로그인을 이용하는 경우 해당 제공자의 개인정보처리방침이 함께 적용됩니다.
-
-· 카카오 (주식회사 카카오): 카카오 계정을 통한 로그인 인증
-· 네이버 (네이버 주식회사): 네이버 계정을 통한 로그인 인증
-· Apple Inc.: Apple ID를 통한 로그인 인증
-
-위 제공자의 개인정보처리방침은 각 서비스 공식 웹사이트에서 확인하실 수 있습니다.
-또한 법령의 규정에 의거하거나 수사 목적으로 법령에서 정한 절차와 방법에 따라 수사기관의 요구가 있는 경우 예외적으로 제공될 수 있습니다.
+회사는 이용자의 개인정보를 판매하지 않으며, 아래의 경우 외에는 제3자에게 제공하지 않습니다. 소셜 로그인을 이용하는 경우 해당 제공자의 개인정보처리방침이 함께 적용됩니다.
+· 주식회사 카카오 / 네이버 주식회사 / Apple Inc. — 소셜 로그인 인증 — 계정 식별 정보
+· Amazon Web Services, Inc. — 서버·데이터베이스·파일 저장 (위탁) — 서비스에 저장되는 정보 전체
+· Google LLC (미국) — 푸시 알림 발송 (Firebase) — FCM 기기 토큰, 알림 내용
+· Google LLC (미국) — 광고 제공 (AdMob) — 광고 관련 정보
+Google LLC로의 이전은 앱 이용 시점에 암호화된 통신으로 이루어지며, 보유 기간은 Google 개인정보처리방침(https://policies.google.com/privacy)을 따릅니다. 이전을 원하지 않으면 기기 설정에서 알림 허용을 끄거나 광고 추적을 제한할 수 있고, 서비스 이용을 중단(탈퇴)할 수 있습니다.
+※ 법령의 규정에 의거하거나 수사기관의 적법한 요청이 있는 경우 예외적으로 제공될 수 있습니다.
 
 ─────────────────────────────────────
 
 4. 개인정보의 보유 및 이용 기간
 
 원칙적으로 개인정보 수집 및 이용 목적이 달성된 후 지체 없이 파기합니다.
-단, 관련 법령에 따라 다음 기간 동안 보관합니다:
-
-· 계약 또는 청약철회 등에 관한 기록: 5년 (전자상거래 등에서의 소비자 보호에 관한 법률)
-· 소비자의 불만 또는 분쟁 처리에 관한 기록: 3년 (동 법률)
-· 통신 사실 확인 자료: 3개월 (통신비밀보호법)
+단, 관련 법령에 따라 아래 기간 동안 보관합니다.
+· 계약 또는 청약철회 등에 관한 기록 — 5년 — 전자상거래 등에서의 소비자 보호에 관한 법률
+· 소비자의 불만 또는 분쟁 처리에 관한 기록 — 3년 — 동 법률
+· 통신 사실 확인 자료 — 3개월 — 통신비밀보호법
+· 게시물·사진 — 이용자가 삭제하거나 탈퇴할 때까지
+· 영상 — 올린 사람 또는 방장이 삭제하거나, 올린 사람이 탈퇴하거나, 그룹이 삭제될 때까지. 삭제 시 저장소의 파일도 함께 삭제
+· 그룹 삭제 — 삭제 예약 후 24시간이 지나면 영구 삭제
+· 이용 기록 — 서비스 운영 기간 (탈퇴 후에는 이름·이메일과 연결되지 않는 내부 식별번호만 남음)
 
 ─────────────────────────────────────
 
 5. 개인정보의 파기 절차 및 방법
 
-· 파기 시점: 탈퇴 요청 접수 후 30일 이내
-· 전자적 파일: 복구 불가능한 기술적 방법으로 영구 삭제
-· 종이 문서: 분쇄기로 분쇄하거나 소각
+· 파기 시점 — 탈퇴 요청 접수 후 30일 이내
+· 전자적 파일 — 복구 불가능한 기술적 방법으로 영구 삭제
+· 종이 문서 — 분쇄기로 분쇄하거나 소각
 
 ─────────────────────────────────────
 
 6. 이용자의 권리 및 행사 방법
 
-이용자는 언제든지 다음의 권리를 행사할 수 있습니다:
+이용자는 언제든지 다음의 권리를 행사할 수 있습니다.
 · 개인정보 열람 요청
 · 개인정보 정정·삭제 요청
 · 개인정보 처리 정지 요청
 · 회원 탈퇴 및 개인정보 전체 삭제
 
 [권리 행사 방법]
-· 앱 내: 마이페이지 > 계정 탈퇴 메뉴에서 즉시 처리 가능
-· 이메일 문의: chltmdgh517@naver.com (접수 후 7영업일 이내 처리)
+· 앱 내 — 마이페이지 > 계정 탈퇴 메뉴에서 즉시 처리 가능
+· 이메일 — chltmdgh517@naver.com (접수 후 7영업일 이내 처리)
 
 ─────────────────────────────────────
 
 7. 개인정보의 안전성 확보 조치
 
-· 관리적 조치: 개인정보 취급 인원 최소화, 내부 관리 계획 수립 및 시행
-· 기술적 조치: 모든 통신 구간 암호화(HTTPS/TLS), 접근 권한 관리 및 통제
-· 물리적 조치: 서버 접근 통제, 클라우드 보안 정책 적용
+· 관리적 조치 — 개인정보 취급 인원 최소화, 내부 관리 계획 수립 및 시행
+· 기술적 조치 — 모든 통신 구간 암호화(HTTPS/TLS), 접근 권한 관리 및 통제
+· 물리적 조치 — 서버 접근 통제, 클라우드 보안 정책 적용
 
 ─────────────────────────────────────
 
@@ -316,7 +269,7 @@ const String _privacyPolicy = '''태리팟(이하 "회사")은 이용자의 개�
 
 본 방침의 내용이 추가·삭제 또는 변경되는 경우 시행 7일 전부터 앱 내 공지사항을 통해 안내합니다.
 
-시행일: 2026년 6월 1일
+시행일: 2026년 12월 15일
 ''';
 
 const String _marketingTerms = '''마케팅 정보 수신 동의
