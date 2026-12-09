@@ -6,6 +6,7 @@ import '../../core/format/money.dart';
 import '../../core/network/error_message.dart';
 import '../../features/ledger/models/ledger_models.dart';
 import '../../theme/colors.dart';
+import '../../widgets/winter/winter_decor.dart';
 import '../../widgets/ledger_style.dart';
 import '../../widgets/month_picker_sheet.dart';
 import '../../widgets/notification_bell_icon.dart';
@@ -131,7 +132,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: SafeArea(
+      body: WinterSafeArea(
         child: Column(
           children: [
             _buildHeader(),

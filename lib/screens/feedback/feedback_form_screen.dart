@@ -25,7 +25,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
   final Map<int, TextEditingController> _textControllers = {};
 
   static const LinearGradient _heroGradient = LinearGradient(
-    colors: [Color(0xFFFF6B6B), Color(0xFFFF9E7D)],
+    colors: [AppColors.primary, Color(0xFFFF9E7D)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );

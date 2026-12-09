@@ -39,6 +39,9 @@ class NotificationRouter {
     final nav = appNavigatorKey.currentState;
     if (nav == null) return;
 
+    // 영상 업로드 중에는 화면을 바꾸지 않는다(바꾸면 업로드가 끊긴다).
+    if (Di.videoRepository.isUploading) return;
+
     // 로그인 상태가 아니면 이동하지 않는다(로그인 후 정상 진입 흐름을 따른다).
     if (!Di.authSession.isAuthenticated) return;
 

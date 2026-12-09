@@ -7,6 +7,8 @@ import '../../features/character/widgets/mochi_character_view.dart';
 import '../../features/diary/models/diary_models.dart';
 import '../../theme/colors.dart';
 import '../map/korea_map_screen.dart';
+import '../video/video_vault_screen.dart';
+import '../../widgets/winter/winter_decor.dart';
 import '../../widgets/ad_banner.dart';
 import '../../widgets/app_bottom_nav_bar.dart';
 import '../../widgets/app_dialog.dart';
@@ -146,7 +148,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: SafeArea(
+      body: WinterSafeArea(
         child: Column(
           children: [
             _buildHeader(),
@@ -163,6 +165,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                       _buildPhotoGrid(),
                       _buildTodayPrompt(),
                       _buildMapButton(),
+                      _buildVideoButton(),
                     ] else
                       _buildListView(),
                     const SizedBox(height: 88),
@@ -911,6 +914,72 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
                         color: AppColors.gray500.withValues(alpha: 1),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right, color: AppColors.gray400),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ─── 영상 보관함 진입 버튼 ──────────────────────────────────────────────────
+  Widget _buildVideoButton() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+      child: GestureDetector(
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => VideoVaultScreen(initialMonth: _focusedDay),
+            ),
+          );
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: const Color(0xFFFFD2C8)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF1EE),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(Icons.video_library_outlined,
+                    color: AppColors.primary, size: 22),
+              ),
+              const SizedBox(width: 14),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '우리 영상 보관함',
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w700,
+                        fontSize: 15,
+                        color: AppColors.gray900,
+                      ),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      '모찌가 자랄수록 매달 더 많이 담을 수 있어요',
+                      style: TextStyle(
+                        fontFamily: 'Inter',
+                        fontWeight: FontWeight.w400,
+                        fontSize: 12,
+                        color: AppColors.gray500,
                       ),
                     ),
                   ],

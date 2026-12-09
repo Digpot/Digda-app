@@ -28,7 +28,7 @@ class _AppGuideScreenState extends State<AppGuideScreen> {
   final List<_GuidePageData> _pages = const [
     _GuidePageData(
       illo: _Illo.welcome,
-      accent: Color(0xFFFF6B6B),
+      accent: AppColors.primary,
       accentBg: Color(0xFFFFF1F1),
       eyebrow: 'WELCOME 🌷',
       title: '함께 쓰는 그림일기,\n디그팟',

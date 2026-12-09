@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/colors.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../features/character/models/character_models.dart';
@@ -89,7 +90,7 @@ class _PageOne extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [Color(0xFFFF8E8E), Color(0xFFFF6B6B)],
+          colors: [Color(0xFFFF8E8E), AppColors.primary],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -175,7 +176,7 @@ class _PageTwo extends StatelessWidget {
                       fontFamily: 'Inter',
                       fontWeight: FontWeight.w700,
                       fontSize: 24,
-                      color: Color(0xFFFF6B6B),
+                      color: AppColors.primary,
                     ),
                   ),
                   SizedBox(height: 20),
@@ -289,7 +290,7 @@ class _BottomBar extends StatelessWidget {
                 height: 8,
                 decoration: BoxDecoration(
                   color: i == pageIndex
-                      ? const Color(0xFFFF6B6B)
+                      ? AppColors.primary
                       : const Color(0xFFFFB3B3),
                   borderRadius: BorderRadius.circular(4),
                 ),
@@ -305,7 +306,7 @@ class _BottomBar extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 // 흰색 버튼 — 코랄 배경(1p)·연핑크 배경(2p) 모두에서 또렷하게 보이도록.
                 backgroundColor: Colors.white,
-                foregroundColor: const Color(0xFFFF6B6B),
+                foregroundColor: AppColors.primary,
                 elevation: 3,
                 shadowColor: Colors.black.withValues(alpha: 0.2),
                 shape: RoundedRectangleBorder(
@@ -318,7 +319,7 @@ class _BottomBar extends StatelessWidget {
                   fontFamily: 'Inter',
                   fontWeight: FontWeight.w700,
                   fontSize: 17,
-                  color: Color(0xFFFF6B6B),
+                  color: AppColors.primary,
                 ),
               ),
             ),
