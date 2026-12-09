@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/colors.dart';
+import 'winter/winter_decor.dart';
 
 class BackHeader extends StatelessWidget {
   final String title;
@@ -49,6 +50,7 @@ class BackHeader extends StatelessWidget {
               color: color,
             ),
           ),
+          const TitleSnowflake(),
           const Spacer(),
           if (actions != null) ...actions!,
         ],

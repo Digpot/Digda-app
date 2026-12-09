@@ -417,7 +417,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
               child: Row(
                 children: [
                   const Icon(Icons.error_outline,
-                      color: Color(0xFFFF6B6B), size: 18),
+                      color: AppColors.primary, size: 18),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(

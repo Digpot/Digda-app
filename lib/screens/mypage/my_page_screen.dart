@@ -5,6 +5,7 @@ import '../../core/di.dart';
 import '../../theme/colors.dart';
 import '../onboarding/code_input_screen.dart';
 import '../feedback/feedback_form_screen.dart';
+import '../../widgets/winter/winter_decor.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/notification_bell_icon.dart';
 import '../../features/user/models/user_models.dart';
@@ -66,7 +67,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
     final profile = Di.userSession.profile;
     return Scaffold(
       backgroundColor: AppColors.white,
-      body: SafeArea(
+      body: WinterSafeArea(
         child: Column(
           children: [
             Padding(
