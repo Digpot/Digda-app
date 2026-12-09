@@ -44,6 +44,19 @@ val kakaoNativeAppKey: String = run {
     }
 }
 
+// 네이버 로그인 SDK 클라이언트 시크릿 — 레포에 커밋하지 않고 .env 의 NAVER_CLIENT_SECRET 에서 주입한다.
+// (strings.xml 에 평문으로 두면 공개 레포에 노출된다.) 없으면 빈 값이라 네이버 로그인만 실패한다.
+val naverClientSecret: String = run {
+    val envFile = rootProject.file("../.env")
+    if (envFile.exists()) {
+        envFile.readLines()
+            .firstOrNull { it.trim().startsWith("NAVER_CLIENT_SECRET=") }
+            ?.substringAfter("=")?.trim() ?: ""
+    } else {
+        ""
+    }
+}
+
 android {
     namespace = "com.digda.app"
     // google_mobile_ads(AdMob)·Android 14 대응으로 compileSdk 34 이상을 보장한다.
@@ -74,6 +87,8 @@ android {
         manifestPlaceholders["admobAppId"] = admobAppId
         // 카카오톡 공유 딥링크 스킴(kakao{앱키}) — .env 미존재 시 "kakaounset" 폴백.
         manifestPlaceholders["kakaoScheme"] = "kakao$kakaoNativeAppKey"
+        // 네이버 로그인 시크릿(@string/naver_client_secret) — .env 에서 주입.
+        resValue("string", "naver_client_secret", naverClientSecret)
     }
 
     signingConfigs {
