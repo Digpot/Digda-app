@@ -1,7 +1,7 @@
 name: digda
 description: 디그팟 - 디지털 그룹 다이어리
 publish_to: 'none'
-version: 2.4.0+13
+version: 2.5.0+14
 
 environment:
   sdk: '>=3.2.0 <4.0.0'
@@ -45,6 +45,8 @@ dependencies:
   google_mobile_ads: ^5.2.0
   # iOS 앱 추적 투명성(ATT) 동의 — 개인화 광고용
   app_tracking_transparency: ^2.0.6
+  video_player: ^2.11.1
+  wakelock_plus: ^1.3.3
 
 dev_dependencies:
   flutter_test:

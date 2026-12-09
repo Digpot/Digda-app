@@ -17,6 +17,7 @@ import '../features/comment/data/comment_repository.dart';
 import '../features/todo/data/todo_repository.dart';
 import '../features/notification/data/notification_repository.dart';
 import '../features/device/data/device_repository.dart';
+import '../features/video/data/video_repository.dart';
 import '../features/upload/data/upload_repository.dart';
 import '../features/character/data/character_repository.dart';
 import '../features/exhibit/data/exhibit_repository.dart';
@@ -48,6 +49,7 @@ class Di {
   static late final HighlightRepository highlightRepository;
   static late final CommentRepository commentRepository;
   static late final TodoRepository todoRepository;
+  static late final VideoRepository videoRepository;
   static late final NotificationRepository notificationRepository;
   static late final DeviceRepository deviceRepository;
   static late final UploadRepository uploadRepository;
@@ -86,6 +88,7 @@ class Di {
     highlightRepository = HighlightRepository(apiClient: apiClient);
     commentRepository = CommentRepository(apiClient: apiClient);
     todoRepository = TodoRepository(apiClient: apiClient);
+    videoRepository = VideoRepository(apiClient: apiClient);
     notificationRepository = NotificationRepository(apiClient: apiClient);
     deviceRepository = DeviceRepository(apiClient: apiClient);
     uploadRepository = UploadRepository(apiClient: apiClient);

@@ -13,6 +13,6 @@
         있어 문자열 리소스로 우회 참조한다.
     -->
     <string name="naver_client_id">_MW9YUTFCTti7zmLegvY</string>
-    <string name="naver_client_secret">rbIJdRw8iL</string>
+    <!-- naver_client_secret 은 build.gradle.kts 가 .env 에서 resValue 로 주입한다(커밋 금지). -->
     <string name="naver_client_name">디그팟</string>
 </resources>

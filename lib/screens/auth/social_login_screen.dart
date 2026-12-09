@@ -7,6 +7,7 @@ import '../../core/di.dart';
 import '../../core/network/api_exception.dart';
 import '../../features/auth/models/auth_models.dart';
 import '../../theme/colors.dart';
+import '../../widgets/winter/winter_decor.dart';
 import '../../theme/text_styles.dart';
 import '../../widgets/app_dialog.dart';
 
@@ -73,6 +74,9 @@ class _SocialLoginScreenState extends State<SocialLoginScreen> {
       body: SafeArea(
         child: Stack(
           children: [
+            const Positioned(left: 0, right: 0, bottom: 0, child: WinterHills(height: 64)),
+            const Positioned(left: 0, right: 0, top: 0, child: StringLights(height: 34)),
+            const Positioned.fill(child: SnowFall(color: Color(0xFFA9CBE8))),
             Column(
               children: [
                 const Spacer(flex: 2),
