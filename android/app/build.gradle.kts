@@ -29,18 +29,28 @@ if (admobPropertiesFile.exists()) {
 val admobAppId = (admobProperties["admobAppId"] as String?)
     ?: "ca-app-pub-3940256099942544~3347511713"
 
-// 카카오톡 공유 딥링크(kakao{앱키}://kakaolink) 스킴 — 프로젝트 루트 .env 의
-// KAKAO_NATIVE_APP_KEY 를 읽어 매니페스트에 주입한다(git 미커밋, CI 는 .env 생성).
-// 파일/키가 없으면 더미 스킴으로 폴백해 빌드는 깨지지 않되 딥링크만 비활성화된다.
-val kakaoNativeAppKey: String = run {
+// 프로젝트 루트의 .env(flutter_dotenv, git 제외) 에서 카카오 네이티브 앱 키를 읽어
+// AndroidManifest 의 카카오 로그인 리다이렉트 스킴(kakao{앱키}://oauth) 에 주입한다.
+// 카톡 미설치 기기는 loginWithKakaoAccount() 가 커스텀탭으로 동의를 받은 뒤 이 스킴으로
+// 앱에 복귀하는데, 빠지면 동의 화면에서 멈춘다. 없으면 빈 값으로 폴백(빌드는 깨지지 않음).
+val kakaoNativeAppKey = rootProject.file("../.env").takeIf { it.exists() }
+    ?.readLines()
+    ?.firstOrNull { it.trimStart().startsWith("KAKAO_NATIVE_APP_KEY") }
+    ?.substringAfter("=")
+    ?.trim()
+    ?.trim('"', '\'')
+    ?: ""
+
+// 네이버 로그인 SDK 클라이언트 시크릿 — 레포에 커밋하지 않고 .env 의 NAVER_CLIENT_SECRET 에서 주입한다.
+// (strings.xml 에 평문으로 두면 공개 레포에 노출된다.) 없으면 빈 값이라 네이버 로그인만 실패한다.
+val naverClientSecret: String = run {
     val envFile = rootProject.file("../.env")
     if (envFile.exists()) {
         envFile.readLines()
-            .firstOrNull { it.trim().startsWith("KAKAO_NATIVE_APP_KEY=") }
-            ?.substringAfter("=")?.trim()?.takeIf { it.isNotEmpty() }
-            ?: "unset"
+            .firstOrNull { it.trim().startsWith("NAVER_CLIENT_SECRET=") }
+            ?.substringAfter("=")?.trim() ?: ""
     } else {
-        "unset"
+        ""
     }
 }
 
@@ -72,8 +82,12 @@ android {
         versionName = flutter.versionName
         // AndroidManifest 의 ${admobAppId} 치환값. 실제 앱 ID 는 admob.properties 에서 주입.
         manifestPlaceholders["admobAppId"] = admobAppId
-        // 카카오톡 공유 딥링크 스킴(kakao{앱키}) — .env 미존재 시 "kakaounset" 폴백.
-        manifestPlaceholders["kakaoScheme"] = "kakao$kakaoNativeAppKey"
+        // AndroidManifest 의 카카오 리다이렉트 스킴(kakao${kakaoNativeAppKey}://oauth) 치환값.
+        manifestPlaceholders["kakaoNativeAppKey"] = kakaoNativeAppKey
+        // 카카오톡 공유 딥링크 스킴(kakao{앱키}://kakaolink) — 키 없으면 더미 스킴으로 폴백.
+        manifestPlaceholders["kakaoScheme"] = "kakao" + kakaoNativeAppKey.ifEmpty { "unset" }
+        // 네이버 로그인 시크릿(@string/naver_client_secret) — .env 에서 주입.
+        resValue("string", "naver_client_secret", naverClientSecret)
     }
 
     signingConfigs {
