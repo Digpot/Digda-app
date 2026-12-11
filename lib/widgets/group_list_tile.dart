@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../theme/card_style.dart';
 import '../theme/colors.dart';
 import 'group_default_avatar.dart';
 import 'tap_scale.dart';
@@ -47,17 +48,7 @@ class GroupListTile extends StatelessWidget {
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(22),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.gray900.withValues(alpha: 0.04),
-              blurRadius: 14,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
+        decoration: softCard(radius: 22),
         child: Row(
           children: [
             ClipRRect(

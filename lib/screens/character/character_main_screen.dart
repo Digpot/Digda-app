@@ -16,6 +16,7 @@ import '../../features/character/widgets/mochi_diko_stage.dart';
 import '../../features/title/models/title_models.dart';
 import '../../features/title/title_catalog.dart';
 import '../../features/title/widgets/title_badge.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/app_bottom_nav_bar.dart';
@@ -405,7 +406,7 @@ class _CharacterMainScreenState extends State<CharacterMainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.gray50,
+      backgroundColor: AppColors.white,
       body: Stack(
         children: [
           SafeArea(
@@ -1040,7 +1041,12 @@ class _MiniTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.white,
-      borderRadius: BorderRadius.circular(18),
+      elevation: 3,
+      shadowColor: const Color(0x22191F28),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: Color(0xFFF0F1F4)),
+      ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: onTap,
@@ -1088,10 +1094,7 @@ class _StatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(24),
-      ),
+      decoration: softCard(radius: 24),
       child: Column(
         children: [
           Row(
@@ -1681,7 +1684,12 @@ class _DownloadOption extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: unlocked ? AppColors.white : AppColors.gray100,
-      borderRadius: BorderRadius.circular(18),
+      elevation: 3,
+      shadowColor: const Color(0x22191F28),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: Color(0xFFF0F1F4)),
+      ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: unlocked ? onTap : null,
