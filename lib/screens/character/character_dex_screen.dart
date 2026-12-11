@@ -83,7 +83,7 @@ class _CharacterDexScreenState extends State<CharacterDexScreen> {
         title: const Text(
           '모찌 도감',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -111,7 +111,7 @@ class _CharacterDexScreenState extends State<CharacterDexScreen> {
               const Text(
                 '컬렉션',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 18,
                   color: AppColors.gray900,
@@ -121,7 +121,7 @@ class _CharacterDexScreenState extends State<CharacterDexScreen> {
               Text(
                 '$unlockedCount / ${tree.stages.length}',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.gray700,
@@ -258,7 +258,7 @@ class _DexCard extends StatelessWidget {
                   info.displayName,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: unlocked ? AppColors.gray900 : AppColors.gray500,
@@ -282,7 +282,7 @@ class _DexCard extends StatelessWidget {
           Text(
             unlocked ? '달성' : 'Lv. ${info.requiredLevel}',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 11,
               color: unlocked ? AppColors.primary : AppColors.gray500,
@@ -342,7 +342,7 @@ class _ComingSoonCard extends StatelessWidget {
                   Text(
                     '?',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 64,
                       color: Colors.white.withValues(alpha: 0.7),
@@ -379,7 +379,7 @@ class _ComingSoonCard extends StatelessWidget {
           const Text(
             '??? 모찌',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 14,
               color: AppColors.gray500,
@@ -395,7 +395,7 @@ class _ComingSoonCard extends StatelessWidget {
             child: const Text(
               '업데이트 예정',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 10,
                 color: AppColors.gray700,
@@ -427,7 +427,7 @@ class _ErrorRetry extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -439,7 +439,7 @@ class _ErrorRetry extends StatelessWidget {
               child: const Text(
                 '다시 시도',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.primary,

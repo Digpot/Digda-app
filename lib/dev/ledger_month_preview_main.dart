@@ -37,7 +37,7 @@ class _LedgerMonthPreviewApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(fontFamily: 'Inter', useMaterial3: true),
+      theme: ThemeData(fontFamily: 'Pretendard', useMaterial3: true),
       home: const _PreviewScreen(),
     );
   }
@@ -129,7 +129,7 @@ class _PreviewScreenState extends State<_PreviewScreen> {
           Text(
             '우리 가계부',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 20,
               color: AppColors.gray900,
@@ -173,7 +173,7 @@ class _PreviewScreenState extends State<_PreviewScreen> {
                         Text(
                           '${_month.year}년 ${_month.month}월',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 19,
                             color: AppColors.gray900,
@@ -191,7 +191,7 @@ class _PreviewScreenState extends State<_PreviewScreen> {
                             child: const Text(
                               '이번 달',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 11,
                                 color: AppColors.primary,
@@ -262,7 +262,7 @@ class _PreviewScreenState extends State<_PreviewScreen> {
               Text(
                 '${_month.month}월에 쓴 돈',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                   color: AppColors.white.withValues(alpha: 0.65),
@@ -272,7 +272,7 @@ class _PreviewScreenState extends State<_PreviewScreen> {
               Text(
                 has ? '412,000원' : '0원',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 32,
                   color: AppColors.white,
@@ -288,7 +288,7 @@ class _PreviewScreenState extends State<_PreviewScreen> {
                   '· 화살표는 기록이 있는 달로 건너뜁니다.'
               : '이 달엔 기록이 없어요 (이번 달이라 열려 있는 상태)',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w500,
             fontSize: 13,
             height: 1.6,
@@ -310,7 +310,7 @@ class _PreviewScreenState extends State<_PreviewScreen> {
           child: const Text(
             '일정·일기 모드로 열기 (모든 달 선택 가능)',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 13,
             ),

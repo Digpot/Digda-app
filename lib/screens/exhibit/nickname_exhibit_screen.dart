@@ -79,7 +79,7 @@ class _NicknameExhibitScreenState extends State<NicknameExhibitScreen> {
             const Text(
               '역대 별명 전시관',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -188,7 +188,7 @@ class _ExhibitCard extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 12,
                   color: AppColors.gray900,
@@ -251,7 +251,7 @@ class _EmptyState extends StatelessWidget {
           '아직 등록된 별명이 없어요.',
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w500,
             fontSize: 14,
             color: AppColors.gray500,
@@ -281,7 +281,7 @@ class _ErrorRetry extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -293,7 +293,7 @@ class _ErrorRetry extends StatelessWidget {
               child: const Text(
                 '다시 시도',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.primary,

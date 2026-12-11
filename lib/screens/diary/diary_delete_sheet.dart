@@ -95,7 +95,7 @@ class _DiaryDeleteSheetState extends State<DiaryDeleteSheet> {
           const Text(
             '이 일기를 삭제할까요?',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 20,
               letterSpacing: -0.3,
@@ -107,7 +107,7 @@ class _DiaryDeleteSheetState extends State<DiaryDeleteSheet> {
             '삭제한 일기와 사진, 댓글은\n다시 되돌릴 수 없어요.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               height: 1.5,
@@ -161,7 +161,7 @@ class _DiaryDeleteSheetState extends State<DiaryDeleteSheet> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 15,
                           color: _ink,
@@ -171,7 +171,7 @@ class _DiaryDeleteSheetState extends State<DiaryDeleteSheet> {
                       Text(
                         '$dateText · 댓글 ${widget.commentCount}',
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w500,
                           fontSize: 12,
                           color: _muted,
@@ -199,7 +199,7 @@ class _DiaryDeleteSheetState extends State<DiaryDeleteSheet> {
                     child: const Text(
                       '취소',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: _ink,
@@ -231,7 +231,7 @@ class _DiaryDeleteSheetState extends State<DiaryDeleteSheet> {
                         : const Text(
                             '삭제하기',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w700,
                               fontSize: 15,
                               color: AppColors.white,

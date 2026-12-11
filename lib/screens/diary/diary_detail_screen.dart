@@ -379,7 +379,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                     _errorMessage!,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w600,
                       fontSize: 14,
                       color: _sub,
@@ -472,7 +472,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                       hiddenReasonMessage(diary.hiddenReason, noun: '일기'),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 16,
                         color: _sub,
@@ -553,7 +553,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                 child: Text(
                   '${_heroIndex + 1}/${urls.length}',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
                     color: AppColors.white,
@@ -582,7 +582,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                     Text(
                       '원본 보기',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 11.5,
                         color: AppColors.white,
@@ -702,7 +702,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                       Text(
                         '${weather.label} · ${mood.label}',
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 13,
                           color: AppColors.white,
@@ -781,7 +781,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
           Text(
             diary.title,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 26,
               height: 1.25,
@@ -793,7 +793,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
           Text(
             dateText,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 13,
               color: _muted,
@@ -806,7 +806,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
           Text(
             diary.content,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 16,
               height: 1.7,
@@ -874,7 +874,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                 Text(
                   name,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: _ink,
@@ -884,7 +884,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                 Text(
                   '$groupName · $timeText',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
                     color: _muted,
@@ -932,7 +932,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
         Text(
           '댓글 ${comments.length}',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 15,
             color: _ink,
@@ -945,7 +945,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
             child: Text(
               '첫 댓글을 남겨보세요.',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 13,
                 color: _muted,
@@ -1039,7 +1039,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
                         color: _coral,
@@ -1086,7 +1086,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.newline,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   height: 1.45,
@@ -1101,7 +1101,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                       ? '답글을 남겨보세요'
                       : '댓글로 마음을 남겨보세요',
                   hintStyle: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
                     height: 1.45,
@@ -1258,7 +1258,7 @@ class _MetaChip extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 12,
               color: foreground,
@@ -1300,7 +1300,7 @@ class _Avatar extends StatelessWidget {
         child: Text(
           initial,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: size * 0.4,
             color: AppColors.primary,
@@ -1345,7 +1345,7 @@ class _ReactionPill extends StatelessWidget {
             Text(
               '$count',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 12,
                 color: active
@@ -1411,7 +1411,7 @@ class _CommentRow extends StatelessWidget {
                     Text(
                       comment.createdBy.name,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 12,
                         color: Color(0xFF4E5968),
@@ -1421,7 +1421,7 @@ class _CommentRow extends StatelessWidget {
                     Text(
                       comment.text,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
                         height: 1.5,
@@ -1439,7 +1439,7 @@ class _CommentRow extends StatelessWidget {
                         ? ''
                         : _relativeTime(comment.createdAt!),
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 11,
                       color: Color(0xFF8B95A1),
@@ -1453,7 +1453,7 @@ class _CommentRow extends StatelessWidget {
                       child: const Text(
                         '답글 달기',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 11,
                           color: Color(0xFF8B95A1),
@@ -1495,7 +1495,7 @@ class _CommentRow extends StatelessWidget {
             child: Text(
               hiddenReasonMessage(comment.hiddenReason, noun: '댓글'),
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 13,
                 color: Color(0xFF8B95A1),
@@ -1537,7 +1537,7 @@ class _CommentActionSheet extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 15,
                   color: color ?? const Color(0xFF191F28),
@@ -1716,7 +1716,7 @@ class _MoreMenuRow extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 15,
                 color: labelColor,

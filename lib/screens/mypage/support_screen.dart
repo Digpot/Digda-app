@@ -112,7 +112,7 @@ class _SupportScreenState extends State<SupportScreen> {
                   const Text(
                     '고객센터',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       color: AppColors.gray900,
@@ -141,7 +141,7 @@ class _SupportScreenState extends State<SupportScreen> {
                   const Text(
                     '내 문의 내역',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: AppColors.gray900,
@@ -165,7 +165,7 @@ class _SupportScreenState extends State<SupportScreen> {
         const Text(
           '무엇을 도와드릴까요?',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 16,
             color: AppColors.gray900,
@@ -175,7 +175,7 @@ class _SupportScreenState extends State<SupportScreen> {
         const Text(
           '불편한 점이나 궁금한 점을 적어주세요. 문의는 하루 2번까지 보낼 수 있어요.',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 13,
             color: AppColors.gray500,
@@ -193,7 +193,7 @@ class _SupportScreenState extends State<SupportScreen> {
             maxLines: 6,
             maxLength: 1000,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontSize: 14,
               height: 1.5,
               color: AppColors.gray900,
@@ -201,13 +201,13 @@ class _SupportScreenState extends State<SupportScreen> {
             decoration: const InputDecoration(
               hintText: '문의 내용을 입력하세요',
               hintStyle: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontSize: 14,
                 color: AppColors.gray400,
               ),
               border: InputBorder.none,
               counterStyle: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontSize: 11,
                 color: AppColors.gray400,
               ),
@@ -238,7 +238,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 : const Text(
                     '문의 보내기',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 16,
                     ),
@@ -265,7 +265,7 @@ class _SupportScreenState extends State<SupportScreen> {
               _error!,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontSize: 13,
                 color: AppColors.gray500,
               ),
@@ -283,7 +283,7 @@ class _SupportScreenState extends State<SupportScreen> {
           child: Text(
             '아직 보낸 문의가 없어요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 13,
               color: AppColors.gray400,
@@ -323,7 +323,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 child: Text(
                   answered ? '답변 완료' : '접수됨',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 11,
                     color: answered ? AppColors.green : AppColors.primary,
@@ -334,7 +334,7 @@ class _SupportScreenState extends State<SupportScreen> {
               Text(
                 _formatDate(inquiry.createdAt.toLocal()),
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 12,
                   color: AppColors.gray400,
@@ -346,7 +346,7 @@ class _SupportScreenState extends State<SupportScreen> {
           Text(
             inquiry.content,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 14,
               height: 1.5,
@@ -380,7 +380,7 @@ class _SupportScreenState extends State<SupportScreen> {
               const Text(
                 '디그팟 답변',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 12,
                   color: AppColors.primary,
@@ -391,7 +391,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 Text(
                   _formatDate(inquiry.answeredAt!.toLocal()),
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 11,
                     color: AppColors.gray400,
@@ -403,7 +403,7 @@ class _SupportScreenState extends State<SupportScreen> {
           Text(
             inquiry.answer!,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 14,
               height: 1.5,

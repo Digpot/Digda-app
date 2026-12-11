@@ -74,7 +74,7 @@ class _CharacterStageTreeScreenState extends State<CharacterStageTreeScreen> {
         title: const Text(
           '진화 트리',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -125,7 +125,7 @@ class _CharacterStageTreeScreenState extends State<CharacterStageTreeScreen> {
                     child: Text(
                       '다음 진화까지 $needed 레벨 남았어요',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
                         color: AppColors.primary,
@@ -207,7 +207,7 @@ class _StageCard extends StatelessWidget {
                     Text(
                       info.displayName,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color:
@@ -226,7 +226,7 @@ class _StageCard extends StatelessWidget {
                         child: const Text(
                           '현재',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 10,
                             color: AppColors.white,
@@ -246,7 +246,7 @@ class _StageCard extends StatelessWidget {
                       ? 'Lv. ${info.requiredLevel} 달성'
                       : 'Lv. ${info.requiredLevel} 도달 시 해금 (현재 Lv. $currentLevel)',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
                     color: AppColors.gray500,
@@ -295,7 +295,7 @@ class _ErrorRetry extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -307,7 +307,7 @@ class _ErrorRetry extends StatelessWidget {
               child: const Text(
                 '다시 시도',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.primary,

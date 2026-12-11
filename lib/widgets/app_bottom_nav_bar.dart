@@ -38,22 +38,22 @@ class AppBottomNavBar extends StatelessWidget {
     final bar = Container(
       decoration: const BoxDecoration(
         color: AppColors.white,
-        border: Border(
-          top: BorderSide(color: AppColors.gray100, width: 1),
-        ),
+        boxShadow: [
+          BoxShadow(color: Color(0x14000000), blurRadius: 16, offset: Offset(0, -2)),
+        ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(
-            height: 62,
+            height: 66,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildTab(context, 0, Icons.home_rounded, Icons.home_outlined),
-                _buildTab(context, 1, Icons.calendar_today_rounded, Icons.calendar_today_outlined),
-                _buildTab(context, 2, Icons.menu_book_rounded, Icons.menu_book_outlined),
-                _buildTab(context, 3, Icons.favorite_rounded, Icons.favorite_outline),
+                _buildTab(context, 0, '홈', Icons.home_rounded, Icons.home_outlined),
+                _buildTab(context, 1, '일정', Icons.calendar_month_rounded, Icons.calendar_month_outlined),
+                _buildTab(context, 2, '일기', Icons.menu_book_rounded, Icons.menu_book_outlined),
+                _buildTab(context, 3, '모찌', Icons.favorite_rounded, Icons.favorite_outline_rounded),
               ],
             ),
           ),
@@ -76,7 +76,7 @@ class AppBottomNavBar extends StatelessWidget {
     );
   }
 
-  Widget _buildTab(BuildContext context, int index, IconData activeIcon, IconData inactiveIcon) {
+  Widget _buildTab(BuildContext context, int index, String label, IconData activeIcon, IconData inactiveIcon) {
     final bool isSelected = currentIndex == index;
     final Color color = isSelected ? AppColors.primary : AppColors.gray400;
     final IconData icon = isSelected ? activeIcon : inactiveIcon;
@@ -91,9 +91,30 @@ class AppBottomNavBar extends StatelessWidget {
       },
       behavior: HitTestBehavior.opaque,
       child: SizedBox(
-        width: 72,
-        child: Center(
-          child: Icon(icon, size: 28, color: color),
+        width: 76,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              decoration: BoxDecoration(
+                color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : Colors.transparent,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(icon, size: 24, color: color),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              style: TextStyle(
+                fontFamily: 'Pretendard',
+                fontSize: 11,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                color: color,
+              ),
+            ),
+          ],
         ),
       ),
     );

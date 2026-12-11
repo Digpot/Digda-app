@@ -100,7 +100,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen>
                       const Text(
                         '모찌 탐험대',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w800,
                           fontSize: 19,
                           color: Colors.white,
@@ -114,7 +114,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen>
                   child: Text(
                     '오늘은 어디로 떠나볼까요?\n명소를 찾을 때마다 기념품 스탬프를 모을 수 있어요.',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 13.5,
                       height: 1.5,
@@ -196,7 +196,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen>
                             Text(
                               '새로운 탐험지 준비 중\nCOMING SOON',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 12.5,
                                 height: 1.5,
@@ -248,7 +248,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen>
                     ? '반짝이 기념품 $shiny개를 모았어요!'
                     : '명소를 탐험하고 기념품 도감을 채워보세요',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 12.5,
                   color: Colors.white,
@@ -259,7 +259,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen>
               Text(
                 '✨ $shiny',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 13,
                   color: Color(0xFFFDE68A),
@@ -354,7 +354,7 @@ class _ExploreCard extends StatelessWidget {
                   Text(
                     title,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 21,
                       color: Colors.white,
@@ -364,7 +364,7 @@ class _ExploreCard extends StatelessWidget {
                   Text(
                     subtitle,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w600,
                       fontSize: 12.5,
                       color: Colors.white.withValues(alpha: 0.85),
@@ -385,7 +385,7 @@ class _ExploreCard extends StatelessWidget {
                           child: Text(
                             c,
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w700,
                               fontSize: 10.5,
                               color: Colors.white,

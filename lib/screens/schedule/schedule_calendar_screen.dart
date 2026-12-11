@@ -600,7 +600,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                 child: Text(
                   '${day.day}',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
                     color: textColor,
@@ -615,7 +615,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                 child: Text(
                   '${day.day}',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 13,
                     color: dayTextColor,
@@ -666,7 +666,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
           formatAmountCompact(amount),
           maxLines: 1,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w800,
             fontSize: 11,
             color: AppColors.primary,
@@ -684,7 +684,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
       child: Text(
         '⋯ +$count',
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 11,
           color: AppColors.gray500,
@@ -751,7 +751,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         child: Text(
           schedule.title,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: fontSize,
             color: fg,
@@ -802,7 +802,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
               child: Text(
                 _clampTitle(schedule.title, 7),
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: fontSize,
                   color: fg,
@@ -856,7 +856,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         child: Text(
           schedule.title,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: fontSize,
             color: fg,
@@ -931,7 +931,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                       overflow: TextOverflow.visible,
                       maxLines: 1,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: fontSize,
                         color: fg,
@@ -982,7 +982,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
               Text(
                 on ? '${formatAmountCompact(total)}원' : '가계부',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: on ? AppColors.white : AppColors.gray600,
@@ -1026,7 +1026,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
             child: Text(
               label,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                 fontSize: 13,
                 color: active ? AppColors.primary : AppColors.gray500,
@@ -1090,7 +1090,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         child: Text(
           '전체',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w600,
             fontSize: 13,
             color: active ? AppColors.white : AppColors.gray500,
@@ -1136,7 +1136,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
               Text(
                 m.name,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
                   color: color,
@@ -1154,7 +1154,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
       child: Text(
         name.isNotEmpty ? name[0] : '?',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 13,
           color: color,
@@ -1193,7 +1193,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
               Text(
                 labels[d.weekday % 7],
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 11,
                   color: dayColor(d).withValues(alpha: 0.7),
@@ -1211,7 +1211,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                 child: Text(
                   '${d.day}',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: today ? AppColors.white : dayColor(d),
@@ -1309,7 +1309,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   const Text(
                     '이번 주에 쓴 돈',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w600,
                       fontSize: 13,
                       color: AppColors.gray500,
@@ -1319,7 +1319,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   Text(
                     formatWon(weekTotal),
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 26,
                       color: AppColors.ledgerInk,
@@ -1345,7 +1345,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   child: Text(
                     '이번 주 일정이 없어요',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 13,
                       color: AppColors.gray400,
@@ -1415,14 +1415,14 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                             autofocus: true,
                             onChanged: (_) => setSheetState(() {}),
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontSize: 15,
                               color: AppColors.gray900,
                             ),
                             decoration: InputDecoration(
                               hintText: '일정 제목 검색',
                               hintStyle: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontSize: 15,
                                 color: AppColors.gray400,
                               ),
@@ -1445,7 +1445,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                                   child: Text(
                                     '이번 달 일정에서 검색해요',
                                     style: TextStyle(
-                                      fontFamily: 'Inter',
+                                      fontFamily: 'Pretendard',
                                       fontSize: 13,
                                       color: AppColors.gray400,
                                     ),
@@ -1456,7 +1456,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                                       child: Text(
                                         '검색 결과가 없어요',
                                         style: TextStyle(
-                                          fontFamily: 'Inter',
+                                          fontFamily: 'Pretendard',
                                           fontSize: 13,
                                           color: AppColors.gray400,
                                         ),
@@ -1518,7 +1518,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   Text(
                     s.title,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: AppColors.gray900,
@@ -1530,7 +1530,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   Text(
                     dateText,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 12,
                       color: AppColors.gray500,
@@ -1560,7 +1560,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   const Text(
                     '우리 약속',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       color: AppColors.gray900,
@@ -1634,7 +1634,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 18,
                                 color: AppColors.gray900,
@@ -1671,7 +1671,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                         child: Text(
                           '오늘',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
                             color: AppColors.primary,
@@ -1722,32 +1722,32 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                         shape: BoxShape.circle,
                       ),
                       selectedTextStyle: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                         color: AppColors.white,
                       ),
                       todayDecoration: BoxDecoration(),
                       todayTextStyle: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                         color: AppColors.white,
                       ),
                       defaultTextStyle: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 13,
                         color: AppColors.gray900,
                       ),
                       weekendTextStyle: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 13,
                         color: AppColors.primary,
                       ),
                       outsideTextStyle: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 13,
                         color: AppColors.gray300,
@@ -1759,13 +1759,13 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                     ),
                     daysOfWeekStyle: const DaysOfWeekStyle(
                       weekdayStyle: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 11,
                         color: AppColors.gray500,
                       ),
                       weekendStyle: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 11,
                         color: AppColors.gray500,
@@ -1783,7 +1783,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                           child: Text(
                             labels[day.weekday - 1],
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w700,
                               fontSize: 11,
                               color: color,
@@ -1927,7 +1927,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                         Text(
                           _formatDayLabel(day),
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 20,
                             color: AppColors.gray900,
@@ -1937,7 +1937,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                         Text(
                           '일정 ${schedules.length}개',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray500,
@@ -2021,7 +2021,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                 railTop,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 11,
                   color: schedule.color,
@@ -2072,7 +2072,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                   Text(
                     timeText,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 11,
                       color: color,
@@ -2082,7 +2082,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                   Text(
                     schedule.title,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: AppColors.gray900,
@@ -2100,7 +2100,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                         Text(
                           formatWon(schedule.expenseTotal),
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 12,
                             color: AppColors.ledgerInk,
@@ -2124,7 +2124,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                 child: Text(
                   '공휴일',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 11,
                     color: color,
@@ -2156,7 +2156,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
             child: Text(
               hiddenReasonMessage(schedule.hiddenReason, noun: '일정'),
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 13,
                 color: AppColors.gray500,
@@ -2182,7 +2182,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
           Text(
             '일정이 없어요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 14,
               color: AppColors.gray400,
@@ -2239,7 +2239,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
       child: Text(
         name.isNotEmpty ? name[0] : '?',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 12,
           color: color,

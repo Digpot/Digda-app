@@ -104,7 +104,7 @@ class _HighlightEntryCardState extends State<HighlightEntryCard> {
                             child: const Text(
                               'MONTHLY HIGHLIGHT',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w800,
                                 fontSize: 9,
                                 letterSpacing: 1.2,
@@ -116,7 +116,7 @@ class _HighlightEntryCardState extends State<HighlightEntryCard> {
                           Text(
                             '${item.monthValue}월, 우리의 기록',
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 20,
                               color: Colors.white,
@@ -126,7 +126,7 @@ class _HighlightEntryCardState extends State<HighlightEntryCard> {
                           Text(
                             '${item.totalDiaryCount}편의 추억을 돌아봐요',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontSize: 12,
                               color: Colors.white.withValues(alpha: 0.9),
                             ),

@@ -136,7 +136,7 @@ class _AlkkagiInviteScreenState extends State<AlkkagiInviteScreen> {
                 _errorMessage!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   color: AppColors.gray700,
@@ -157,7 +157,7 @@ class _AlkkagiInviteScreenState extends State<AlkkagiInviteScreen> {
             '아직 함께할 그룹원이 없어요.\n그룹에 멤버를 초대한 뒤 대결해 보세요!',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               height: 1.5,
@@ -204,7 +204,7 @@ class _AlkkagiInviteScreenState extends State<AlkkagiInviteScreen> {
               const Text(
                 '한 사람당 돌 개수',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 15,
                   color: AppColors.gray900,
@@ -221,7 +221,7 @@ class _AlkkagiInviteScreenState extends State<AlkkagiInviteScreen> {
                 child: Text(
                   '$_stoneCount개',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 14,
                     color: AppColors.primary,
@@ -274,7 +274,7 @@ class _AlkkagiInviteScreenState extends State<AlkkagiInviteScreen> {
               const Text(
                 '내 시작 대형',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.gray900,
@@ -284,7 +284,7 @@ class _AlkkagiInviteScreenState extends State<AlkkagiInviteScreen> {
               Text(
                 _formation.desc,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 11,
                   color: AppColors.gray500,
@@ -303,7 +303,7 @@ class _AlkkagiInviteScreenState extends State<AlkkagiInviteScreen> {
             '내 돌을 튕겨 상대 돌을 모두 판 밖으로 밀어내면 승리!\n'
             '상대도 수락할 때 자기 대형을 골라요. 한 수 제한시간은 30초예요.',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 12,
               height: 1.5,
@@ -356,7 +356,7 @@ class _MemberTile extends StatelessWidget {
                 child: Text(
                   member.name.isEmpty ? '?' : member.name.characters.first,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
                     color: _accent,
@@ -369,7 +369,7 @@ class _MemberTile extends StatelessWidget {
                   member.name,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: AppColors.gray900,

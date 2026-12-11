@@ -95,7 +95,7 @@ class _UnreadBadge extends StatelessWidget {
       child: Text(
         label,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w800,
           fontSize: 9.5,
           height: 1.0,

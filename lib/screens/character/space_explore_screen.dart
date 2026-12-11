@@ -203,7 +203,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
               const Text(
                 '태양계 완전 정복!',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
                   color: Colors.white,
@@ -214,7 +214,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                 '모찌가 태양계의 모든 목적지를\n탐험했어요. 새로운 우주가 곧 열려요!',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13.5,
                   height: 1.55,
@@ -238,7 +238,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                   child: const Text(
                     '최고야!',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                     ),
@@ -357,7 +357,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                   p.name,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
                     color: Colors.white,
@@ -377,7 +377,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                     child: Text(
                       '탐험 완료 ✓',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 10,
                         color: p.glow,
@@ -414,7 +414,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                 '다음 업데이트에서\n새로운 우주가 열려요',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 11.5,
                   height: 1.4,
@@ -498,7 +498,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
               child: Text(
                 '🔭 ${p.name} 탐험하기',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: Colors.white,
@@ -544,7 +544,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
             const Text(
               '우주 탐험',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 19,
                 color: Colors.white,
@@ -566,7 +566,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
               child: Text(
                 done >= total ? '🏆 $done/$total' : '🪐 $done/$total',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 13,
                   color: done >= total
@@ -629,7 +629,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                 Text(
                   target.name,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 12,
                     color: target.glow,
@@ -668,7 +668,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
               Text(
                 '우주선 조종법',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 16,
                   color: Colors.white,
@@ -679,7 +679,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                 '화면을 꾹 누르고 있으면\n모찌 우주선이 그쪽으로 날아가요!\n행성에 가까이 가면 탐험할 수 있어요.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13,
                   height: 1.55,
@@ -1712,7 +1712,7 @@ class _PlanetSheet extends StatelessWidget {
                               child: Text(
                                 '🚀 ${p.distance}',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 11,
                                   color: p.glow,
@@ -1723,7 +1723,7 @@ class _PlanetSheet extends StatelessWidget {
                             Text(
                               '${p.name} 도착!',
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w800,
                                 fontSize: 22,
                                 color: Colors.white,
@@ -1733,7 +1733,7 @@ class _PlanetSheet extends StatelessWidget {
                             Text(
                               p.tagline,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 13,
                                 color: Color(0xFFB9C3E8),
@@ -1765,7 +1765,7 @@ class _PlanetSheet extends StatelessWidget {
                                 Text(
                                   stat.$1,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w600,
                                     fontSize: 11,
                                     color: Color(0xFF8B95B8),
@@ -1775,7 +1775,7 @@ class _PlanetSheet extends StatelessWidget {
                                 Text(
                                   stat.$2,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w800,
                                     fontSize: 12.5,
                                     color: Colors.white,
@@ -1796,7 +1796,7 @@ class _PlanetSheet extends StatelessWidget {
                     child: Text(
                       p.story,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w500,
                         fontSize: 13.5,
                         height: 1.65,
@@ -1850,7 +1850,7 @@ class _PlanetSheet extends StatelessWidget {
                       child: const Text(
                         '계속 탐험하기',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 16,
                         ),
@@ -1899,7 +1899,7 @@ class _GlassCard extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: Colors.white,
@@ -1984,7 +1984,7 @@ class _HistoryTimelineRow extends StatelessWidget {
                         child: Text(
                           year,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 11,
                             color: accent,
@@ -1996,7 +1996,7 @@ class _HistoryTimelineRow extends StatelessWidget {
                         child: Text(
                           title,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 13.5,
                             color: Colors.white,
@@ -2009,7 +2009,7 @@ class _HistoryTimelineRow extends StatelessWidget {
                   Text(
                     desc,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 12.5,
                       height: 1.5,

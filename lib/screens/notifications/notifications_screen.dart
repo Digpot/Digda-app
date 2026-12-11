@@ -97,7 +97,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         title: const Text(
           '모두 읽음 처리',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 18,
             color: AppColors.gray900,
@@ -106,7 +106,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         content: const Text(
           '모든 알림을 읽음 처리하시겠습니까?',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -118,7 +118,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -141,7 +141,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             child: const Text(
               '확인',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -348,7 +348,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   const Text(
                     '알림',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 18,
                       color: AppColors.gray900,
@@ -361,7 +361,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       child: const Text(
                         '모두 읽음',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w500,
                           fontSize: 14,
                           color: AppColors.primary,
@@ -436,7 +436,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                           _Filter.all => '아직 알림이 없어요',
                                         },
                                         style: const TextStyle(
-                                          fontFamily: 'Inter',
+                                          fontFamily: 'Pretendard',
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
                                           color: AppColors.gray500,
@@ -478,7 +478,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               child: Text(
                 s.label,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 13,
                   color: AppColors.gray500,
@@ -527,7 +527,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 child: Text(
                   remaining > 0 ? '더 많이 보기 ($remaining)' : '더 많이 보기',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                   ),
@@ -551,7 +551,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               _errorMessage ?? '',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -564,7 +564,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             child: const Text(
               '다시 시도',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -658,7 +658,7 @@ class _NotificationCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 14,
                             height: 1.3,
@@ -671,7 +671,7 @@ class _NotificationCard extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             height: 1.35,
@@ -684,7 +684,7 @@ class _NotificationCard extends StatelessWidget {
                         Text(
                           timeLabel,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 11,
                             color: AppColors.gray400,
@@ -746,7 +746,7 @@ class _FilterChipButton extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: selected ? Colors.white : AppColors.gray700,
@@ -766,7 +766,7 @@ class _FilterChipButton extends StatelessWidget {
                   child: Text(
                     badgeCount > 99 ? '99+' : '$badgeCount',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 11,
                       color: selected ? Colors.white : AppColors.gray700,

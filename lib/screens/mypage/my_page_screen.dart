@@ -86,7 +86,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                   const Text(
                     '마이페이지',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       color: AppColors.gray900,
@@ -207,7 +207,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                         trailing: Text(
                           _appVersion.isEmpty ? '' : 'v$_appVersion',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray400,
@@ -343,7 +343,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                 Text(
                   name.isEmpty ? '사용자' : name,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 18,
                     color: AppColors.gray900,
@@ -371,7 +371,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                         Text(
                           '칭호를 확인해보세요',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 12,
                             color: AppColors.primary,
@@ -393,7 +393,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                       Text(
                         '프로필 편집',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w400,
                           fontSize: 13,
                           color: AppColors.gray500,
@@ -428,7 +428,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
       child: Text(
         initial,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 24,
           color: AppColors.primary,
@@ -443,7 +443,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
       child: Text(
         label,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 13,
           color: AppColors.gray500,
@@ -508,7 +508,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                 child: Text(
                   label,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
                     color: AppColors.gray900,

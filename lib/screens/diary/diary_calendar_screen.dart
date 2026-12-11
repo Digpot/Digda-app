@@ -209,7 +209,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
           const Text(
             '그림일기',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 20,
               color: AppColors.gray900,
@@ -307,7 +307,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             child: Text(
               '${_focusedDay.year}년 ${_focusedDay.month}월',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -380,7 +380,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             Text(
               value,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
                 color: valueColor,
@@ -390,7 +390,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             Text(
               label,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 11,
                 color: AppColors.gray500,
@@ -425,13 +425,13 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             ),
             daysOfWeekStyle: const DaysOfWeekStyle(
               weekdayStyle: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 11,
                 color: AppColors.gray500,
               ),
               weekendStyle: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 11,
                 color: AppColors.gray500,
@@ -450,7 +450,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                   child: Text(
                     labels[idx],
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 11,
                       color: color,
@@ -523,7 +523,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                 child: Text(
                   '${day.day}',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 11,
                     color: AppColors.gray500,
@@ -593,7 +593,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                 child: Text(
                   '${day.day}',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 11,
                     color: AppColors.white,
@@ -623,7 +623,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     child: Text(
                       '+${entry.count - 1}',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 8,
                         color: AppColors.white,
@@ -647,7 +647,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
       child: Text(
         '${day.day}',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 13,
           color: dayColor,
@@ -723,7 +723,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
         title: const Text(
           '일기가 없어요',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -732,7 +732,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
         content: Text(
           '${day.month}월 ${day.day}일 일기를 작성할까요?',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -747,7 +747,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -767,7 +767,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             child: const Text(
               '작성하기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -836,7 +836,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     Text(
                       title,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: AppColors.white,
@@ -846,7 +846,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
                         color: AppColors.white.withValues(alpha: 0.9),
@@ -900,7 +900,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     const Text(
                       '대한민국 지도를 채워봐요',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: AppColors.gray900,
@@ -910,7 +910,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     Text(
                       '일기에 다녀온 곳을 남기면 그 지역이 색칠돼요',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
                         color: AppColors.gray500.withValues(alpha: 1),
@@ -966,7 +966,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     Text(
                       '우리 영상 보관함',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: AppColors.gray900,
@@ -976,7 +976,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     Text(
                       '모찌가 자랄수록 매달 더 많이 담을 수 있어요',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
                         color: AppColors.gray500,
@@ -1007,7 +1007,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
               Text(
                 _loading ? '불러오는 중...' : '이번 달 일기가 없어요',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 13,
                   color: AppColors.gray500,
@@ -1068,7 +1068,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                         child: Text(
                           diary.title,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 15,
                             color: AppColors.gray900,
@@ -1083,7 +1083,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                   Text(
                     _formatDate(diary.date),
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 11,
                       color: AppColors.gray400,
@@ -1196,7 +1196,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                   const Text(
                     '날짜 선택',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 17,
                       color: AppColors.gray900,
@@ -1206,7 +1206,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                   const Text(
                     '일기를 작성할 날짜를 선택해주세요',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 13,
                       color: AppColors.gray500,
@@ -1232,7 +1232,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                         Text(
                           '${pickerFocusedDay.year}년 ${pickerFocusedDay.month}월',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w500,
                             fontSize: 15,
                             color: AppColors.gray700,
@@ -1280,25 +1280,25 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                             shape: BoxShape.circle,
                           ),
                           todayTextStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
                             color: AppColors.white,
                           ),
                           defaultTextStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray900,
                           ),
                           outsideTextStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray300,
                           ),
                           disabledTextStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray200,
@@ -1320,13 +1320,13 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                         },
                         daysOfWeekStyle: const DaysOfWeekStyle(
                           weekdayStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 11,
                             color: AppColors.gray500,
                           ),
                           weekendStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 11,
                             color: AppColors.gray500,
@@ -1345,7 +1345,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                               child: Text(
                                 labels[idx],
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 11,
                                   color: color,
@@ -1409,7 +1409,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                               ? '${pickerSelectedDay!.month}월 ${pickerSelectedDay!.day}일에 일기 쓰기'
                               : '날짜를 선택해주세요',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
                             fontSize: 15,
                             color: pickerSelectedDay != null

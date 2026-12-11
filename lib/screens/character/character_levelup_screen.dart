@@ -226,7 +226,7 @@ class _CharacterLevelUpScreenState extends State<CharacterLevelUpScreen>
                           child: const Text(
                             '계속하기',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w700,
                               fontSize: 17,
                               color: AppColors.primary,
@@ -264,7 +264,7 @@ class _CharacterLevelUpScreenState extends State<CharacterLevelUpScreen>
           Text(
             '레벨 UP!',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 23,
               color: Colors.white,
@@ -297,7 +297,7 @@ class _CharacterLevelUpScreenState extends State<CharacterLevelUpScreen>
           child: Text(
             'Lv. ${widget.character.level}',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 32,
               color: AppColors.primary,
@@ -310,7 +310,7 @@ class _CharacterLevelUpScreenState extends State<CharacterLevelUpScreen>
           child: Text(
             '${widget.character.stageDisplayName} · +${widget.levelGained} 레벨 성장!',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 16,
               color: Colors.white,

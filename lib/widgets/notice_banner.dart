@@ -25,7 +25,7 @@ class _NoticeBannerState extends State<NoticeBanner>
   }
 
   static const _textStyle = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'Pretendard',
     fontWeight: FontWeight.w600,
     fontSize: 13,
     color: AppColors.gray900,

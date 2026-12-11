@@ -345,7 +345,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
         content: Text(
           message,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w600,
             fontSize: 15,
             color: AppColors.gray900,
@@ -410,7 +410,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
             _errorMessage ?? '대국을 찾을 수 없어요.',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               color: AppColors.gray700,
@@ -440,7 +440,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
             Text(
               '${game.inviterName}님의 오목 초대',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 19,
                 color: AppColors.gray900,
@@ -451,7 +451,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
               '수락하면 바로 대국이 시작돼요.\n초대한 사람이 흑돌(선공)이에요.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -476,7 +476,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
                       child: const Text(
                         '거절',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 15,
                         ),
@@ -501,7 +501,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
                       child: Text(
                         _actionPending ? '수락 중...' : '수락',
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 15,
                         ),
@@ -535,7 +535,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
               '${game.inviteeName}님의 수락을 기다리는 중...',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
                 color: AppColors.gray900,
@@ -546,7 +546,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
               '상대에게 초대 알림을 보냈어요.\n10분 안에 수락하지 않으면 초대가 만료돼요.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13,
                 height: 1.5,
@@ -559,7 +559,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
               child: const Text(
                 '초대 취소',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.gray600,
@@ -610,7 +610,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
                       child: Text(
                         '⏰ $_timeoutBanner',
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 12.5,
                           color: Color(0xFFB45309),
@@ -639,7 +639,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
                           child: Text(
                             '⏱ $_remainSeconds초',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 12.5,
                               color: _remainSeconds <= 10
@@ -654,7 +654,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
                               ? '내 차례예요 — 자리를 골라주세요!'
                               : '상대의 차례를 기다리는 중...',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
                             fontSize: 13.5,
                             color: game.isMyTurn(_myId)
@@ -686,7 +686,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
                 child: const Text(
                   '나가기',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                   ),
@@ -706,7 +706,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
         const Text(
           '여기에 둘까요?',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 13.5,
             color: AppColors.gray900,
@@ -728,7 +728,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
               ),
@@ -752,7 +752,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
             child: const Text(
               '착수!',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 13,
               ),
@@ -813,7 +813,7 @@ class _PlayersBar extends StatelessWidget {
             Text(
               isMe ? '$name (나)' : name,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: isTurn ? FontWeight.w800 : FontWeight.w600,
                 fontSize: 13,
                 color: AppColors.gray900,
@@ -839,7 +839,7 @@ class _PlayersBar extends StatelessWidget {
           child: Text(
             'VS',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 12,
               color: AppColors.gray400,
@@ -1063,7 +1063,7 @@ class _ResultDialog extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 20,
                 color: AppColors.gray900,
@@ -1074,7 +1074,7 @@ class _ResultDialog extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -1098,7 +1098,7 @@ class _ResultDialog extends StatelessWidget {
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),

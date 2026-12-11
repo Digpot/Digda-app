@@ -159,7 +159,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
         title: const Text(
           '할 일을 삭제할까요?',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -168,7 +168,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
         content: Text(
           '"${todo.text}"를 삭제하시겠어요?',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -180,7 +180,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -192,7 +192,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
             child: const Text(
               '삭제',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -294,7 +294,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                             const Text(
                               '투두리스트',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 20,
                                 color: AppColors.gray900,
@@ -341,7 +341,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                             const Text(
                                               '진행률',
                                               style: TextStyle(
-                                                fontFamily: 'Inter',
+                                                fontFamily: 'Pretendard',
                                                 fontWeight: FontWeight.w600,
                                                 fontSize: 14,
                                                 color: AppColors.gray700,
@@ -351,7 +351,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                             Text(
                                               '$total개 중 $completedCount개 완료',
                                               style: const TextStyle(
-                                                fontFamily: 'Inter',
+                                                fontFamily: 'Pretendard',
                                                 fontWeight: FontWeight.w400,
                                                 fontSize: 12,
                                                 color: AppColors.gray500,
@@ -362,7 +362,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                         Text(
                                           '$progressPct%',
                                           style: const TextStyle(
-                                            fontFamily: 'Inter',
+                                            fontFamily: 'Pretendard',
                                             fontWeight: FontWeight.w800,
                                             fontSize: 28,
                                             color: AppColors.gray900,
@@ -393,7 +393,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                   child: Text(
                                     '할 일',
                                     style: TextStyle(
-                                      fontFamily: 'Inter',
+                                      fontFamily: 'Pretendard',
                                       fontWeight: FontWeight.w700,
                                       fontSize: 14,
                                       color: AppColors.gray700,
@@ -415,7 +415,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                   child: Text(
                                     '완료 (${completed.length})',
                                     style: const TextStyle(
-                                      fontFamily: 'Inter',
+                                      fontFamily: 'Pretendard',
                                       fontWeight: FontWeight.w700,
                                       fontSize: 14,
                                       color: AppColors.gray400,
@@ -438,7 +438,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                     child: Text(
                                       '아직 할 일이 없어요',
                                       style: TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14,
                                         color: AppColors.gray500,
@@ -483,7 +483,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                   focusNode: _inputFocusNode,
                                   maxLength: 100,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w400,
                                     fontSize: 14,
                                     color: AppColors.gray900,
@@ -491,7 +491,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                   decoration: const InputDecoration(
                                     hintText: '할 일을 입력하세요',
                                     hintStyle: TextStyle(
-                                      fontFamily: 'Inter',
+                                      fontFamily: 'Pretendard',
                                       fontWeight: FontWeight.w400,
                                       fontSize: 14,
                                       color: AppColors.gray400,
@@ -545,7 +545,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
               _errorMessage ?? '',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -558,7 +558,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
             child: const Text(
               '다시 시도',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -626,7 +626,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                     Text(
                       text,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: isCompleted
                             ? FontWeight.w400
                             : FontWeight.w500,
@@ -645,7 +645,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                       Text(
                         completedDate,
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w400,
                           fontSize: 11,
                           color: AppColors.gray400,

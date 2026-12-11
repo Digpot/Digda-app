@@ -159,7 +159,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
           const Text(
             '피드백 보내기',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 20,
               color: AppColors.gray900,
@@ -241,7 +241,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                 Text(
                   '당신의 의견을 들려주세요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 17,
                     color: AppColors.white,
@@ -251,7 +251,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                 Text(
                   '더 좋은 디그팟을 만드는 데 큰 힘이 돼요. 1~2분이면 충분해요 🙏',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12.5,
                     height: 1.5,
@@ -278,7 +278,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
             '아직 준비된 피드백 문항이 없어요.\n곧 열릴 예정입니다!',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontSize: 14,
               height: 1.5,
               color: AppColors.gray500,
@@ -323,7 +323,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                 : const Text(
                     '피드백 보내기',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 16,
                       color: AppColors.white,
@@ -376,7 +376,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                 Text(
                   q.title,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 17,
                     color: AppColors.gray900,
@@ -387,7 +387,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                   Text(
                     q.description!,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontSize: 13,
                       color: AppColors.gray500,
                     ),
@@ -421,7 +421,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
       text: TextSpan(
         text: q.title,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 15.5,
           height: 1.4,
@@ -451,7 +451,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
         minLines: maxLines,
         maxLength: maxLines == 1 ? 200 : 1000,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontSize: 14,
           height: 1.5,
           color: AppColors.gray900,
@@ -459,7 +459,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
         decoration: const InputDecoration(
           hintText: '내용을 입력하세요',
           hintStyle: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontSize: 14,
             color: AppColors.gray400,
           ),
@@ -522,7 +522,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
               child: Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   fontSize: 14,
                   color: selected ? AppColors.gray900 : AppColors.gray700,
@@ -575,7 +575,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                 child: Text(
                   '$v',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: isSelected ? AppColors.white : AppColors.gray600,
@@ -591,10 +591,10 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
           children: [
             Text('낮음',
                 style: TextStyle(
-                    fontFamily: 'Inter', fontSize: 11.5, color: AppColors.gray400)),
+                    fontFamily: 'Pretendard', fontSize: 11.5, color: AppColors.gray400)),
             Text('높음',
                 style: TextStyle(
-                    fontFamily: 'Inter', fontSize: 11.5, color: AppColors.gray400)),
+                    fontFamily: 'Pretendard', fontSize: 11.5, color: AppColors.gray400)),
           ],
         ),
       ],
@@ -619,7 +619,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                 Text(
                   q.gridRows[r],
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13.5,
                     color: AppColors.gray800,
@@ -655,7 +655,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                         child: Text(
                           col,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight:
                                 isSelected ? FontWeight.w700 : FontWeight.w500,
                             fontSize: 13,

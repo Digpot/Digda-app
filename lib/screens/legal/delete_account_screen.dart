@@ -63,7 +63,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
         title: const Text(
           '정말 탈퇴하시겠습니까?',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 18,
             color: AppColors.gray900,
@@ -72,7 +72,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
         content: const Text(
           '탈퇴 후 모든 데이터가 영구적으로 삭제되며\n복구할 수 없습니다.',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             height: 1.5,
@@ -85,7 +85,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -101,7 +101,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
             child: const Text(
               '탈퇴하기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -137,7 +137,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                   const Text(
                     '회원 탈퇴',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       color: AppColors.gray900,
@@ -170,7 +170,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                     const Text(
                       '탈퇴 전 꼭 확인해주세요',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 22,
                         color: AppColors.gray900,
@@ -210,7 +210,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                             child: Text(
                               '위 내용을 모두 확인했으며, 회원 탈퇴에 동의합니다.',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w500,
                                 fontSize: 14,
                                 color: AppColors.gray700,
@@ -255,7 +255,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
           child: Text(
             text,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 15,
               height: 1.5,

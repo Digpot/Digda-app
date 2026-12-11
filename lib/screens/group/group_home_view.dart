@@ -244,7 +244,7 @@ class _GroupHomeViewState extends State<GroupHomeView>
                   child: Text(
                     '${widget.activityTotal - widget.activity.length}개 더 보기',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                       color: AppColors.primary,
@@ -376,7 +376,7 @@ class _HeroBlock extends StatelessWidget {
                         Text(
                           '$hello $emoji',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
                             height: 1.2,
@@ -391,7 +391,7 @@ class _HeroBlock extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 30,
                             height: 1.15,
@@ -538,7 +538,7 @@ class _GroupPanel extends StatelessWidget {
                     Text(
                       '지금 보는 그룹',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 11,
                         letterSpacing: 0.4,
@@ -551,7 +551,7 @@ class _GroupPanel extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 19,
                         height: 1.2,
@@ -577,7 +577,7 @@ class _GroupPanel extends StatelessWidget {
                         Text(
                           '전환',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 12,
                             color: AppColors.primary,
@@ -636,7 +636,7 @@ class _GroupPanel extends StatelessWidget {
                               child: Text(
                                 '+$extra',
                                 style: const TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 10,
                                   color: Colors.white,
@@ -651,7 +651,7 @@ class _GroupPanel extends StatelessWidget {
                   Text(
                     '${group.memberCount}명 함께',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                       color: Colors.white,
@@ -733,7 +733,7 @@ class _Avatar extends StatelessWidget {
       child: Text(
         initial,
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 13,
           color: color,
@@ -827,7 +827,7 @@ class _StatTile extends StatelessWidget {
                   Text(
                     count > 99 ? '99+' : '$count',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 24,
                       height: 1.0,
@@ -846,7 +846,7 @@ class _StatTile extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 11.5,
                   color: Colors.white.withValues(alpha: 0.88),
@@ -926,7 +926,7 @@ class _NextEventCard extends StatelessWidget {
                             Text(
                               '다가오는 일정',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w400,
                                 fontSize: 11,
                                 color: AppColors.gray400,
@@ -936,7 +936,7 @@ class _NextEventCard extends StatelessWidget {
                             Text(
                               '아직 잡힌 일정이 없어요',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 15,
                                 letterSpacing: -0.3,
@@ -951,7 +951,7 @@ class _NextEventCard extends StatelessWidget {
                             Text(
                               _whenLabel(e),
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 11,
                                 letterSpacing: 0.2,
@@ -964,7 +964,7 @@ class _NextEventCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 16,
                                 height: 1.2,
@@ -1082,7 +1082,7 @@ class _LedgerCard extends StatelessWidget {
                         Text(
                           '$month월에 우리가 쓴 돈',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 12,
                             color: Colors.white.withValues(alpha: 0.62),
@@ -1097,7 +1097,7 @@ class _LedgerCard extends StatelessWidget {
                       child: Text(
                         empty ? '아직 기록이 없어요' : formatWon(total),
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: empty ? 17 : 27,
                           height: 1.1,
@@ -1126,7 +1126,7 @@ class _LedgerCard extends StatelessWidget {
                       child: Text(
                         '$count건',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 11,
                           color: Colors.white.withValues(alpha: 0.8),
@@ -1237,7 +1237,7 @@ class _Chip extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 12.5,
                   letterSpacing: -0.2,
@@ -1465,7 +1465,7 @@ class _BentoTile extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 15.5,
                           height: 1.2,
@@ -1479,7 +1479,7 @@ class _BentoTile extends StatelessWidget {
                         maxLines: wide ? 1 : 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w400,
                           fontSize: 11.5,
                           height: 1.35,
@@ -1542,7 +1542,7 @@ class _ActivityTimeline extends StatelessWidget {
             const Text(
               '아직 새 소식이 없어요',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 15,
                 letterSpacing: -0.3,
@@ -1553,7 +1553,7 @@ class _ActivityTimeline extends StatelessWidget {
             const Text(
               '첫 기록을 남기면 여기에 쌓여요',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 12.5,
                 color: AppColors.gray500,
@@ -1571,7 +1571,7 @@ class _ActivityTimeline extends StatelessWidget {
                   child: Text(
                     '첫 일기 남기기',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                       color: Colors.white,
@@ -1697,7 +1697,7 @@ class _ActivityNode extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 13.5,
                                 letterSpacing: -0.2,
@@ -1711,7 +1711,7 @@ class _ActivityNode extends StatelessWidget {
                           Text(
                             _timeAgo,
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w400,
                               fontSize: 11,
                               color: AppColors.gray400,
@@ -1737,7 +1737,7 @@ class _ActivityNode extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w400,
                           fontSize: 12.5,
                           height: 1.4,
@@ -1788,7 +1788,7 @@ class _SectionHeader extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 18,
                   height: 1.2,
@@ -1800,7 +1800,7 @@ class _SectionHeader extends StatelessWidget {
               Text(
                 caption,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 12,
                   color: AppColors.gray500,

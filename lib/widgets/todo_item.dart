@@ -54,7 +54,7 @@ class TodoItem extends StatelessWidget {
                   Text(
                     text,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 15,
                       height: 1.3,
@@ -71,7 +71,7 @@ class TodoItem extends StatelessWidget {
                     Text(
                       completedDate!,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 11,
                         height: 1.3,

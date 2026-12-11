@@ -348,7 +348,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
                 child: Text(
                   '그룹 전환',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                     color: AppColors.gray900,
@@ -382,7 +382,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                         fontSize: 15,
                         color: scheduled ? AppColors.gray400 : AppColors.gray900,
@@ -391,7 +391,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
                     subtitle: Text(
                       scheduled ? '삭제 예정' : '${g.memberCount}명',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontSize: 12,
                         fontWeight:
                             scheduled ? FontWeight.w600 : FontWeight.w400,
@@ -463,7 +463,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
                 child: Text(
                   '그룹 멤버 (${group.memberCount}명)',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                     color: AppColors.gray900,
@@ -494,7 +494,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w600,
                               fontSize: 15,
                               color:
@@ -519,7 +519,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
                             child: const Text(
                               '차단됨',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 11,
                                 color: AppColors.primary,
@@ -533,7 +533,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
                         ? const Text(
                             '차단한 멤버예요. 마이페이지에서 해제할 수 있어요.',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontSize: 12,
                               color: AppColors.gray400,
                             ),
@@ -699,7 +699,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
             const Text(
               '삭제 예정인 그룹이에요',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
                 color: AppColors.gray900,
@@ -710,7 +710,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
               '이 그룹은 삭제 예정 상태라 들어갈 수 없어요.\n그룹 관리에서 복구하거나 다른 그룹을 선택해 주세요.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -724,7 +724,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
               child: const Text(
                 '그룹 관리로 이동',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.primary,
@@ -750,7 +750,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
               _errorMessage ?? '',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -763,7 +763,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
             child: const Text(
               '다시 시도',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -808,7 +808,7 @@ class _MemberSheetAvatar extends StatelessWidget {
         child: Text(
           initial,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: color,
@@ -844,7 +844,7 @@ class _SheetAction extends StatelessWidget {
       title: Text(
         label,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w600,
           fontSize: 15,
           color: AppColors.gray900,

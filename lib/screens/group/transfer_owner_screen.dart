@@ -88,7 +88,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
         title: const Text(
           '방장 양도 확인',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -97,7 +97,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
         content: Text(
           '${target.name}님에게 방장을 양도할까요?\n양도 후에는 되돌릴 수 없어요.',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             height: 1.5,
@@ -110,7 +110,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -122,7 +122,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
             child: const Text(
               '양도하기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -178,7 +178,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                     child: Text(
                       '방장 양도',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 20,
                         color: AppColors.gray900,
@@ -228,7 +228,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                           child: Text(
                                             '$groupName 방장 양도',
                                             style: const TextStyle(
-                                              fontFamily: 'Inter',
+                                              fontFamily: 'Pretendard',
                                               fontWeight: FontWeight.w700,
                                               fontSize: 14,
                                               color: AppColors.primary,
@@ -242,7 +242,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                     const Text(
                                       '양도하면 모든 권한이 새 방장에게 넘어가며, 본인은 일반 멤버가 됩니다.',
                                       style: TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w400,
                                         fontSize: 13,
                                         height: 1.5,
@@ -256,7 +256,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                               const Text(
                                 '새 방장 선택',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 15,
                                   color: AppColors.gray900,
@@ -271,7 +271,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                     child: Text(
                                       '양도할 수 있는 멤버가 없어요',
                                       style: TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14,
                                         color: AppColors.gray500,
@@ -326,14 +326,14 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                                       errorBuilder: (_, __, ___) => Center(
                                                         child: Text(
                                                           m.name.isNotEmpty ? m.name[0] : '?',
-                                                          style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w700, fontSize: 14, color: color),
+                                                          style: TextStyle(fontFamily: 'Pretendard', fontWeight: FontWeight.w700, fontSize: 14, color: color),
                                                         ),
                                                       ),
                                                     )
                                                   : Center(
                                                       child: Text(
                                                         m.name.isNotEmpty ? m.name[0] : '?',
-                                                        style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w700, fontSize: 14, color: color),
+                                                        style: TextStyle(fontFamily: 'Pretendard', fontWeight: FontWeight.w700, fontSize: 14, color: color),
                                                       ),
                                                     ),
                                             ),
@@ -342,7 +342,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                               child: Text(
                                                 m.name,
                                                 style: const TextStyle(
-                                                  fontFamily: 'Inter',
+                                                  fontFamily: 'Pretendard',
                                                   fontWeight: FontWeight.w600,
                                                   fontSize: 14,
                                                   color: AppColors.gray900,
@@ -409,7 +409,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                           : Text(
                               '양도하기',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 15,
                                 color: canSubmit
@@ -441,7 +441,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
               _errorMessage ?? '',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -454,7 +454,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
             child: const Text(
               '다시 시도',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,

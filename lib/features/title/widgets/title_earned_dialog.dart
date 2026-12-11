@@ -64,7 +64,7 @@ class _TitleEarnedDialogState extends State<TitleEarnedDialog>
               Text(
                 '칭호 획득!',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 18,
                   color: def.accent,
@@ -107,7 +107,7 @@ class _TitleEarnedDialogState extends State<TitleEarnedDialog>
                 def.name,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
                   color: AppColors.gray900,
@@ -118,7 +118,7 @@ class _TitleEarnedDialogState extends State<TitleEarnedDialog>
                 def.description,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13,
                   color: AppColors.gray500,
@@ -135,7 +135,7 @@ class _TitleEarnedDialogState extends State<TitleEarnedDialog>
                 child: Text(
                   _earnedInfo,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 11.5,
                     color: def.accent,
@@ -157,7 +157,7 @@ class _TitleEarnedDialogState extends State<TitleEarnedDialog>
                   child: const Text(
                     '확인',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: AppColors.white,
