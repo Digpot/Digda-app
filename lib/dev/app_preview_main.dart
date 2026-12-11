@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../app_router.dart';
@@ -30,6 +31,14 @@ Future<void> main() async {
     await Di.userSession.refresh();
   } catch (e) {
     MockApiInterceptor.note("ERR profile $e");
+  }
+  // 모찌 탭 첫 진입 온보딩·디코 컷씬은 건너뛴다(본 화면을 보려고).
+  if (Uri.base.queryParameters['intro'] != '1') {
+    const s = FlutterSecureStorage();
+    try {
+      await s.write(key: 'digda.characterIntroSeen', value: 'true');
+      await s.write(key: 'digda.dikoIntroSeen.', value: 'true');
+    } catch (_) {}
   }
   final route = Uri.base.queryParameters['route'] ?? '/group-home';
   runApp(_PreviewApp(route: route));

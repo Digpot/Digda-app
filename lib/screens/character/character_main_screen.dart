@@ -405,7 +405,7 @@ class _CharacterMainScreenState extends State<CharacterMainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.gray50,
       body: Stack(
         children: [
           SafeArea(
@@ -1039,10 +1039,10 @@ class _MiniTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.gray50,
-      borderRadius: BorderRadius.circular(14),
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(18),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -1052,7 +1052,7 @@ class _MiniTile extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(icon, color: AppColors.primary, size: 20),
@@ -1090,15 +1090,7 @@ class _StatusCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.gray100),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(24),
       ),
       child: Column(
         children: [
@@ -1688,10 +1680,10 @@ class _DownloadOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: unlocked ? AppColors.gray50 : AppColors.gray100,
-      borderRadius: BorderRadius.circular(14),
+      color: unlocked ? AppColors.white : AppColors.gray100,
+      borderRadius: BorderRadius.circular(18),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(18),
         onTap: unlocked ? onTap : null,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
