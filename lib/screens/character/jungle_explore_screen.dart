@@ -191,7 +191,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
               const Text(
                 '정글 완전 정복!',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
                   color: Colors.white,
@@ -202,7 +202,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                 '모찌가 밀림의 모든 비밀을\n찾아냈어요. 진짜 탐험가네요!',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13.5,
                   height: 1.55,
@@ -226,7 +226,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                   child: const Text(
                     '최고야!',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                     ),
@@ -341,7 +341,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                   s.name,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
                     color: Colors.white,
@@ -363,7 +363,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                     child: Text(
                       '탐험 완료 ✓',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 10,
                         color: s.glow,
@@ -400,7 +400,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                 '다음 업데이트에서\n더 깊은 밀림이 열려요',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 11.5,
                   height: 1.4,
@@ -479,7 +479,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
               child: Text(
                 '🔍 ${s.name} 탐험하기',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: Colors.white,
@@ -525,7 +525,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
               const Text(
                 '정글 탐험',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 19,
                   color: Colors.white,
@@ -553,7 +553,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                     child: Text(
                       '${done >= total ? '🏆' : '🌿'} $done/$total · ${altitude}m',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 12.5,
                         color: done >= total
@@ -614,7 +614,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 12,
                       color: target.glow,
@@ -654,7 +654,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
               Text(
                 '열기구 조종법',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 16,
                   color: Colors.white,
@@ -665,7 +665,7 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                 '화면을 꾹 누르고 있으면\n모찌 열기구가 그쪽으로 날아가요!\n밀림 속 유적에 다가가면 탐험할 수 있어요.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13,
                   height: 1.55,
@@ -1932,7 +1932,7 @@ class _JungleSpotSheet extends StatelessWidget {
                               child: Text(
                                 '🌿 정글 탐험',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 11,
                                   color: s.glow,
@@ -1943,7 +1943,7 @@ class _JungleSpotSheet extends StatelessWidget {
                             Text(
                               '${s.name} 도착!',
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w800,
                                 fontSize: 21,
                                 color: Colors.white,
@@ -1953,7 +1953,7 @@ class _JungleSpotSheet extends StatelessWidget {
                             Text(
                               s.tagline,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 13,
                                 color: Color(0xFFB7D9C0),
@@ -1983,7 +1983,7 @@ class _JungleSpotSheet extends StatelessWidget {
                                 Text(
                                   stat.$1,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w600,
                                     fontSize: 11,
                                     color: Color(0xFF8FB89A),
@@ -1993,7 +1993,7 @@ class _JungleSpotSheet extends StatelessWidget {
                                 Text(
                                   stat.$2,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w800,
                                     fontSize: 12.5,
                                     color: Colors.white,
@@ -2013,7 +2013,7 @@ class _JungleSpotSheet extends StatelessWidget {
                     child: Text(
                       s.story,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w500,
                         fontSize: 13.5,
                         height: 1.65,
@@ -2066,7 +2066,7 @@ class _JungleSpotSheet extends StatelessWidget {
                       child: const Text(
                         '계속 탐험하기',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 16,
                         ),
@@ -2114,7 +2114,7 @@ class _JungleCard extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: Colors.white,
@@ -2197,7 +2197,7 @@ class _JungleTimelineRow extends StatelessWidget {
                         child: Text(
                           year,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 11,
                             color: accent,
@@ -2209,7 +2209,7 @@ class _JungleTimelineRow extends StatelessWidget {
                         child: Text(
                           title,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 13.5,
                             color: Colors.white,
@@ -2222,7 +2222,7 @@ class _JungleTimelineRow extends StatelessWidget {
                   Text(
                     desc,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 12.5,
                       height: 1.5,

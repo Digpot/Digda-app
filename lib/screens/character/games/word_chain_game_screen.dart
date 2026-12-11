@@ -325,7 +325,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
         content: Text(
           message,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w600,
             fontSize: 15,
             color: AppColors.gray900,
@@ -396,7 +396,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
             _errorMessage ?? '게임을 찾을 수 없어요.',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               color: AppColors.gray700,
@@ -517,7 +517,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                   : const Text(
                       '방장이 시작하길 기다리는 중...',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 13.5,
                         color: AppColors.gray500,
@@ -555,7 +555,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
               child: Text(
                 _rejectNote!,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 12.5,
                   color: AppColors.primary,
@@ -582,7 +582,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
             child: Text(
               '탈락했어요 — 남은 대결을 구경할 수 있어요 👀',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 12.5,
                 color: AppColors.gray500,
@@ -631,7 +631,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
             child: Text(
               lastChar,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 24,
                 color: Colors.white,
@@ -651,7 +651,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                           : '$turnName님 차례...',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 14.5,
                     color: myTurn ? AppColors.primary : AppColors.gray900,
@@ -661,7 +661,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                 Text(
                   '단어 ${game.entries.length - 1}개째 이어지는 중',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 11.5,
                     color: AppColors.gray500,
@@ -712,7 +712,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                         ? '${p.name} (나)'
                         : p.name,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 11.5,
                   color: p.eliminated
@@ -753,7 +753,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                 child: Text(
                   '🎬 시작 단어: ${e.word}',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
                     color: AppColors.gray900,
@@ -777,7 +777,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                   child: Text(
                     e.userName ?? '',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w600,
                       fontSize: 10.5,
                       color: AppColors.gray400,
@@ -799,7 +799,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                   child: Text(
                     e.word,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 15,
                       color: isMine ? Colors.white : AppColors.gray900,
@@ -833,7 +833,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                     ? '「${game.lastWord?.characters.last ?? ''}」(으)로 시작하는 단어'
                     : '내 차례를 기다리는 중...',
                 hintStyle: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontSize: 13.5,
                   color: AppColors.gray400,
                 ),
@@ -862,7 +862,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                 ),
               ),
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 14.5,
                 color: AppColors.gray900,
@@ -927,7 +927,7 @@ class _ResultDialog extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 20,
                 color: AppColors.gray900,
@@ -938,7 +938,7 @@ class _ResultDialog extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -962,7 +962,7 @@ class _ResultDialog extends StatelessWidget {
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),

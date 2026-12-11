@@ -164,7 +164,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
           const Text(
             '우리 가계부',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 20,
               color: AppColors.gray900,
@@ -232,7 +232,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
                 Text(
                   '${_month.year}년 ${_month.month}월',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 19,
                     color: AppColors.gray900,
@@ -252,7 +252,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
                     child: const Text(
                       '이번 달',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 11,
                         color: AppColors.primary,
@@ -288,7 +288,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
                 _errorMessage!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   color: AppColors.gray700,
@@ -301,7 +301,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
               child: const Text(
                 '다시 시도',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
                   color: AppColors.primary,
@@ -387,7 +387,7 @@ class _TotalHeroCard extends StatelessWidget {
           Text(
             '${summary.month}월에 쓴 돈',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 13,
               color: AppColors.white.withValues(alpha: 0.65),
@@ -400,7 +400,7 @@ class _TotalHeroCard extends StatelessWidget {
             child: Text(
               formatWon(summary.totalAmount),
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 34,
                 height: 1.1,
@@ -473,7 +473,7 @@ class _DiffBadge extends StatelessWidget {
           Text(
             '지난달보다 ${formatWon(diff.abs())} ${spentMore ? '더' : '덜'} 썼어요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 12,
               color: color,
@@ -505,7 +505,7 @@ class _HeroStat extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w500,
             fontSize: 11,
             color: AppColors.white.withValues(alpha: 0.55),
@@ -515,7 +515,7 @@ class _HeroStat extends StatelessWidget {
         Text(
           value,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 15,
             color: AppColors.white,
@@ -569,7 +569,7 @@ class _CategoryBreakdown extends StatelessWidget {
                             Text(
                               top.label,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 12,
                                 color: AppColors.gray500,
@@ -579,7 +579,7 @@ class _CategoryBreakdown extends StatelessWidget {
                             Text(
                               '${(top.ratio * 100).round()}%',
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w800,
                                 fontSize: 22,
                                 color: AppColors.ledgerInk,
@@ -635,7 +635,7 @@ class _LegendRow extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 13,
               color: AppColors.gray700,
@@ -645,7 +645,7 @@ class _LegendRow extends StatelessWidget {
         Text(
           '${formatAmountCompact(stat.amount)}원',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 13,
             color: AppColors.ledgerInk,
@@ -787,7 +787,7 @@ class _MemberBar extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
                   color: AppColors.gray800,
@@ -797,7 +797,7 @@ class _MemberBar extends StatelessWidget {
             Text(
               formatWon(stat.amount),
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 14,
                 color: AppColors.ledgerInk,
@@ -810,7 +810,7 @@ class _MemberBar extends StatelessWidget {
                 '${(stat.ratio * 100).round()}%',
                 textAlign: TextAlign.right,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
                   color: AppColors.gray500,
@@ -862,7 +862,7 @@ class _DailyChart extends StatelessWidget {
             Text(
               '${peakDay.key}일에 제일 많이 썼어요 · ${formatWon(peakDay.value)}',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
                 color: AppColors.gray600,
@@ -905,7 +905,7 @@ class _DailyChart extends StatelessWidget {
   Widget _axisLabel(String text) => Text(
         text,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w500,
           fontSize: 11,
           color: AppColors.gray400,
@@ -1010,7 +1010,7 @@ class _ScheduleRow extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
                         color: AppColors.gray900,
@@ -1020,7 +1020,7 @@ class _ScheduleRow extends StatelessWidget {
                     Text(
                       '${stat.startDate.month}월 ${stat.startDate.day}일 · ${stat.entryCount}건',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
                         color: AppColors.gray500,
@@ -1033,7 +1033,7 @@ class _ScheduleRow extends StatelessWidget {
               Text(
                 formatWon(stat.amount),
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 15,
                   color: AppColors.ledgerInk,
@@ -1063,7 +1063,7 @@ class _SectionTitle extends StatelessWidget {
     return Text(
       text,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w700,
         fontSize: 16,
         color: AppColors.gray900,
@@ -1116,7 +1116,7 @@ class _EmptyLedger extends StatelessWidget {
           const Text(
             '이 달엔 기록된 지출이 없어요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 15,
               color: AppColors.gray800,
@@ -1127,7 +1127,7 @@ class _EmptyLedger extends StatelessWidget {
             '일정을 만들 때 금액을 함께 적으면\n여기에 우리가 쓴 돈이 모여요.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 13,
               height: 1.5,

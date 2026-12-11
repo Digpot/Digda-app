@@ -405,7 +405,7 @@ class ChristmasBadge extends StatelessWidget {
           Text(
             left == 0 ? '메리 크리스마스!' : '크리스마스 D-$left',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 12,
               color: Colors.white,

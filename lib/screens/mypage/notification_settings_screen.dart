@@ -108,7 +108,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                   const Text(
                     '알림 설정',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       color: AppColors.gray900,
@@ -171,7 +171,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                     child: Text(
                       '카테고리별 알림',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 13,
                         color: AppColors.gray400,
@@ -283,7 +283,7 @@ class _NotiTipCard extends StatelessWidget {
                 Text(
                   '알림이 안 온다면?',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: AppColors.gray900,
@@ -293,7 +293,7 @@ class _NotiTipCard extends StatelessWidget {
                 Text(
                   '휴대폰 시스템 설정에서 디그팟 알림이 꺼져 있으면 위 설정과 관계없이 알림이 오지 않을 수 있어요.',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12.5,
                     height: 1.5,
@@ -355,7 +355,7 @@ class _NotiFooter extends StatelessWidget {
               allOn ? '탭하면 모든 알림을 꺼요' : '탭하면 모든 알림을 켜요',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 13.5,
                 color: allOn ? AppColors.primary : AppColors.gray500,
@@ -366,7 +366,7 @@ class _NotiFooter extends StatelessWidget {
               '필요한 알림만 켜고 디그팟을 편하게 즐겨요 🐾',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 12,
                 height: 1.4,
@@ -406,7 +406,7 @@ class _GlobalToggle extends StatelessWidget {
                 Text(
                   '전체 푸시 알림',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: AppColors.gray900,
@@ -416,7 +416,7 @@ class _GlobalToggle extends StatelessWidget {
                 Text(
                   '꺼두면 모든 카테고리 알림이 발송되지 않아요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
                     color: AppColors.gray500,
@@ -469,7 +469,7 @@ class _CategoryRow extends StatelessWidget {
                 Text(
                   title,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: enabled ? AppColors.gray900 : AppColors.gray400,
@@ -479,7 +479,7 @@ class _CategoryRow extends StatelessWidget {
                 Text(
                   subtitle,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
                     color: AppColors.gray500,

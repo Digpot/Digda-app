@@ -33,7 +33,7 @@ class AppOutlineButton extends StatelessWidget {
         child: Text(
           text,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 15,
             height: 1.21,

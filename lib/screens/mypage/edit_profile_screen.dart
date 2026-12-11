@@ -125,7 +125,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   const Text(
                     '프로필 편집',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       color: AppColors.gray900,
@@ -137,7 +137,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     child: Text(
                       _saving ? '저장 중...' : '저장',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: _saving ? AppColors.gray400 : AppColors.primary,
@@ -202,7 +202,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             child: Text(
                               _imageCleared ? '기본 아바타로 초기화 됨' : '사진 변경',
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w400,
                                 fontSize: 13,
                                 color: AppColors.gray500,
@@ -242,7 +242,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               child: Text(
                                 '칭호 수집가',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 14,
                                   color: AppColors.gray900,
@@ -301,7 +301,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Text(
       label,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w700,
         fontSize: 14,
         color: AppColors.gray900,
@@ -319,7 +319,7 @@ class _NameInput extends StatelessWidget {
     return TextField(
       controller: controller,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w400,
         fontSize: 15,
         color: AppColors.gray900,
@@ -373,7 +373,7 @@ class _ProviderBadge extends StatelessWidget {
             child: Text(
               provider.substring(0, 1).toUpperCase(),
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
                 color: fg,
@@ -384,7 +384,7 @@ class _ProviderBadge extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 15,
               color: AppColors.gray900,

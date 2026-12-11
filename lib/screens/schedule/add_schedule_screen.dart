@@ -253,7 +253,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                   Text(
                     _isEdit ? '일정 수정' : '일정 등록',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       color: AppColors.gray900,
@@ -302,7 +302,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                             child: Text(
                               '~',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontSize: 16,
                                 color: AppColors.gray400,
                               ),
@@ -325,7 +325,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                           const Text(
                             '하루 종일',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w500,
                               fontSize: 14,
                               color: AppColors.gray700,
@@ -355,7 +355,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                               child: Text(
                                 '~',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontSize: 16,
                                   color: AppColors.gray400,
                                 ),
@@ -378,7 +378,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                             child: Text(
                               '종료 시간이 시작 시간보다 빠를 수 없어요',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 12,
                                 color: AppColors.primary,
@@ -431,7 +431,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                                     ? '참가자 선택'
                                     : '${_selectedIds.length}명 참가',
                                 style: const TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14,
                                   color: AppColors.gray500,
@@ -449,7 +449,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                           const Text(
                             '선택',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w500,
                               fontSize: 12,
                               color: AppColors.gray400,
@@ -460,7 +460,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                             Text(
                               '${_expenses.length}건',
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 12,
                                 color: AppColors.gray500,
@@ -499,7 +499,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
     return Text(
       label,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w700,
         fontSize: 14,
         color: AppColors.gray900,
@@ -549,7 +549,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
     return TextField(
       controller: controller,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w400,
         fontSize: 15,
         color: AppColors.gray900,
@@ -557,7 +557,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 15,
           color: AppColors.gray300,
@@ -592,7 +592,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
           Text(
             label,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 11,
               color: AppColors.gray400,
@@ -608,7 +608,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                 child: Text(
                   '${date.month}/${date.day}',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
                     color: AppColors.gray900,
@@ -632,7 +632,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
       child: Text(
         value,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 15,
           color: AppColors.gray900,
@@ -663,7 +663,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                 child: Text(
                   initial,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: color,
@@ -675,7 +675,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
               child: Text(
                 initial,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: color,
@@ -797,7 +797,7 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
           Text(
             '${_local.length}명 선택됨',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 14,
               color: AppColors.gray700,
@@ -813,7 +813,7 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
                 child: Text(
                   '나',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: AppColors.gray500,
@@ -830,7 +830,7 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
               child: Text(
                 '멤버 (${others.length})',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: AppColors.gray500,
@@ -892,7 +892,7 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
               child: Text(
                 m.name,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 16,
                   color: AppColors.gray900,
@@ -924,7 +924,7 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
       child: Text(
         name.isNotEmpty ? name[0] : '?',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 16,
           color: color,
@@ -1006,7 +1006,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
           Text(
             widget.title,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 18,
               color: AppColors.gray900,
@@ -1029,7 +1029,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
                     child: Text(
                       '${_display.year}년 ${_display.month}월',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                         color: AppColors.gray900,
@@ -1067,7 +1067,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
                     child: Text(
                       labels[i],
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
                         color: colors[i],
@@ -1118,7 +1118,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                     color: AppColors.white,
@@ -1184,7 +1184,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
             Text(
               '${day.day}',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: (isSelected || isToday)
                     ? FontWeight.w700
                     : FontWeight.w400,
@@ -1301,7 +1301,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
           Text(
             widget.title,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 18,
               color: AppColors.gray900,
@@ -1378,7 +1378,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
                               child: Text(
                                 '$h',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: selected
                                       ? FontWeight.w700
                                       : FontWeight.w400,
@@ -1399,7 +1399,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
                       child: Text(
                         ':',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 28,
                           color: AppColors.gray700,
@@ -1425,7 +1425,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
                               child: Text(
                                 index.toString().padLeft(2, '0'),
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: selected
                                       ? FontWeight.w700
                                       : FontWeight.w400,
@@ -1452,7 +1452,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
             child: Text(
               '${_isAm ? '오전' : '오후'} $_hour12:${_minute.toString().padLeft(2, '0')}',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -1477,7 +1477,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                     color: AppColors.white,
@@ -1515,7 +1515,7 @@ class _AmPmToggle extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 15,
               color: selected ? AppColors.white : AppColors.gray400,

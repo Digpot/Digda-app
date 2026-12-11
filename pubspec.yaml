@@ -60,13 +60,23 @@ flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/images/digda_icon.png"
-  adaptive_icon_background: "#FF6B6B"
+  adaptive_icon_background: "#1F5C46"
   adaptive_icon_foreground: "assets/images/digda_icon_foreground.png"
   remove_alpha_ios: true
 
 flutter:
   uses-material-design: true
   fonts:
+    - family: Pretendard
+      fonts:
+        - asset: assets/fonts/Pretendard-Regular.otf
+          weight: 400
+        - asset: assets/fonts/Pretendard-Medium.otf
+          weight: 500
+        - asset: assets/fonts/Pretendard-SemiBold.otf
+          weight: 600
+        - asset: assets/fonts/Pretendard-Bold.otf
+          weight: 700
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-Regular.ttf

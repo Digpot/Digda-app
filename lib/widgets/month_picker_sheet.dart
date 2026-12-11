@@ -157,7 +157,7 @@ class _MonthPickerSheetState extends State<_MonthPickerSheet> {
                 child: Text(
                   widget.title,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 18,
                     color: AppColors.gray900,
@@ -198,7 +198,7 @@ class _MonthPickerSheetState extends State<_MonthPickerSheet> {
                 '$_year년',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 22,
                   color: AppColors.gray900,
@@ -211,7 +211,7 @@ class _MonthPickerSheetState extends State<_MonthPickerSheet> {
                 Text(
                   count == 0 ? '기록 없음' : '$count개 달에 기록',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 12,
                     color: count == 0 ? AppColors.gray400 : AppColors.primary,
@@ -282,7 +282,7 @@ class _MonthPickerSheetState extends State<_MonthPickerSheet> {
                     Text(
                       notice,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 12,
                         color: AppColors.primary,
@@ -306,7 +306,7 @@ class _MonthPickerSheetState extends State<_MonthPickerSheet> {
                     const Text(
                       '테두리만 있는 달은 기록된 지출이 없어요',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w500,
                         fontSize: 12,
                         color: AppColors.gray500,
@@ -413,7 +413,7 @@ class _MonthCell extends StatelessWidget {
               Text(
                 '$month월',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w700,
                   fontSize: 16,
                   color: foreground,

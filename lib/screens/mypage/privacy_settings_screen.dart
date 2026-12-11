@@ -76,7 +76,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
                   const Text(
                     '개인정보 관리',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       color: AppColors.gray900,
@@ -155,7 +155,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
             child: Text(
               '탈퇴 시 모든 데이터가 삭제되며 복구할 수 없습니다.',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 12,
                 color: AppColors.gray400,
@@ -210,7 +210,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
           Text(
             profile.name,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 20,
               color: AppColors.gray900,
@@ -220,7 +220,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
           Text(
             profile.email ?? '-',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 14,
               color: AppColors.gray500,
@@ -236,7 +236,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
   Widget _initialAvatar(String initial) => Text(
         initial,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 28,
           color: AppColors.white,
@@ -259,7 +259,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
       child: Text(
         label,
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w600,
           fontSize: 12,
           color: fg,
@@ -311,7 +311,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
       child: Text(
         label,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w600,
           fontSize: 13,
           color: AppColors.gray500,
@@ -346,7 +346,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
             child: Text(
               label,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -357,7 +357,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
             child: Text(
               value,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray900,
@@ -396,7 +396,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
               child: Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 15,
                   color: labelColor ?? AppColors.gray900,
@@ -424,7 +424,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
         title: const Text(
           '로그아웃',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -433,7 +433,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
         content: const Text(
           '정말 로그아웃 하시겠어요?',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -445,7 +445,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -469,7 +469,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
             child: const Text(
               '로그아웃',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,

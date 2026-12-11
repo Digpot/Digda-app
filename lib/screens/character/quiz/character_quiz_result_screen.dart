@@ -120,7 +120,7 @@ class _CharacterQuizResultScreenState extends State<CharacterQuizResultScreen>
                           child: Text(
                             '진화! ${_stageName(widget.result.stageBefore)} → ${widget.result.character.stageDisplayName} 🌟',
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w700,
                               fontSize: 13,
                               color: AppColors.gray900,
@@ -140,7 +140,7 @@ class _CharacterQuizResultScreenState extends State<CharacterQuizResultScreen>
                           child: Text(
                             '레벨업! Lv. ${widget.result.character.level}',
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w700,
                               fontSize: 13,
                               color: AppColors.white,
@@ -172,7 +172,7 @@ class _CharacterQuizResultScreenState extends State<CharacterQuizResultScreen>
                               child: Text(
                                 '정답: $correctOptionLabel',
                                 style: const TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 14,
                                   color: AppColors.gray900,
@@ -227,7 +227,7 @@ class _CharacterQuizResultScreenState extends State<CharacterQuizResultScreen>
                   child: const Text(
                     '확인',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 16,
                     ),
@@ -270,7 +270,7 @@ class _Verdict extends StatelessWidget {
             Text(
               label,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
                 color: Colors.white,
@@ -302,7 +302,7 @@ class _Question extends StatelessWidget {
           Text(
             quiz.question,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 15,
               height: 1.5,
@@ -313,7 +313,7 @@ class _Question extends StatelessWidget {
           Text(
             '내 답: ${result.selectedIndex}번 · ${quiz.options[result.selectedIndex - 1]}',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 13,
               color: AppColors.gray700,
@@ -347,7 +347,7 @@ class _PracticeNotice extends StatelessWidget {
           Text(
             '연습 모드 · 경험치는 오르지 않아요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 13,
               color: AppColors.gray500,
@@ -412,7 +412,7 @@ class _RewardChip extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 13,
               color: color == const Color(0xFFFCD34D)
@@ -424,7 +424,7 @@ class _RewardChip extends StatelessWidget {
           Text(
             value,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 16,
               color: AppColors.gray900,

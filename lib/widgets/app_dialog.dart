@@ -18,7 +18,7 @@ void showConfirmDialog(
       title: Text(
         title,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 17,
           color: AppColors.gray900,
@@ -27,7 +27,7 @@ void showConfirmDialog(
       content: Text(
         message,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 14,
           color: AppColors.gray700,
@@ -39,7 +39,7 @@ void showConfirmDialog(
           child: Text(
             cancelLabel,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 14,
               color: AppColors.gray500,
@@ -54,7 +54,7 @@ void showConfirmDialog(
           child: Text(
             confirmLabel,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 14,
               color: confirmColor ?? AppColors.primary,
@@ -119,7 +119,7 @@ void showAppSnackBar(
               child: Text(
                 message,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
                   height: 1.35,
@@ -171,7 +171,7 @@ void showErrorDialog(
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -182,7 +182,7 @@ void showErrorDialog(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -206,7 +206,7 @@ void showErrorDialog(
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
@@ -256,7 +256,7 @@ void showLimitDialog(
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -267,7 +267,7 @@ void showLimitDialog(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -291,7 +291,7 @@ void showLimitDialog(
                 child: Text(
                   confirmLabel,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
@@ -357,7 +357,7 @@ Future<void> showInfoDialog(
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -368,7 +368,7 @@ Future<void> showInfoDialog(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -395,7 +395,7 @@ Future<void> showInfoDialog(
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
@@ -442,7 +442,7 @@ Future<void> showErrorPopup(
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -453,7 +453,7 @@ Future<void> showErrorPopup(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontSize: 14,
                 height: 1.55,
                 color: AppColors.gray600,

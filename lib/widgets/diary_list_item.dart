@@ -40,7 +40,7 @@ class DiaryListItem extends StatelessWidget {
                   Text(
                     title,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       height: 1.21,
@@ -52,7 +52,7 @@ class DiaryListItem extends StatelessWidget {
                   Text(
                     preview,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 12,
                       height: 1.21,
@@ -66,7 +66,7 @@ class DiaryListItem extends StatelessWidget {
                   Text(
                     date,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 11,
                       height: 1.21,

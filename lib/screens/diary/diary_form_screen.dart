@@ -412,7 +412,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                   const Text(
                     '일기 작성 완료!',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 18,
                       color: _ink,
@@ -434,7 +434,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                         Text(
                           '모찌 경험치 +10',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
                             color: AppColors.primary,
@@ -448,7 +448,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                     '내일 또 작성해주세요~',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 13.5,
                       height: 1.4,
@@ -472,7 +472,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                       child: const Text(
                         '확인',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 16,
                         ),
@@ -508,7 +508,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
         title: const Text(
           '변경사항이 저장되지 않아요',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 16,
             color: _ink,
@@ -517,7 +517,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
         content: const Text(
           '편집을 중단하고 나갈까요?',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontSize: 14,
             color: _sub,
           ),
@@ -610,7 +610,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
               child: Text(
                 '취소',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 15,
                   color: _sub,
@@ -623,7 +623,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
               child: Text(
                 title,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 17,
                   letterSpacing: -0.3,
@@ -650,7 +650,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                   : Text(
                       '저장',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: _canSave ? _coral : _muted,
@@ -785,7 +785,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
             Text(
               '$_totalImages/$_maxImages',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 11,
                 color: disabled ? _muted : _sub,
@@ -908,7 +908,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                   Text(
                     label,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 11,
                       color: _muted,
@@ -918,7 +918,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                   Text(
                     value,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: valueColor,
@@ -937,7 +937,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
   Widget _buildSectionLabel(String text) => Text(
         text,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 13,
           color: _muted,
@@ -972,7 +972,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
             Text(
               label,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
                 color: selected ? _coral : _sub,
@@ -1003,7 +1003,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                 LengthLimitingTextInputFormatter(_maxTitle),
               ],
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
                 color: _ink,
@@ -1012,7 +1012,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                 border: InputBorder.none,
                 hintText: '오늘의 제목을 적어주세요',
                 hintStyle: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 16,
                   color: _muted,
@@ -1026,7 +1026,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
           Text(
             '$len/$_maxTitle',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 11,
               color: _muted,
@@ -1055,7 +1055,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
         cursorWidth: 2.5,
         keyboardType: TextInputType.multiline,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w500,
           fontSize: 15,
           height: 1.7,
@@ -1067,7 +1067,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
           counterText: '',
           hintText: '오늘의 소중한 순간을 기록해보세요...',
           hintStyle: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w500,
             fontSize: 15,
             height: 1.7,
@@ -1106,7 +1106,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
           Text(
             '$len자',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 13,
               color: _muted,
@@ -1349,7 +1349,7 @@ class _LocationSearchSheetState extends State<_LocationSearchSheet> {
             const Text(
               '장소 검색',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 17,
                 letterSpacing: -0.3,
@@ -1369,7 +1369,7 @@ class _LocationSearchSheetState extends State<_LocationSearchSheet> {
                       textInputAction: TextInputAction.search,
                       onSubmitted: (_) => _runSearch(),
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 15,
                         color: _ink,
@@ -1406,7 +1406,7 @@ class _LocationSearchSheetState extends State<_LocationSearchSheet> {
                       child: Text(
                         '검색',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
                           color: isConfigured ? AppColors.white : _muted,
@@ -1467,7 +1467,7 @@ class _LocationSearchSheetState extends State<_LocationSearchSheet> {
           title: Text(
             p.name,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 15,
               color: _ink,
@@ -1478,7 +1478,7 @@ class _LocationSearchSheetState extends State<_LocationSearchSheet> {
                 ? p.roadAddressName
                 : p.addressName,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 12,
               color: _muted,
@@ -1515,7 +1515,7 @@ class _SheetHint extends StatelessWidget {
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 14,
                 color: Color(0xFF4E5968),
@@ -1526,7 +1526,7 @@ class _SheetHint extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 12,
                 color: Color(0xFF8B95A1),

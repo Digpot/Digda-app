@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/colors.dart';
+import 'tap_scale.dart';
 
 class FeatureCard extends StatelessWidget {
   final IconData icon;
@@ -34,14 +35,14 @@ class FeatureCard extends StatelessWidget {
     final effectiveSubtitleColor =
         isDisabled ? AppColors.gray300 : AppColors.gray500;
 
-    return GestureDetector(
+    return TapScale(
       onTap: isDisabled ? null : onTap,
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         decoration: BoxDecoration(
           color: isDisabled ? AppColors.gray50 : cardBgColor,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(22),
           border: Border.all(
             color: isDisabled ? AppColors.gray100 : Colors.transparent,
             width: 1,
@@ -56,7 +57,7 @@ class FeatureCard extends StatelessWidget {
                 color: isDisabled
                     ? AppColors.gray100
                     : iconBgColor,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(16),
               ),
               child: Icon(icon, size: 24, color: effectiveIconColor),
             ),
@@ -69,7 +70,7 @@ class FeatureCard extends StatelessWidget {
                   Text(
                     title,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 17,
                       height: 1.3,
@@ -81,7 +82,7 @@ class FeatureCard extends StatelessWidget {
                   Text(
                     subtitle,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 13,
                       height: 1.4,

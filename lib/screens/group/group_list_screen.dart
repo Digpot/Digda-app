@@ -91,7 +91,7 @@ class _GroupListScreenState extends State<GroupListScreen> {
         title: const Text(
           '그룹방을 복구할까요?',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -100,7 +100,7 @@ class _GroupListScreenState extends State<GroupListScreen> {
         content: Text(
           '"${g.name}" 그룹방을 복구하면\n모든 데이터가 그대로 유지됩니다.',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -112,7 +112,7 @@ class _GroupListScreenState extends State<GroupListScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -124,7 +124,7 @@ class _GroupListScreenState extends State<GroupListScreen> {
             child: const Text(
               '복구하기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -188,7 +188,7 @@ class _GroupListScreenState extends State<GroupListScreen> {
                         Text(
                           '내 그룹방',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 24,
                             height: 1.25,
@@ -199,7 +199,7 @@ class _GroupListScreenState extends State<GroupListScreen> {
                         Text(
                           '함께 기록하는 우리 공간',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w500,
                             fontSize: 13,
                             color: AppColors.gray500,
@@ -432,7 +432,7 @@ class _ActionButton extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 15,
                   color: fg,
@@ -473,7 +473,7 @@ class _EmptyState extends StatelessWidget {
           const Text(
             '아직 그룹방이 없어요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 16,
               color: AppColors.gray800,
@@ -484,7 +484,7 @@ class _EmptyState extends StatelessWidget {
             '새 그룹방을 만들거나\n초대 코드로 참여해보세요',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 13,
               height: 1.5,
@@ -552,7 +552,7 @@ class _GroupLimitGuideDialog extends StatelessWidget {
               '그룹방 안내',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -576,7 +576,7 @@ class _GroupLimitGuideDialog extends StatelessWidget {
                   Text(
                     '1인당 최대 6개',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 14,
                       color: AppColors.primary,
@@ -617,7 +617,7 @@ class _GroupLimitGuideDialog extends StatelessWidget {
                 child: const Text(
                   '알겠어요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
@@ -658,7 +658,7 @@ class _GuideRow extends StatelessWidget {
             child: Text(
               text,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 13.5,
                 height: 1.45,
@@ -689,7 +689,7 @@ class _ErrorView extends StatelessWidget {
           message,
           textAlign: TextAlign.center,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w500,
             fontSize: 14,
             color: AppColors.gray700,
@@ -702,7 +702,7 @@ class _ErrorView extends StatelessWidget {
             child: const Text(
               '다시 시도',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,

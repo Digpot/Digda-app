@@ -552,7 +552,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
         content: Text(
           message,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w600,
             fontSize: 15,
             color: AppColors.gray900,
@@ -622,7 +622,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
             _errorMessage ?? '게임을 찾을 수 없어요.',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               color: AppColors.gray700,
@@ -746,7 +746,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                   : const Text(
                       '방장이 시작하길 기다리는 중...',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 13.5,
                         color: AppColors.gray500,
@@ -785,7 +785,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
             child: Text(
               '기권했어요 — 남은 라운드를 구경할 수 있어요 👀',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 12.5,
                 color: AppColors.gray500,
@@ -822,7 +822,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                     isDrawer ? '내가 그릴 차례!' : '$drawerName님이 그리는 중',
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 13.5,
                       color: isDrawer ? AppColors.primary : AppColors.gray800,
@@ -880,7 +880,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                 Text(
                   '단어를 받아오는 중...',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13.5,
                     color: AppColors.gray500,
@@ -893,7 +893,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                 const Text(
                   '이 단어를 그려주세요 (화면을 보여주면 안 돼요!)',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 10.5,
                     color: Color(0xCCFFFFFF),
@@ -906,7 +906,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 22,
                     letterSpacing: 1,
@@ -927,7 +927,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
         Text(
           length == 0 ? '단어를 기다리는 중...' : '$length글자',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 10.5,
             color: AppColors.gray500,
@@ -953,7 +953,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                   child: const Text(
                     '?',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 15,
                       color: AppColors.gray300,
@@ -1019,7 +1019,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                               ? '여기에 그려 주세요'
                               : '곧 그림이 나타나요',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
                             fontSize: 12.5,
                             color: AppColors.gray400,
@@ -1075,7 +1075,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
               const Text(
                 '굵기',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 11,
                   color: AppColors.gray500,
@@ -1106,7 +1106,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
         child: Text(
           '정답이라고 생각하면 바로 입력해보세요!',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w500,
             fontSize: 12.5,
             color: AppColors.gray400,
@@ -1142,7 +1142,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                   m.text,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
                     color: m.correct
@@ -1177,7 +1177,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                         child: Text(
                           m.userName ?? '',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
                             fontSize: 10.5,
                             color: AppColors.gray400,
@@ -1197,7 +1197,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                       child: Text(
                         m.text,
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
                           color: m.mine ? Colors.white : AppColors.gray900,
@@ -1229,7 +1229,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                 counterText: '',
                 hintText: '정답을 입력하세요',
                 hintStyle: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontSize: 13.5,
                   color: AppColors.gray400,
                 ),
@@ -1252,7 +1252,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                 ),
               ),
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray900,
@@ -1301,7 +1301,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
         const Text(
           '게임 종료!',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w800,
             fontSize: 21,
             color: AppColors.gray900,
@@ -1313,7 +1313,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
               ? '다음엔 더 신나게 그려봐요!'
               : '${ranked.first.name}님이 $topScore점으로 1등!',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w500,
             fontSize: 12.5,
             color: AppColors.gray500,
@@ -1343,7 +1343,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                       child: Text(
                         i < medals.length ? medals[i] : '${i + 1}',
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w800,
                           fontSize: 17,
                           color: AppColors.gray500,
@@ -1361,7 +1361,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                         isMe ? '${p.name} (나)' : p.name,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 15,
                           color: p.forfeited
@@ -1382,7 +1382,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                     Text(
                       '${p.score}점',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 15,
                         color: AppColors.primary,

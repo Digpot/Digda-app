@@ -160,7 +160,7 @@ class _DigdaAppState extends State<DigdaApp> {
       locale: const Locale('ko', 'KR'),
       theme: ThemeData(
         useMaterial3: false,
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         primaryColor: AppColors.primary,
         colorScheme: const ColorScheme.light(
           primary: AppColors.primary,
@@ -176,7 +176,7 @@ class _DigdaAppState extends State<DigdaApp> {
           surfaceTintColor: Colors.transparent,
           iconTheme: IconThemeData(color: AppColors.gray900),
           titleTextStyle: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -205,7 +205,7 @@ class _DigdaAppState extends State<DigdaApp> {
           behavior: SnackBarBehavior.floating,
           backgroundColor: AppColors.gray900,
           contentTextStyle: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontSize: 14,
             fontWeight: FontWeight.w500,
             color: AppColors.white,
@@ -217,20 +217,20 @@ class _DigdaAppState extends State<DigdaApp> {
             elevation: 0,
             minimumSize: const Size(0, 50),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            textStyle: const TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w700, fontSize: 16),
+            textStyle: const TextStyle(fontFamily: 'Pretendard', fontWeight: FontWeight.w700, fontSize: 16),
           ),
         ),
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
             minimumSize: const Size(0, 50),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            textStyle: const TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w700, fontSize: 16),
+            textStyle: const TextStyle(fontFamily: 'Pretendard', fontWeight: FontWeight.w700, fontSize: 16),
           ),
         ),
         textButtonTheme: TextButtonThemeData(
           style: TextButton.styleFrom(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            textStyle: const TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w600),
+            textStyle: const TextStyle(fontFamily: 'Pretendard', fontWeight: FontWeight.w600),
           ),
         ),
         inputDecorationTheme: InputDecorationTheme(
