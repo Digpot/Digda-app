@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import '../../core/di.dart';
 import '../../core/network/error_message.dart';
@@ -22,7 +23,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
   DateTime _endDate = DateTime.now();
   TimeOfDay _startTime = const TimeOfDay(hour: 9, minute: 0);
   TimeOfDay _endTime = const TimeOfDay(hour: 18, minute: 0);
-  Color _selectedColor = AppColors.primary;
+  Color _selectedColor = AppColors.eventRed; // 저장되는 일정 색은 시즌과 무관하게 코랄 고정
   bool _allDay = true;
   bool _saving = false;
   bool _loading = true;
@@ -132,9 +133,9 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
   }
 
   Color _parseHex(String hex) {
-    final cleaned = hex.replaceAll('#', '');
+    final cleaned = legacyHex(hex);
     final value = int.tryParse('FF$cleaned', radix: 16);
-    return value != null ? Color(value) : AppColors.primary;
+    return value != null ? Color(value) : AppColors.eventRed;
   }
 
   TimeOfDay? _parseTime(String hhmm) {
@@ -756,9 +757,9 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
   }
 
   Color _color(Membership m) {
-    final cleaned = m.color.replaceAll('#', '');
+    final cleaned = legacyHex(m.color);
     final value = int.tryParse('FF$cleaned', radix: 16);
-    return value != null ? Color(value) : AppColors.primary;
+    return value != null ? Color(value) : AppColors.eventRed;
   }
 
   String? get _myId => Di.userSession.profile?.id;

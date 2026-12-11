@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/di.dart';
@@ -59,12 +60,12 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
   }
 
   static Color _parseColor(String hex, Color fallback) {
-    final cleaned = hex.replaceAll('#', '');
+    final cleaned = legacyHex(hex);
     final value = int.tryParse('FF$cleaned', radix: 16);
     return value != null ? Color(value) : fallback;
   }
 
-  Color get _accent => _parseColor(widget.schedule.color, AppColors.primary);
+  Color get _accent => _parseColor(widget.schedule.color, AppColors.eventRed);
 
   DateTime _dayKey(DateTime d) => DateTime(d.year, d.month, d.day);
 

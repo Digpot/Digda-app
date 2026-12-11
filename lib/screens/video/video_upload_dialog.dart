@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../theme/colors.dart';
+import '../../widgets/ad_banner.dart';
 
 sealed class VideoUploadResult {
   const VideoUploadResult();
@@ -143,6 +144,8 @@ class _VideoUploadDialogState extends State<_VideoUploadDialog> {
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, height: 1.6, color: AppColors.gray500),
               ),
+              const SizedBox(height: 10),
+              const AdBanner(padding: EdgeInsets.zero),
               const SizedBox(height: 4),
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: AppColors.gray600),
