@@ -502,3 +502,24 @@ class _GroundPainter extends CustomPainter {
   @override
   bool shouldRepaint(_GroundPainter old) => false;
 }
+
+/// 플로팅 + 버튼 같은 둥근 버튼 왼쪽 위에 산타 모자를 얹는다.
+/// [kWinterSeason] 이 false 면 [child] 만 그대로 돌려준다.
+class SantaHatOn extends StatelessWidget {
+  const SantaHatOn({super.key, required this.child, this.hatSize = 30});
+
+  final Widget child;
+  final double hatSize;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!kWinterSeason) return child;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        Positioned(left: -hatSize * 0.2, top: -hatSize * 0.42, child: SantaHat(size: hatSize)),
+      ],
+    );
+  }
+}

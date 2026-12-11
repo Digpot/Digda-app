@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 import '../../core/di.dart';
@@ -98,9 +99,9 @@ class _Schedule {
         hiddenReason: s.hiddenReason,
       );
     }
-    final cleaned = s.color.replaceAll('#', '');
+    final cleaned = legacyHex(s.color);
     final argb = int.tryParse('FF$cleaned', radix: 16);
-    final color = argb != null ? Color(argb) : AppColors.primary;
+    final color = argb != null ? Color(argb) : AppColors.eventRed;
     String? time;
     var sortMinutes = -1;
     var railLabel = '종일';
@@ -193,10 +194,10 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         _members = members;
         _memberColors.clear();
         for (final m in members) {
-          final cleaned = m.color.replaceAll('#', '');
+          final cleaned = legacyHex(m.color);
           final argb = int.tryParse('FF$cleaned', radix: 16);
           _memberColors[m.userId] =
-              argb != null ? Color(argb) : AppColors.primary;
+              argb != null ? Color(argb) : AppColors.eventRed;
         }
       });
     } catch (_) {
@@ -1863,21 +1864,6 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
               ),
             ),
           ],
-        ),
-      ),
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 60, right: 20),
-        child: SizedBox(
-          width: 68,
-          height: 68,
-          child: FloatingActionButton(
-            onPressed: () =>
-                Navigator.of(context).pushNamed('/add-schedule').then((_) => _loadSchedules()),
-            backgroundColor: AppColors.primary,
-            shape: const CircleBorder(),
-            elevation: 4,
-            child: const Icon(Icons.add, color: AppColors.white, size: 30),
-          ),
         ),
       ),
       bottomNavigationBar: const AppBottomNavBar(currentIndex: 1),

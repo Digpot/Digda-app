@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../core/format/money.dart';
@@ -590,7 +591,7 @@ class _PayerPicker extends StatelessWidget {
   final ValueChanged<String> onSelected;
 
   Color _colorOf(Membership m) {
-    final cleaned = m.color.replaceAll('#', '');
+    final cleaned = legacyHex(m.color);
     final argb = int.tryParse('FF$cleaned', radix: 16);
     return argb != null ? Color(argb) : AppColors.primary;
   }

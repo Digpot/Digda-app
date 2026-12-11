@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import '../../core/di.dart';
 import '../../core/network/error_message.dart';
@@ -67,7 +68,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
   }
 
   Color _hexToColor(String hex) {
-    final cleaned = hex.replaceAll('#', '');
+    final cleaned = legacyHex(hex);
     final value = int.tryParse('FF$cleaned', radix: 16);
     return value != null ? Color(value) : AppColors.primary;
   }

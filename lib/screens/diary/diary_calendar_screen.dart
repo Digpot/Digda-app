@@ -176,12 +176,12 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: SantaHatOn(child: FloatingActionButton(
         onPressed: _showDatePickerBottomSheet,
         backgroundColor: AppColors.primary,
         shape: const CircleBorder(),
         child: const Icon(Icons.add, color: AppColors.white, size: 28),
-      ),
+      )),
       bottomNavigationBar: const AppBottomNavBar(currentIndex: 2),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:digda/widgets/winter/winter_decor.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/di.dart';
@@ -256,7 +257,7 @@ class _CharacterQuizListScreenState extends State<CharacterQuizListScreen> {
         centerTitle: false,
         titleSpacing: 0,
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: SantaHatOn(child: FloatingActionButton.extended(
         onPressed: _openCreate,
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
@@ -270,7 +271,7 @@ class _CharacterQuizListScreenState extends State<CharacterQuizListScreen> {
             fontSize: 14,
           ),
         ),
-      ),
+      )),
       body: _buildBody(),
     );
   }

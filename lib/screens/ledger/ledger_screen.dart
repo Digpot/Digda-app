@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -976,7 +977,7 @@ class _ScheduleRow extends StatelessWidget {
   final VoidCallback onTap;
 
   Color get _color {
-    final cleaned = stat.color.replaceAll('#', '');
+    final cleaned = legacyHex(stat.color);
     final argb = int.tryParse('FF$cleaned', radix: 16);
     return argb != null ? Color(argb) : AppColors.primary;
   }

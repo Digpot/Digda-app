@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../core/di.dart';
@@ -321,9 +322,9 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
   }
 
   Color _parseHex(String hex) {
-    final cleaned = hex.replaceAll('#', '');
+    final cleaned = legacyHex(hex);
     final value = int.tryParse('FF$cleaned', radix: 16);
-    return value != null ? Color(value) : AppColors.primary;
+    return value != null ? Color(value) : AppColors.eventRed;
   }
 
   /// '14:00' → '오후 2시', '14:30' → '오후 2시 30분'.
