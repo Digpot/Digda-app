@@ -15,6 +15,7 @@ import '../../widgets/ad_banner.dart';
 import '../../widgets/app_bottom_nav_bar.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/month_picker_sheet.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/notification_bell_icon.dart';
 
 /// 일정 캘린더 뷰 모드 — 월/주.
@@ -1554,48 +1555,34 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
           children: [
             // 헤더 - 제목 "우리 약속" + 우측 아이콘
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
               child: Row(
                 children: [
                   const Text(
                     '우리 약속',
                     style: TextStyle(
                       fontFamily: 'Pretendard',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
                   const Spacer(),
-                  GestureDetector(
-                    onTap: _showSearch,
-                    child: const Icon(
-                      Icons.search,
-                      size: 22,
-                      color: AppColors.gray700,
-                    ),
-                  ),
-                  const SizedBox(width: 16),
+                  HeaderIconButton(icon: Icons.search_rounded, tooltip: '검색', onTap: _showSearch),
                   // 전체 가계부 — 이번 달만 보는 캘린더와 달리 그룹 누적까지 본다.
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.account_balance_wallet_outlined,
+                    tooltip: '가계부',
                     onTap: () => Navigator.of(context).pushNamed('/ledger'),
-                    child: const Icon(
-                      Icons.account_balance_wallet_outlined,
-                      size: 22,
-                      color: AppColors.gray700,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 4),
                   const NotificationBellIcon(),
-                  const SizedBox(width: 16),
-                  GestureDetector(
-                    onTap: () =>
-                        Navigator.of(context).pushNamed('/my-page'),
-                    child: const Icon(
-                      Icons.settings_outlined,
-                      size: 22,
-                      color: AppColors.gray700,
-                    ),
+                  const SizedBox(width: 4),
+                  HeaderIconButton(
+                    icon: Icons.settings_outlined,
+                    tooltip: '설정',
+                    onTap: () => Navigator.of(context).pushNamed('/my-page'),
                   ),
                 ],
               ),
