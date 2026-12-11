@@ -21,7 +21,6 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isEnabled = onPressed != null;
     return SizedBox(
       width: double.infinity,
       height: height,

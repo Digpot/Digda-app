@@ -9,6 +9,7 @@ import '../../theme/colors.dart';
 import '../../theme/season.dart';
 import '../../widgets/winter/winter_decor.dart';
 import '../../widgets/notice_banner.dart';
+import '../../widgets/tap_scale.dart';
 import '../../widgets/highlight_entry_card.dart';
 import '../../widgets/notification_bell_icon.dart';
 
@@ -169,6 +170,20 @@ class _GroupHomeViewState extends State<GroupHomeView>
               ),
             ),
             const SizedBox(height: 22),
+            _rise(
+              1,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: _QuickChips(
+                  isOwner: group.isOwner,
+                  onDiary: widget.onWriteDiary,
+                  onSchedule: widget.onAddSchedule,
+                  onQuiz: widget.onQuiz,
+                  onInvite: widget.onInvite,
+                ),
+              ),
+            ),
+            const SizedBox(height: 22),
             if (widget.noticeMessage.isNotEmpty) ...[
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -186,20 +201,6 @@ class _GroupHomeViewState extends State<GroupHomeView>
               ),
             ),
             const SizedBox(height: 28),
-            _rise(
-              3,
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: _QuickChips(
-                  isOwner: group.isOwner,
-                  onDiary: widget.onWriteDiary,
-                  onSchedule: widget.onAddSchedule,
-                  onQuiz: widget.onQuiz,
-                  onInvite: widget.onInvite,
-                ),
-              ),
-            ),
-            const SizedBox(height: 30),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 20),
               child: _SectionHeader('우리 그룹', caption: '함께 쓰는 기능들'),
@@ -352,7 +353,8 @@ class _HeroBlock extends StatelessWidget {
                   const Positioned.fill(child: SnowFall(count: 34)),
                   Padding(
                     // 겨울엔 전구 줄 아래로 상단 버튼을 내린다.
-                    padding: EdgeInsets.fromLTRB(20, topPad + (kWinterSeason ? 28 : 10), 20, 26),
+                    padding: EdgeInsets.fromLTRB(
+                        20, topPad + (kWinterSeason ? 28 : 10), 20, 26),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -410,7 +412,8 @@ class _HeroBlock extends StatelessWidget {
                               onSwitch: onSwitchGroup,
                               onMembers: onMembers,
                             ),
-                            const Positioned(left: -10, top: -18, child: SantaHat(size: 38)),
+                            const Positioned(
+                                left: -10, top: -18, child: SantaHat(size: 38)),
                           ],
                         ),
                         const SizedBox(height: 12),
@@ -1117,8 +1120,8 @@ class _LedgerCard extends StatelessWidget {
                 children: [
                   if (!empty)
                     Container(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 9, vertical: 4),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.10),
                         borderRadius: BorderRadius.circular(999),
@@ -1167,37 +1170,45 @@ class _QuickChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        _Chip(
+    // 토스 홈의 '바로가기'처럼 같은 크기 타일을 한 줄로 — 칩이 두 줄로 접히지 않는다.
+    final items = <Widget>[
+      _Chip(
           icon: Icons.edit_rounded,
           label: '일기 쓰기',
-          tint: const Color(0xFFD98A00),
-          onTap: onDiary,
-        ),
-        _Chip(
+          tint: const Color(0xFFE08A00),
+          onTap: onDiary),
+      _Chip(
           icon: Icons.add_rounded,
           label: '일정 추가',
           tint: AppColors.primary,
           onTap: onSchedule,
-        ),
-        _Chip(
+          hat: true),
+      _Chip(
           icon: Icons.auto_awesome_rounded,
           label: '퀴즈',
           tint: const Color(0xFF8B5CF6),
-          onTap: onQuiz,
-        ),
-        // 초대 코드 발급은 방장만 (서버도 NOT_GROUP_ROOM_OWNER 로 막는다).
-        if (isOwner)
-          _Chip(
+          onTap: onQuiz),
+      // 초대 코드 발급은 방장만 (서버도 NOT_GROUP_ROOM_OWNER 로 막는다).
+      if (isOwner)
+        _Chip(
             icon: Icons.person_add_alt_1_rounded,
             label: '초대',
             tint: const Color(0xFF3B82F6),
-            onTap: onInvite,
-          ),
-      ],
+            onTap: onInvite),
+    ];
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 6),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+              color: AppColors.gray900.withValues(alpha: 0.06),
+              blurRadius: 20,
+              offset: const Offset(0, 6)),
+        ],
+      ),
+      child: Row(children: [for (final w in items) Expanded(child: w)]),
     );
   }
 }
@@ -1208,6 +1219,7 @@ class _Chip extends StatelessWidget {
     required this.label,
     required this.tint,
     required this.onTap,
+    this.hat = false,
   });
 
   final IconData icon;
@@ -1215,38 +1227,39 @@ class _Chip extends StatelessWidget {
   final Color tint;
   final VoidCallback onTap;
 
+  /// + 버튼에는 시즌 산타 모자를 씌운다.
+  final bool hat;
+
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: tint.withValues(alpha: 0.09),
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(999),
-        onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: tint.withValues(alpha: 0.18)),
+    Widget badge = Container(
+      width: 50,
+      height: 50,
+      decoration: BoxDecoration(
+        color: tint.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(17),
+      ),
+      child: Icon(icon, size: 24, color: tint),
+    );
+    if (hat) badge = SantaHatOn(hatSize: 24, child: badge);
+    return TapScale(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          badge,
+          const SizedBox(height: 8),
+          Text(
+            label,
+            style: const TextStyle(
+              fontFamily: 'Pretendard',
+              fontWeight: FontWeight.w600,
+              fontSize: 13,
+              letterSpacing: -0.2,
+              color: AppColors.gray800,
+            ),
           ),
-          padding: const EdgeInsets.fromLTRB(12, 9, 14, 9),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 15, color: tint),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'Pretendard',
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12.5,
-                  letterSpacing: -0.2,
-                  color: tint,
-                ),
-              ),
-            ],
-          ),
-        ),
+        ],
       ),
     );
   }
@@ -1846,26 +1859,26 @@ class HomeCreateFab extends StatelessWidget {
 
   Widget _circle() {
     return Container(
-        width: 58,
-        height: 58,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: kWinterSeason
-                ? [Color(0xFFE4616A), Color(0xFF9E2740)]
-                : [Color(0xFFFF9A76), Color(0xFFF9527F)],
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.38),
-              blurRadius: 18,
-              offset: const Offset(0, 8),
-            ),
-          ],
+      width: 58,
+      height: 58,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: kWinterSeason
+              ? [Color(0xFFE4616A), Color(0xFF9E2740)]
+              : [Color(0xFFFF9A76), Color(0xFFF9527F)],
         ),
-        child: const Icon(Icons.add_rounded, size: 30, color: Colors.white),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.38),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: const Icon(Icons.add_rounded, size: 30, color: Colors.white),
     );
   }
 }

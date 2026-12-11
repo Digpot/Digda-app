@@ -521,11 +521,11 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: AppColors.gray900.withValues(alpha: 0.07),
-            blurRadius: 14,
+            color: AppColors.gray900.withValues(alpha: 0.06),
+            blurRadius: 18,
             offset: const Offset(0, 4),
           ),
         ],
@@ -535,42 +535,83 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
         color: Colors.transparent,
         child: ListTile(
           onTap: () => _play(video),
-          contentPadding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
-          leading: Container(
-            width: 72,
-            height: 54,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: AppColors.inkCardGradient,
-              ),
-            ),
-            child: const Icon(Icons.play_arrow_rounded, color: AppColors.white, size: 30),
-          ),
+          contentPadding: const EdgeInsets.fromLTRB(12, 10, 0, 10),
+          minLeadingWidth: 0,
+          leading: _Thumb(seed: video.id),
           title: Text(
             _titleOf(video),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: AppColors.gray900),
           ),
-          subtitle: Text(
-            '${video.uploaderName ?? '알 수 없음'} · '
-            '${DateFormat('M월 d일').format(video.createdAt)} · ${_sizeText(video.sizeBytes)}',
-            style: const TextStyle(fontSize: 12, color: AppColors.gray500),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              '${video.uploaderName ?? '알 수 없음'} · '
+              '${DateFormat('M월 d일').format(video.createdAt)} · ${_sizeText(video.sizeBytes)}',
+              style: const TextStyle(fontSize: 12, color: AppColors.gray500),
+            ),
           ),
-          trailing: PopupMenuButton<String>(
-            icon: const Icon(Icons.more_vert, color: AppColors.gray400),
-            onSelected: (action) => _onMenu(action, video),
-            itemBuilder: (_) => [
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                tooltip: '갤러리에 저장',
+                visualDensity: VisualDensity.compact,
+                onPressed: () => _download(context, video),
+                icon: const Icon(Icons.download_rounded, color: AppColors.gray600, size: 22),
+              ),
+              PopupMenuButton<String>(
+                icon: const Icon(Icons.more_vert, color: AppColors.gray400),
+                onSelected: (action) => _onMenu(action, video),
+                itemBuilder: (_) => [
               const PopupMenuItem(value: 'download', child: Text('갤러리에 저장')),
               if (video.deletable) const PopupMenuItem(value: 'delete', child: Text('삭제')),
               if (!video.mine) const PopupMenuItem(value: 'report', child: Text('신고')),
               if (!video.mine) const PopupMenuItem(value: 'block', child: Text('올린 사람 차단')),
+                ],
+              ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// 영상 목록 썸네일 — 서버가 썸네일을 주지 않아 영상마다 다른 색 그라데이션으로 구분한다.
+class _Thumb extends StatelessWidget {
+  const _Thumb({required this.seed});
+
+  final int seed;
+
+  static const _palettes = [
+    [Color(0xFF1F5C46), Color(0xFF2F8F5B)],
+    [Color(0xFFE4616A), Color(0xFF9E2740)],
+    [Color(0xFF3B5BDB), Color(0xFF7048E8)],
+    [Color(0xFFF08C00), Color(0xFFE8590C)],
+    [Color(0xFF0C8599), Color(0xFF1971C2)],
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = _palettes[seed % _palettes.length];
+    return Container(
+      width: 84,
+      height: 60,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
+      ),
+      alignment: Alignment.center,
+      child: Container(
+        width: 30,
+        height: 30,
+        decoration: BoxDecoration(
+          color: AppColors.white.withValues(alpha: 0.25),
+          shape: BoxShape.circle,
+        ),
+        child: const Icon(Icons.play_arrow_rounded, color: AppColors.white, size: 22),
       ),
     );
   }
