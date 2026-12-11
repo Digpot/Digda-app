@@ -66,8 +66,8 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
       // 캐릭터 상태는 best-effort — 실패해도 퀴즈는 풀 수 있게 fallback.
       CharacterState? character;
       try {
-        character =
-            await Di.characterRepository.getMyState(groupRoomId: groupRoomId);
+        character = await Di.characterRepository
+            .getMyState(groupRoomId: groupRoomId);
       } catch (_) {
         character = null;
       }
@@ -143,8 +143,7 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
           context: context,
           builder: (ctx) => AlertDialog(
             backgroundColor: AppColors.white,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             title: const Text(
               '이미 풀린 문제예요',
               style: TextStyle(
@@ -199,9 +198,7 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
     if (apiErr != null) {
       if (apiErr.isConflict) return true;
       final code = apiErr.code.toUpperCase();
-      return code.contains('ALREADY') ||
-          code.contains('ANSWERED') ||
-          code.contains('ATTEMPTED');
+      return code.contains('ALREADY') || code.contains('ANSWERED') || code.contains('ATTEMPTED');
     }
     if (e is DioException && e.response?.statusCode == 409) return true;
     return false;
@@ -281,7 +278,8 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
                             child: const SizedBox(
                               width: 24,
                               height: 24,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              child: CircularProgressIndicator(
+                                  strokeWidth: 2),
                             ),
                           );
                         },
@@ -453,9 +451,7 @@ class _OptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected
-          ? AppColors.primary.withValues(alpha: 0.08)
-          : AppColors.gray50,
+      color: selected ? AppColors.primary.withValues(alpha: 0.08) : AppColors.gray50,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),

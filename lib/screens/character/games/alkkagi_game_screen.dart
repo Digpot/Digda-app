@@ -369,7 +369,8 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
     }
 
     // 종료 판정.
-    final moving = _sim.values.any((s) => s.alive && (s.vx != 0 || s.vy != 0));
+    final moving = _sim.values
+        .any((s) => s.alive && (s.vx != 0 || s.vy != 0));
     if (!moving) {
       _simulating = false;
       _ticker.stop();
@@ -521,7 +522,8 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
       title: '기권할까요?',
       message: '기권하면 상대의 승리로 대결이 끝나요.',
       confirmLabel: '기권',
-      onConfirm: () => _socket?.send('/app/alkkagi/${widget.gameId}/forfeit'),
+      onConfirm: () =>
+          _socket?.send('/app/alkkagi/${widget.gameId}/forfeit'),
     );
   }
 
@@ -563,7 +565,9 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
     final title = iWon ? '승리! 🏆' : '패배...';
     final reason = switch (game.finishReason) {
       'FORFEIT' => iWon ? '상대가 기권했어요.' : '기권으로 대결이 끝났어요.',
-      _ => iWon ? '상대 돌을 모두 튕겨냈어요!' : '내 돌이 모두 판 밖으로 나갔어요.',
+      _ => iWon
+          ? '상대 돌을 모두 튕겨냈어요!'
+          : '내 돌이 모두 판 밖으로 나갔어요.',
     };
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -857,7 +861,8 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
                     return GestureDetector(
                       onPanStart: (d) =>
                           _onDragStart(_pxToNorm(d.localPosition, side)),
-                      onPanUpdate: (d) => _onDragUpdate(d.delta / side),
+                      onPanUpdate: (d) =>
+                          _onDragUpdate(d.delta / side),
                       onPanEnd: (_) => _onDragEnd(),
                       child: CustomPaint(
                         size: Size(side, side * _boardH),
@@ -946,8 +951,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
     );
   }
 
-  Offset _pxToNorm(Offset px, double side) =>
-      Offset(px.dx / side, px.dy / side);
+  Offset _pxToNorm(Offset px, double side) => Offset(px.dx / side, px.dy / side);
 
   /// 상단 플레이어 바 — 남은 돌 수 + 현재 턴 + 30초 카운트다운.
   Widget _buildPlayersBar(AlkkagiGame game) {
@@ -1040,8 +1044,9 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
                           ? const Color(0xFFDC2626).withValues(alpha: 0.2)
                           : Colors.white.withValues(alpha: 0.07),
                       border: Border.all(
-                        color:
-                            urgent ? const Color(0xFFF87171) : Colors.white24,
+                        color: urgent
+                            ? const Color(0xFFF87171)
+                            : Colors.white24,
                         width: urgent ? 1.8 : 1,
                       ),
                     ),
@@ -1051,7 +1056,9 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
                         fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 16,
-                        color: urgent ? const Color(0xFFF87171) : Colors.white,
+                        color: urgent
+                            ? const Color(0xFFF87171)
+                            : Colors.white,
                       ),
                     ),
                   )

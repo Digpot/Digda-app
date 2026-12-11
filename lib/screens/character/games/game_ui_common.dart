@@ -173,12 +173,13 @@ class GamePill extends StatelessWidget {
   Widget build(BuildContext context) {
     final fg = solid ? Colors.white : color;
     return Container(
-      padding: EdgeInsets.symmetric(
-          horizontal: icon == null ? 11 : 9, vertical: 5.5),
+      padding: EdgeInsets.symmetric(horizontal: icon == null ? 11 : 9, vertical: 5.5),
       decoration: BoxDecoration(
         color: solid ? color : color.withValues(alpha: 0.10),
         borderRadius: BorderRadius.circular(999),
-        border: solid ? null : Border.all(color: color.withValues(alpha: 0.20)),
+        border: solid
+            ? null
+            : Border.all(color: color.withValues(alpha: 0.20)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -432,8 +433,7 @@ class GameForfeitAction extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
           decoration: BoxDecoration(
-            color:
-                dark ? Colors.white.withValues(alpha: 0.08) : AppColors.gray50,
+            color: dark ? Colors.white.withValues(alpha: 0.08) : AppColors.gray50,
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
               color: dark
@@ -497,8 +497,7 @@ class GameLobbyIntro extends StatelessWidget {
                 AppColors.primary.withValues(alpha: 0.04),
               ],
             ),
-            border:
-                Border.all(color: AppColors.primary.withValues(alpha: 0.16)),
+            border: Border.all(color: AppColors.primary.withValues(alpha: 0.16)),
           ),
           child: Text(emoji, style: const TextStyle(fontSize: 34)),
         ),

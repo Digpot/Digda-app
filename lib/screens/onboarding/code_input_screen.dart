@@ -190,8 +190,9 @@ class _CodeInputScreenState extends State<CodeInputScreen> {
               color: filled ? AppColors.white : AppColors.gray50,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color:
-                    filled || isCursor ? AppColors.primary : AppColors.gray100,
+                color: filled || isCursor
+                    ? AppColors.primary
+                    : AppColors.gray100,
                 width: isCursor ? 1.8 : 1.2,
               ),
             ),
@@ -251,57 +252,59 @@ class _CodeInputScreenState extends State<CodeInputScreen> {
   Widget _buildPanel(BuildContext context) {
     final bottomPadding = MediaQuery.of(context).padding.bottom;
     return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(24, 12, 24, bottomPadding + 30),
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.gray200,
-                borderRadius: BorderRadius.circular(2),
-              ),
+            width: double.infinity,
+            padding: EdgeInsets.fromLTRB(24, 12, 24, bottomPadding + 30),
+            decoration: const BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
             ),
-          ),
-          const SizedBox(height: 24),
-          const Text(
-            '초대 코드를 입력하세요',
-            style: TextStyle(
-              fontFamily: 'Pretendard',
-              fontWeight: FontWeight.w700,
-              fontSize: 20,
-              height: 1.3,
-              color: AppColors.gray900,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 36,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.gray200,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                const Text(
+                  '초대 코드를 입력하세요',
+                  style: TextStyle(
+                    fontFamily: 'Pretendard',
+                    fontWeight: FontWeight.w700,
+                    fontSize: 20,
+                    height: 1.3,
+                    color: AppColors.gray900,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  '상대방에게 받은 6자리 코드를 입력해주세요',
+                  style: TextStyle(
+                    fontFamily: 'Pretendard',
+                    fontWeight: FontWeight.w400,
+                    fontSize: 14,
+                    height: 1.5,
+                    color: AppColors.gray500,
+                  ),
+                ),
+                const SizedBox(height: 28),
+                _buildCodeBoxes(),
+                const SizedBox(height: 32),
+                PrimaryButton(
+                  text: _submitting ? '참여 중...' : '참여하기',
+                  onPressed:
+                      (_isFilled && !_submitting) ? _onSubmit : null,
+                ),
+              ],
             ),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            '상대방에게 받은 6자리 코드를 입력해주세요',
-            style: TextStyle(
-              fontFamily: 'Pretendard',
-              fontWeight: FontWeight.w400,
-              fontSize: 14,
-              height: 1.5,
-              color: AppColors.gray500,
-            ),
-          ),
-          const SizedBox(height: 28),
-          _buildCodeBoxes(),
-          const SizedBox(height: 32),
-          PrimaryButton(
-            text: _submitting ? '참여 중...' : '참여하기',
-            onPressed: (_isFilled && !_submitting) ? _onSubmit : null,
-          ),
-        ],
-      ),
     );
   }
 }
+

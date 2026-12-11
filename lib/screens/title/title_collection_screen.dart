@@ -83,9 +83,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
           children: [
             Text(_error!,
                 style: const TextStyle(
-                    fontFamily: 'Pretendard',
-                    fontSize: 13,
-                    color: AppColors.gray500)),
+                    fontFamily: 'Pretendard', fontSize: 13, color: AppColors.gray500)),
             const SizedBox(height: 12),
             TextButton(onPressed: _load, child: const Text('다시 시도')),
           ],
@@ -94,8 +92,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
     }
 
     final total = TitleCatalog.all.length;
-    final owned =
-        TitleCatalog.all.where((t) => _earned.containsKey(t.code)).length;
+    final owned = TitleCatalog.all.where((t) => _earned.containsKey(t.code)).length;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 40),

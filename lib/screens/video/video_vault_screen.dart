@@ -40,9 +40,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
   String get _month {
     final current = _vault!.quota.month;
     final selected = _selectedMonth;
-    return selected == null || selected.compareTo(current) > 0
-        ? current
-        : selected;
+    return selected == null || selected.compareTo(current) > 0 ? current : selected;
   }
 
   /// 지난달 보관함은 보기만 할 수 있다.
@@ -81,8 +79,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
 
   void _toast(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
 
   void _showError(String message, {String title = '영상을 올릴 수 없어요'}) {
@@ -95,8 +92,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
     final quota = _vault?.quota;
     if (groupId == null || quota == null || _picking || _isPastMonth) return;
     if (quota.isFull) {
-      _showError('이번 달에는 영상을 ${quota.limit}개까지 올릴 수 있어요.\n다음 달에 다시 올려주세요.',
-          title: '이번 달 한도를 다 채웠어요');
+      _showError('이번 달에는 영상을 ${quota.limit}개까지 올릴 수 있어요.\n다음 달에 다시 올려주세요.', title: '이번 달 한도를 다 채웠어요');
       return;
     }
 
@@ -113,9 +109,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
       final file = File(picked.path);
       final size = await file.length();
       if (size > quota.maxSizeBytes) {
-        _showError(
-            '영상은 ${quota.maxSizeMb}MB 이하만 올릴 수 있어요.\n선택한 영상은 ${_sizeText(size)} 예요.',
-            title: '영상 용량이 너무 커요');
+        _showError('영상은 ${quota.maxSizeMb}MB 이하만 올릴 수 있어요.\n선택한 영상은 ${_sizeText(size)} 예요.', title: '영상 용량이 너무 커요');
         return;
       }
       final title = await _askTitle(size);
@@ -176,11 +170,8 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
           ],
         ),
         actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(context), child: const Text('취소')),
-          TextButton(
-              onPressed: () => Navigator.pop(context, title),
-              child: const Text('올리기')),
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('취소')),
+          TextButton(onPressed: () => Navigator.pop(context, title), child: const Text('올리기')),
         ],
       ),
     );
@@ -192,12 +183,8 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
       builder: (context) => AlertDialog(
         content: Text(message),
         actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text('아니요')),
-          TextButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(action)),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('아니요')),
+          TextButton(onPressed: () => Navigator.pop(context, true), child: Text(action)),
         ],
       ),
     );
@@ -270,15 +257,12 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
     if (mounted) await _load();
   }
 
-  static String _titleOf(GroupVideo video) => video.title.isEmpty
-      ? DateFormat('M월 d일의 영상').format(video.createdAt)
-      : video.title;
+  static String _titleOf(GroupVideo video) =>
+      video.title.isEmpty ? DateFormat('M월 d일의 영상').format(video.createdAt) : video.title;
 
-  static String _sizeText(int bytes) =>
-      '${(bytes / (1024 * 1024)).toStringAsFixed(1)}MB';
+  static String _sizeText(int bytes) => '${(bytes / (1024 * 1024)).toStringAsFixed(1)}MB';
 
-  static String _monthKey(DateTime d) =>
-      '${d.year}-${d.month.toString().padLeft(2, '0')}';
+  static String _monthKey(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}';
 
   static DateTime _monthDate(String key) => DateTime.parse('$key-01');
 
@@ -296,11 +280,9 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
       ),
       floatingActionButton: _vault == null || _isPastMonth
           ? null
-          : SantaHatOn(
-              child: FloatingActionButton.extended(
+          : SantaHatOn(child: FloatingActionButton.extended(
               onPressed: _pickAndUpload,
-              backgroundColor:
-                  _vault!.quota.isFull ? AppColors.gray400 : AppColors.primary,
+              backgroundColor: _vault!.quota.isFull ? AppColors.gray400 : AppColors.primary,
               foregroundColor: AppColors.white,
               icon: const Icon(Icons.video_call_outlined),
               label: const Text('영상 올리기'),
@@ -312,8 +294,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
     final vault = _vault;
     if (vault == null) {
       if (_error == null) {
-        return const Center(
-            child: CircularProgressIndicator(color: AppColors.primary));
+        return const Center(child: CircularProgressIndicator(color: AppColors.primary));
       }
       return Center(
         child: Column(
@@ -334,9 +315,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 96),
         children: [
           _buildMonthSwitcher(vault),
-          _isPastMonth
-              ? _buildPastNotice(videos.length)
-              : _buildQuota(vault.quota),
+          _isPastMonth ? _buildPastNotice(videos.length) : _buildQuota(vault.quota),
           if (videos.isEmpty) _buildEmpty(),
           ...videos.map(_buildItem),
           const AdBanner(padding: EdgeInsets.only(top: 8)),
@@ -348,16 +327,13 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
   Widget _buildMonthSwitcher(VideoVault vault) {
     final month = _month;
     final date = _monthDate(month);
-    final hasOlder =
-        vault.videos.any((v) => v.uploadMonth.compareTo(month) < 0);
+    final hasOlder = vault.videos.any((v) => v.uploadMonth.compareTo(month) < 0);
 
     void move(int delta) => setState(
-          () => _selectedMonth =
-              _monthKey(DateTime(date.year, date.month + delta)),
+          () => _selectedMonth = _monthKey(DateTime(date.year, date.month + delta)),
         );
 
-    Widget arrow(String tooltip, IconData icon, VoidCallback? onPressed) =>
-        IconButton(
+    Widget arrow(String tooltip, IconData icon, VoidCallback? onPressed) => IconButton(
           tooltip: tooltip,
           onPressed: onPressed,
           visualDensity: VisualDensity.compact,
@@ -377,21 +353,16 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            arrow('이전 달', Icons.chevron_left_rounded,
-                hasOlder ? () => move(-1) : null),
+            arrow('이전 달', Icons.chevron_left_rounded, hasOlder ? () => move(-1) : null),
             SizedBox(
               width: 112,
               child: Text(
                 '${date.year}년 ${date.month}월',
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 15,
-                    color: AppColors.gray900),
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: AppColors.gray900),
               ),
             ),
-            arrow('다음 달', Icons.chevron_right_rounded,
-                _isPastMonth ? () => move(1) : null),
+            arrow('다음 달', Icons.chevron_right_rounded, _isPastMonth ? () => move(1) : null),
           ],
         ),
       ),
@@ -411,10 +382,8 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
           Container(
             width: 44,
             height: 44,
-            decoration: const BoxDecoration(
-                color: AppColors.white, shape: BoxShape.circle),
-            child: const Icon(Icons.lock_outline_rounded,
-                size: 22, color: AppColors.gray600),
+            decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
+            child: const Icon(Icons.lock_outline_rounded, size: 22, color: AppColors.gray600),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -423,16 +392,12 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
               children: [
                 Text(
                   '${_monthDate(_month).month}월 영상 $count개',
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 16,
-                      color: AppColors.gray900),
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: AppColors.gray900),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   '지난달에는 더 올릴 수 없어요.\n영상은 계속 볼 수 있어요.',
-                  style: TextStyle(
-                      fontSize: 12, height: 1.5, color: AppColors.gray600),
+                  style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.gray600),
                 ),
               ],
             ),
@@ -464,25 +429,18 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
               Expanded(
                 child: Text(
                   left == 0 ? '이번 달은 다 채웠어요' : '$left개 더 담을 수 있어요',
-                  style: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 19,
-                      color: AppColors.white),
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 19, color: AppColors.white),
                 ),
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppColors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   '모찌 Lv.${quota.mochiLevel}',
-                  style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.white),
+                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.white),
                 ),
               ),
             ],
@@ -493,16 +451,14 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
           Text(
             [
               '이번 달 ${quota.used} / ${quota.limit}개',
-              if (quota.nextLevel != null)
-                'Lv.${quota.nextLevel}부터 월 ${quota.nextLimit}개',
+              if (quota.nextLevel != null) 'Lv.${quota.nextLevel}부터 월 ${quota.nextLimit}개',
             ].join(' · '),
             style: const TextStyle(fontSize: 13, color: AppColors.white),
           ),
           const SizedBox(height: 4),
           Text(
             '파일당 최대 ${quota.maxSizeMb}MB\n남은 개수는 다음 달로 넘어가지 않아요',
-            style: TextStyle(
-                fontSize: 11, color: AppColors.white.withValues(alpha: 0.78)),
+            style: TextStyle(fontSize: 11, color: AppColors.white.withValues(alpha: 0.78)),
           ),
         ],
       ),
@@ -514,9 +470,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
     // 칸이 너무 잘게 쪼개지면 하나의 막대로 보여준다.
     if (quota.limit < 1 || quota.limit > 10) {
       return LinearProgressIndicator(
-        value: quota.limit < 1
-            ? 1
-            : (quota.used / quota.limit).clamp(0, 1).toDouble(),
+        value: quota.limit < 1 ? 1 : (quota.used / quota.limit).clamp(0, 1).toDouble(),
         color: AppColors.white,
         backgroundColor: track,
         minHeight: 8,
@@ -548,10 +502,8 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
           Container(
             width: 76,
             height: 76,
-            decoration: const BoxDecoration(
-                color: AppColors.gray50, shape: BoxShape.circle),
-            child: const Icon(Icons.movie_creation_outlined,
-                size: 34, color: AppColors.gray400),
+            decoration: const BoxDecoration(color: AppColors.gray50, shape: BoxShape.circle),
+            child: const Icon(Icons.movie_creation_outlined, size: 34, color: AppColors.gray400),
           ),
           const SizedBox(height: 14),
           Text(
@@ -590,10 +542,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
             _titleOf(video),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 15,
-                color: AppColors.gray900),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: AppColors.gray900),
           ),
           subtitle: Padding(
             padding: const EdgeInsets.only(top: 4),
@@ -610,22 +559,16 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
                 tooltip: '갤러리에 저장',
                 visualDensity: VisualDensity.compact,
                 onPressed: () => _download(context, video),
-                icon: const Icon(Icons.download_rounded,
-                    color: AppColors.gray600, size: 22),
+                icon: const Icon(Icons.download_rounded, color: AppColors.gray600, size: 22),
               ),
               PopupMenuButton<String>(
                 icon: const Icon(Icons.more_vert, color: AppColors.gray400),
                 onSelected: (action) => _onMenu(action, video),
                 itemBuilder: (_) => [
-                  const PopupMenuItem(
-                      value: 'download', child: Text('갤러리에 저장')),
-                  if (video.deletable)
-                    const PopupMenuItem(value: 'delete', child: Text('삭제')),
-                  if (!video.mine)
-                    const PopupMenuItem(value: 'report', child: Text('신고')),
-                  if (!video.mine)
-                    const PopupMenuItem(
-                        value: 'block', child: Text('올린 사람 차단')),
+              const PopupMenuItem(value: 'download', child: Text('갤러리에 저장')),
+              if (video.deletable) const PopupMenuItem(value: 'delete', child: Text('삭제')),
+              if (!video.mine) const PopupMenuItem(value: 'report', child: Text('신고')),
+              if (!video.mine) const PopupMenuItem(value: 'block', child: Text('올린 사람 차단')),
                 ],
               ),
             ],
@@ -658,10 +601,7 @@ class _Thumb extends StatelessWidget {
       height: 60,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
-        gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: colors),
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: colors),
       ),
       alignment: Alignment.center,
       child: Container(
@@ -671,8 +611,7 @@ class _Thumb extends StatelessWidget {
           color: AppColors.white.withValues(alpha: 0.25),
           shape: BoxShape.circle,
         ),
-        child: const Icon(Icons.play_arrow_rounded,
-            color: AppColors.white, size: 22),
+        child: const Icon(Icons.play_arrow_rounded, color: AppColors.white, size: 22),
       ),
     );
   }

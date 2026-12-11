@@ -124,10 +124,11 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
   }
 
   /// 현재 수심(m) — 월드 y 를 0~10,935m 로 사상.
-  int get _depthMeters =>
-      ((_ship.dy - _surfaceY - 90) / (_worldH - _surfaceY - 170) * _maxDepthM)
-          .clamp(0, _maxDepthM)
-          .round();
+  int get _depthMeters => ((_ship.dy - _surfaceY - 90) /
+          (_worldH - _surfaceY - 170) *
+          _maxDepthM)
+      .clamp(0, _maxDepthM)
+      .round();
 
   /// 0(수면)~1(해구 바닥) — 배경 어둡기/서치라이트 판단용.
   double get _depthFrac =>
@@ -187,8 +188,8 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
         insetPadding: const EdgeInsets.symmetric(horizontal: 44),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side:
-              BorderSide(color: const Color(0xFF22D3EE).withValues(alpha: 0.5)),
+          side: BorderSide(
+              color: const Color(0xFF22D3EE).withValues(alpha: 0.5)),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 30, 24, 22),
@@ -373,12 +374,13 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                 if (visited)
                   Container(
                     margin: const EdgeInsets.only(top: 3),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 7, vertical: 2),
                     decoration: BoxDecoration(
                       color: s.glow.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: s.glow.withValues(alpha: 0.5)),
+                      border:
+                          Border.all(color: s.glow.withValues(alpha: 0.5)),
                     ),
                     child: Text(
                       '탐험 완료 ✓',
@@ -482,7 +484,8 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
           child: GestureDetector(
             onTap: () => _openSpot(s),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   colors: [Color(0xFF0891B2), Color(0xFF2563EB)],
@@ -533,8 +536,8 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.10),
                     shape: BoxShape.circle,
-                    border:
-                        Border.all(color: Colors.white.withValues(alpha: 0.14)),
+                    border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.14)),
                   ),
                   child: const Icon(Icons.arrow_back_ios_new_rounded,
                       size: 18, color: Colors.white),
@@ -558,8 +561,8 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerRight,
                   child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 11, vertical: 6),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(999),
@@ -601,10 +604,10 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
     if (inView) return const [];
     final dir = target.pos - _ship;
     final angle = math.atan2(dir.dy, dir.dx);
-    final cx =
-        sp.dx.clamp(64.0, math.max(64.0, _viewport.width - 64.0)).toDouble();
-    final cy =
-        sp.dy.clamp(120.0, math.max(120.0, _viewport.height - 90.0)).toDouble();
+    final cx = sp.dx.clamp(64.0, math.max(64.0, _viewport.width - 64.0))
+        .toDouble();
+    final cy = sp.dy.clamp(120.0, math.max(120.0, _viewport.height - 90.0))
+        .toDouble();
     return [
       Positioned(
         left: cx - 55,
@@ -793,7 +796,7 @@ class _MochiSub extends StatelessWidget {
                           colors: [Color(0xFF7DD3FC), Color(0xFF0369A1)],
                         ),
                         border: Border.all(
-                            color: const Color(0xFF92400E), width: 2),
+                          color: const Color(0xFF92400E), width: 2),
                       ),
                     ),
                 ],
@@ -1213,7 +1216,8 @@ class _SeaWorldPainter extends CustomPainter {
             const Color(0xFF7DD3FC).withValues(alpha: 0.9),
             const Color(0xFF38BDF8).withValues(alpha: 0.0),
           ],
-        ).createShader(Rect.fromLTWH(0, surfaceScreenY - 60, size.width, 130));
+        ).createShader(
+            Rect.fromLTWH(0, surfaceScreenY - 60, size.width, 130));
       canvas.drawRect(
           Rect.fromLTWH(0, surfaceScreenY - 60, size.width, 130), sky);
       final wave = Path()..moveTo(0, surfaceScreenY);
@@ -1311,8 +1315,7 @@ class _SeaWorldPainter extends CustomPainter {
   void _drawFish(
       Canvas canvas, Offset c, double s, bool toRight, double alpha) {
     final dir = toRight ? 1.0 : -1.0;
-    final body = Paint()
-      ..color = const Color(0xFF0B3B57).withValues(alpha: alpha);
+    final body = Paint()..color = const Color(0xFF0B3B57).withValues(alpha: alpha);
     canvas.drawOval(
         Rect.fromCenter(center: c, width: s * 1.7, height: s * 0.8), body);
     final tail = Path()
@@ -1353,7 +1356,8 @@ class _DarknessPainter extends CustomPainter {
             Colors.black.withValues(alpha: strength),
           ],
           stops: const [0.16, 0.4, 1],
-        ).createShader(Rect.fromCircle(center: hole, radius: radius)),
+        ).createShader(
+            Rect.fromCircle(center: hole, radius: radius)),
     );
   }
 
@@ -1428,8 +1432,8 @@ class _SeaSpotPainter extends CustomPainter {
       canvas.rotate(sway);
       canvas.translate(-baseX, -h * 0.78);
       // 줄기.
-      final stem = Rect.fromLTWH(
-          baseX - w * 0.030, stemTop, w * 0.06, h * 0.78 - stemTop);
+      final stem = Rect.fromLTWH(baseX - w * 0.030, stemTop, w * 0.06,
+          h * 0.78 - stemTop);
       canvas.drawRRect(
         RRect.fromRectAndRadius(stem, Radius.circular(w * 0.03)),
         Paint()
@@ -1475,8 +1479,9 @@ class _SeaSpotPainter extends CustomPainter {
     for (var i = 0; i < 5; i++) {
       final fx = 0.15 + i * 0.175;
       final tall = h * (0.62 + (i % 2) * 0.12);
-      final bright =
-          i.isEven ? const Color(0xFF34D399) : const Color(0xFF10B981);
+      final bright = i.isEven
+          ? const Color(0xFF34D399)
+          : const Color(0xFF10B981);
       final stroke = Paint()
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
@@ -1495,10 +1500,11 @@ class _SeaSpotPainter extends CustomPainter {
         path.lineTo(w * fx + sway, y);
         // 잎 — 줄기 좌우로 번갈아.
         if (sIdx < segs) {
-          final leafC =
-              Offset(w * fx + sway + (sIdx.isEven ? w * 0.045 : -w * 0.045), y);
+          final leafC = Offset(
+              w * fx + sway + (sIdx.isEven ? w * 0.045 : -w * 0.045), y);
           canvas.drawOval(
-            Rect.fromCenter(center: leafC, width: w * 0.075, height: w * 0.03),
+            Rect.fromCenter(
+                center: leafC, width: w * 0.075, height: w * 0.03),
             Paint()..color = bright.withValues(alpha: 0.8),
           );
         }
@@ -1554,7 +1560,8 @@ class _SeaSpotPainter extends CustomPainter {
     for (var i = 0; i < 3; i++) {
       final c = Offset(w * (0.24 + i * 0.18), h * 0.55);
       final glow = 0.35 + 0.2 * math.sin(t * 1.3 + i);
-      canvas.drawCircle(c, w * 0.035, Paint()..color = const Color(0xFF0B3B57));
+      canvas.drawCircle(
+          c, w * 0.035, Paint()..color = const Color(0xFF0B3B57));
       canvas.drawCircle(
         c,
         w * 0.025,
@@ -1670,7 +1677,8 @@ class _SeaSpotPainter extends CustomPainter {
           c,
           w * (0.03 + f * 0.06),
           Paint()
-            ..color = const Color(0xFF1C1917).withValues(alpha: 0.5 * (1 - f)),
+            ..color =
+                const Color(0xFF1C1917).withValues(alpha: 0.5 * (1 - f)),
         );
       }
     }
@@ -1805,7 +1813,8 @@ class _SeaSpotSheet extends StatelessWidget {
                       SizedBox(
                         width: 96,
                         height: 88,
-                        child: CustomPaint(painter: _SeaSpotPainter(s, t: 1.2)),
+                        child: CustomPaint(
+                            painter: _SeaSpotPainter(s, t: 1.2)),
                       ),
                       const SizedBox(width: 14),
                       Expanded(
@@ -1866,7 +1875,8 @@ class _SeaSpotSheet extends StatelessWidget {
                               color: Colors.white.withValues(alpha: 0.07),
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.10)),
+                                  color:
+                                      Colors.white.withValues(alpha: 0.10)),
                             ),
                             child: Column(
                               children: [

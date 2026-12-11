@@ -67,8 +67,8 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
     );
     _fireflies = List.generate(
       26,
-      (_) =>
-          Depth3DMote.random(rand, minZ: -260, maxZ: 380, minR: 1.6, maxR: 3.0),
+      (_) => Depth3DMote.random(rand,
+          minZ: -260, maxZ: 380, minR: 1.6, maxR: 3.0),
     );
     _canopy = List.generate(46, (_) => _Tree.random(rand));
     _foreLeaves = List.generate(7, (_) => _Leaf.random(rand));
@@ -178,8 +178,8 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
         insetPadding: const EdgeInsets.symmetric(horizontal: 44),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side:
-              BorderSide(color: const Color(0xFF86EFAC).withValues(alpha: 0.5)),
+          side: BorderSide(
+              color: const Color(0xFF86EFAC).withValues(alpha: 0.5)),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 30, 24, 22),
@@ -353,8 +353,8 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                 if (visited)
                   Container(
                     margin: const EdgeInsets.only(top: 3),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 7, vertical: 2),
                     decoration: BoxDecoration(
                       color: s.glow.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(999),
@@ -461,7 +461,8 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
           child: GestureDetector(
             onTap: () => _openSpot(s),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   colors: [Color(0xFF16A34A), Color(0xFF65A30D)],
@@ -513,8 +514,8 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                   decoration: BoxDecoration(
                     color: Colors.black.withValues(alpha: 0.28),
                     shape: BoxShape.circle,
-                    border:
-                        Border.all(color: Colors.white.withValues(alpha: 0.18)),
+                    border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.18)),
                   ),
                   child: const Icon(Icons.arrow_back_ios_new_rounded,
                       size: 18, color: Colors.white),
@@ -538,8 +539,8 @@ class _JungleExploreScreenState extends State<JungleExploreScreen>
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerRight,
                   child: Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 11, vertical: 6),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.28),
                       borderRadius: BorderRadius.circular(999),
@@ -822,8 +823,7 @@ class _BalloonPainter extends CustomPainter {
     // 세로 스트라이프 — 가운데는 넓고 가장자리로 갈수록 좁아져 곡면으로 읽힌다.
     canvas.save();
     canvas.clipPath(Path()..addOval(rect));
-    final stripe = Paint()
-      ..color = const Color(0xFFFFFBEB).withValues(alpha: 0.30);
+    final stripe = Paint()..color = const Color(0xFFFFFBEB).withValues(alpha: 0.30);
     for (final f in [-0.62, -0.2, 0.22, 0.64]) {
       final w = rx * 0.26 * math.cos(f * 1.35); // 원통 투영 → 가장자리 압축
       canvas.drawOval(
@@ -915,7 +915,8 @@ class _Tree {
   factory _Tree.random(math.Random rand) => _Tree(
         x: rand.nextDouble(),
         // 3개 깊이 대역에 흩뿌린다 — 겹치면서 숲의 두께가 생긴다.
-        z: [260.0, 720.0, 1500.0][rand.nextInt(3)] + rand.nextDouble() * 240,
+        z: [260.0, 720.0, 1500.0][rand.nextInt(3)] +
+            rand.nextDouble() * 240,
         h: 0.55 + rand.nextDouble() * 0.5,
         phase: rand.nextDouble() * 2 * math.pi,
         kind: rand.nextInt(3),
@@ -1029,18 +1030,15 @@ class _JungleWorldPainter extends CustomPainter {
           ],
         ).createShader(Rect.fromCircle(center: sun, radius: 190)),
     );
-    canvas.drawCircle(sun, 42,
-        Paint()..color = const Color(0xFFFFFBEB).withValues(alpha: 0.9));
+    canvas.drawCircle(
+        sun, 42, Paint()..color = const Color(0xFFFFFBEB).withValues(alpha: 0.9));
 
     // 먼 산등성이 2겹 — 깊이별 시차.
-    _ridge(canvas, size,
-        z: 2200, baseY: 0.42, amp: 26, color: const Color(0xFF7FB98C));
-    _ridge(canvas, size,
-        z: 1700, baseY: 0.48, amp: 34, color: const Color(0xFF5E9E72));
+    _ridge(canvas, size, z: 2200, baseY: 0.42, amp: 26, color: const Color(0xFF7FB98C));
+    _ridge(canvas, size, z: 1700, baseY: 0.48, amp: 34, color: const Color(0xFF5E9E72));
 
     // 원근 바닥 — 지평선 아래로 누운 숲 바닥.
-    final horizon =
-        size.height * 0.52 - camera.dy * Depth3D.scaleOf(900) * 0.12;
+    final horizon = size.height * 0.52 - camera.dy * Depth3D.scaleOf(900) * 0.12;
     PerspectiveGroundPainter(
       horizonY: horizon,
       near: const Color(0xFF14532D),
@@ -1067,8 +1065,7 @@ class _JungleWorldPainter extends CustomPainter {
       final tileW = size.width * 2.2;
       final x = (tree.x * tileW - camera.dx * k) % tileW - size.width * 0.6;
       // 나무 밑동은 지평선보다 아래(가까울수록 더 아래).
-      final baseY = horizon +
-          (size.height - horizon) * (0.12 + (1 - k) * 0.1) +
+      final baseY = horizon + (size.height - horizon) * (0.12 + (1 - k) * 0.1) +
           camera.dy * k * 0.06;
       _tree(canvas, Offset(x, baseY), 150 * k * tree.h, tree.kind, tree.z,
           t + tree.phase);
@@ -1138,8 +1135,8 @@ class _JungleWorldPainter extends CustomPainter {
   }
 
   /// 나무 한 그루 — 깊이에 따라 안개에 잠기고, 바람에 수관이 흔들린다.
-  void _tree(
-      Canvas canvas, Offset base, double h, int kind, double z, double phase) {
+  void _tree(Canvas canvas, Offset base, double h, int kind, double z,
+      double phase) {
     if (h < 6) return;
     final sway = math.sin(phase * 0.8) * h * 0.02;
     final trunk = Depth3D.fogged(const Color(0xFF3F2A15), _fog, z);
@@ -1163,8 +1160,8 @@ class _JungleWorldPainter extends CustomPainter {
         for (var i = 0; i < 6; i++) {
           final a = math.pi + i * math.pi / 5 + math.sin(phase + i) * 0.05;
           final tip = top + Offset(math.cos(a), math.sin(a) * 0.75) * h * 0.42;
-          final mid =
-              Offset((top.dx + tip.dx) / 2, (top.dy + tip.dy) / 2 - h * 0.08);
+          final mid = Offset(
+              (top.dx + tip.dx) / 2, (top.dy + tip.dy) / 2 - h * 0.08);
           canvas.drawPath(
             Path()
               ..moveTo(top.dx, top.dy)
@@ -1175,12 +1172,12 @@ class _JungleWorldPainter extends CustomPainter {
           );
         }
       case 1: // 둥근 수관 — 덩어리 3개를 겹쳐 볼륨을 만든다.
-        canvas.drawCircle(top + Offset(-h * 0.14, h * 0.06), h * 0.24,
-            Paint()..color = leafDark);
-        canvas.drawCircle(top + Offset(h * 0.16, h * 0.04), h * 0.21,
-            Paint()..color = leafDark);
         canvas.drawCircle(
-            top + Offset(0, -h * 0.06), h * 0.27, Paint()..color = leafLight);
+            top + Offset(-h * 0.14, h * 0.06), h * 0.24, Paint()..color = leafDark);
+        canvas.drawCircle(
+            top + Offset(h * 0.16, h * 0.04), h * 0.21, Paint()..color = leafDark);
+        canvas.drawCircle(top + Offset(0, -h * 0.06), h * 0.27,
+            Paint()..color = leafLight);
       case 2: // 원뿔 — 층이 진 침엽수 느낌.
         for (var i = 0; i < 3; i++) {
           final f = i / 3;
@@ -1227,8 +1224,8 @@ class _JungleForegroundPainter extends CustomPainter {
       final px = (f.x * tileW - camera.dx * k) % tileW - 100;
       final py = (f.y * tileH - camera.dy * k) % tileH - 100;
       final blink = 0.25 + 0.75 * (0.5 + 0.5 * math.sin(f.phase + t * 3));
-      final wob = Offset(
-          math.sin(t * 1.6 + f.phase) * 7, math.cos(t * 1.3 + f.phase) * 5);
+      final wob = Offset(math.sin(t * 1.6 + f.phase) * 7,
+          math.cos(t * 1.3 + f.phase) * 5);
       final c = Offset(px, py) + wob;
       final r = math.max(1.2, f.r * k);
       canvas.drawCircle(
@@ -1242,8 +1239,8 @@ class _JungleForegroundPainter extends CustomPainter {
             ],
           ).createShader(Rect.fromCircle(center: c, radius: r * 4.5)),
       );
-      canvas.drawCircle(c, r,
-          Paint()..color = const Color(0xFFFFFBEB).withValues(alpha: blink));
+      canvas.drawCircle(
+          c, r, Paint()..color = const Color(0xFFFFFBEB).withValues(alpha: blink));
     }
 
     // 전경 잎 — 카메라보다 앞이라 크고 빠르게 흐르며 화면을 살짝 가린다.
@@ -1524,10 +1521,8 @@ class _JungleSpotPainter extends CustomPainter {
       );
     }
     // 꼭대기 사당.
-    _block(
-        canvas,
-        Rect.fromCenter(
-            center: Offset(w / 2, h * 0.26), width: w * 0.2, height: h * 0.16),
+    _block(canvas,
+        Rect.fromCenter(center: Offset(w / 2, h * 0.26), width: w * 0.2, height: h * 0.16),
         base: const Color(0xFFB8A88A));
     // 중앙 계단.
     canvas.drawRect(
@@ -1669,8 +1664,8 @@ class _JungleSpotPainter extends CustomPainter {
             const Color(0xFFFEF9C3).withValues(alpha: 0.22),
             const Color(0xFFFEF9C3).withValues(alpha: 0),
           ],
-        ).createShader(Rect.fromCircle(
-            center: Offset(w * 0.5, h * 0.2), radius: w * 0.34)),
+        ).createShader(
+            Rect.fromCircle(center: Offset(w * 0.5, h * 0.2), radius: w * 0.34)),
     );
   }
 
@@ -1735,8 +1730,8 @@ class _JungleSpotPainter extends CustomPainter {
             s.glow.withValues(alpha: 0.30),
             s.glow.withValues(alpha: 0),
           ],
-        ).createShader(Rect.fromCircle(
-            center: Offset(w * 0.5, h * 0.72), radius: w * 0.18)),
+        ).createShader(
+            Rect.fromCircle(center: Offset(w * 0.5, h * 0.72), radius: w * 0.18)),
     );
   }
 
@@ -1745,9 +1740,7 @@ class _JungleSpotPainter extends CustomPainter {
     for (final fx in [0.22, 0.78]) {
       canvas.drawRect(
         Rect.fromCenter(
-            center: Offset(w * fx, h * 0.62),
-            width: w * 0.09,
-            height: h * 0.66),
+            center: Offset(w * fx, h * 0.62), width: w * 0.09, height: h * 0.66),
         Paint()
           ..shader = const LinearGradient(
             begin: Alignment.centerLeft,
@@ -1796,12 +1789,10 @@ class _JungleSpotPainter extends CustomPainter {
       // 창문 불빛.
       canvas.drawRect(
         Rect.fromCenter(
-            center: Offset(w * fx, h * 0.40),
-            width: w * 0.06,
-            height: h * 0.06),
+            center: Offset(w * fx, h * 0.40), width: w * 0.06, height: h * 0.06),
         Paint()
-          ..color =
-              s.glow.withValues(alpha: 0.6 + 0.3 * math.sin(t * 2 + fx * 5)),
+          ..color = s.glow
+              .withValues(alpha: 0.6 + 0.3 * math.sin(t * 2 + fx * 5)),
       );
     }
   }
@@ -1823,8 +1814,7 @@ class _JungleSpotPainter extends CustomPainter {
     final breathe = 1 + math.sin(t * 1.1) * 0.02;
     for (var i = 0; i < 5; i++) {
       final a = -math.pi / 2 + i * 2 * math.pi / 5;
-      final pc =
-          c + Offset(math.cos(a), math.sin(a) * 0.78) * w * 0.20 * breathe;
+      final pc = c + Offset(math.cos(a), math.sin(a) * 0.78) * w * 0.20 * breathe;
       canvas.save();
       canvas.translate(pc.dx, pc.dy);
       canvas.rotate(a + math.pi / 2);
@@ -1845,7 +1835,8 @@ class _JungleSpotPainter extends CustomPainter {
       canvas.restore();
     }
     // 가운데 컵 — 안쪽이 깊어 보이게.
-    final cup = Rect.fromCenter(center: c, width: w * 0.26, height: w * 0.20);
+    final cup = Rect.fromCenter(
+        center: c, width: w * 0.26, height: w * 0.20);
     canvas.drawOval(
       cup,
       Paint()
@@ -1923,8 +1914,8 @@ class _JungleSpotSheet extends StatelessWidget {
                       SizedBox(
                         width: 96,
                         height: 88,
-                        child:
-                            CustomPaint(painter: _JungleSpotPainter(s, t: 1.2)),
+                        child: CustomPaint(
+                            painter: _JungleSpotPainter(s, t: 1.2)),
                       ),
                       const SizedBox(width: 14),
                       Expanded(

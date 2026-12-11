@@ -276,7 +276,8 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
             width: double.infinity,
             height: 54,
             child: ElevatedButton(
-              onPressed: _selected.isEmpty || _submitting ? null : _submit,
+              onPressed:
+                  _selected.isEmpty || _submitting ? null : _submit,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.gray900,
                 disabledBackgroundColor: AppColors.gray200,
@@ -431,60 +432,60 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
       child: FittedBox(
         fit: BoxFit.scaleDown,
         child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 120),
-              width: 38,
-              height: 38,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                // 선택 = 일정 색으로 꽉 찬 원, 오늘 = 옅은 일정 색 원.
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 120),
+            width: 38,
+            height: 38,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              // 선택 = 일정 색으로 꽉 찬 원, 오늘 = 옅은 일정 색 원.
+              color: selected
+                  ? accent
+                  : isToday
+                      ? accent.withValues(alpha: 0.14)
+                      : Colors.transparent,
+              shape: BoxShape.circle,
+            ),
+            child: Text(
+              '${day.day}',
+              style: TextStyle(
+                fontFamily: 'Pretendard',
+                fontWeight:
+                    selected || isToday ? FontWeight.w700 : FontWeight.w500,
+                fontSize: 16,
                 color: selected
-                    ? accent
-                    : isToday
-                        ? accent.withValues(alpha: 0.14)
-                        : Colors.transparent,
-                shape: BoxShape.circle,
-              ),
-              child: Text(
-                '${day.day}',
-                style: TextStyle(
-                  fontFamily: 'Pretendard',
-                  fontWeight:
-                      selected || isToday ? FontWeight.w700 : FontWeight.w500,
-                  fontSize: 16,
-                  color: selected
-                      ? Colors.white
-                      : inMonth
-                          ? AppColors.gray900
-                          : AppColors.gray400,
-                ),
+                    ? Colors.white
+                    : inMonth
+                        ? AppColors.gray900
+                        : AppColors.gray400,
               ),
             ),
-            const SizedBox(height: 3),
-            // 점 자리는 일정이 없어도 비워 둔다 — 있고 없고에 따라 숫자가 튀지 않게.
-            SizedBox(
-              height: 6,
-              child: existing.isEmpty
-                  ? null
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (final c in existing.take(3))
-                          Container(
-                            width: 6,
-                            height: 6,
-                            margin: const EdgeInsets.symmetric(horizontal: 1.5),
-                            decoration: BoxDecoration(
-                              color: inMonth ? c : c.withValues(alpha: 0.45),
-                              shape: BoxShape.circle,
-                            ),
+          ),
+          const SizedBox(height: 3),
+          // 점 자리는 일정이 없어도 비워 둔다 — 있고 없고에 따라 숫자가 튀지 않게.
+          SizedBox(
+            height: 6,
+            child: existing.isEmpty
+                ? null
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      for (final c in existing.take(3))
+                        Container(
+                          width: 6,
+                          height: 6,
+                          margin: const EdgeInsets.symmetric(horizontal: 1.5),
+                          decoration: BoxDecoration(
+                            color: inMonth ? c : c.withValues(alpha: 0.45),
+                            shape: BoxShape.circle,
                           ),
-                      ],
-                    ),
-            ),
-          ],
+                        ),
+                    ],
+                  ),
+          ),
+        ],
         ),
       ),
     );

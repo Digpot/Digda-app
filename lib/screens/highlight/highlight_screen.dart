@@ -455,9 +455,8 @@ class _HighlightScreenState extends State<HighlightScreen> {
   }
 
   Widget _numbers(HighlightDetail d) {
-    final ratio = d.daysInMonth == 0
-        ? 0.0
-        : (d.activeDays / d.daysInMonth).clamp(0.0, 1.0);
+    final ratio =
+        d.daysInMonth == 0 ? 0.0 : (d.activeDays / d.daysInMonth).clamp(0.0, 1.0);
     final facts = <(String, String, String)>[
       if (d.busiestWeekday != null &&
           d.busiestWeekday! >= 1 &&
@@ -732,7 +731,8 @@ class _HighlightScreenState extends State<HighlightScreen> {
                       const SizedBox(height: 8),
                       TweenAnimationBuilder<double>(
                         tween: Tween(
-                            begin: 0, end: max == 0 ? 0 : m.diaryCount / max),
+                            begin: 0,
+                            end: max == 0 ? 0 : m.diaryCount / max),
                         duration: const Duration(milliseconds: 900),
                         curve: Curves.easeOutCubic,
                         builder: (_, v, __) => ClipRRect(
@@ -919,8 +919,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                   Row(
                     children: [
                       if (diary.engagement > 0) ...[
-                        _miniStat(
-                            '♥', '${diary.likeCount + diary.reactionCount}'),
+                        _miniStat('♥', '${diary.likeCount + diary.reactionCount}'),
                         const SizedBox(width: 12),
                         _miniStat('💬', '${diary.commentCount}'),
                       ],
@@ -1260,9 +1259,7 @@ class _PhotoCarouselState extends State<_PhotoCarousel> {
           const Text(
             '가장 사랑받은 순간들을 골랐어요',
             style: TextStyle(
-                fontFamily: 'Pretendard',
-                fontSize: 13,
-                color: AppColors.gray500),
+                fontFamily: 'Pretendard', fontSize: 13, color: AppColors.gray500),
           ),
           const SizedBox(height: 16),
           SizedBox(

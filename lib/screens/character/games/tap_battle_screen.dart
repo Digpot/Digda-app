@@ -529,8 +529,9 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
                     fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: countdown > 0 ? 30 : 18,
-                    color:
-                        countdown > 0 ? AppColors.primary : AppColors.gray900,
+                    color: countdown > 0
+                        ? AppColors.primary
+                        : AppColors.gray900,
                   ),
                 ),
               ),

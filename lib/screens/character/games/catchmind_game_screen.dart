@@ -19,8 +19,7 @@ import 'game_ui_common.dart';
 /// `/topic/catchmind/{gameId}` 이벤트로만 한다. 재연결 시 REST 스냅샷으로
 /// 누적 획까지 재동기화한다.
 class CatchmindGameScreen extends StatefulWidget {
-  const CatchmindGameScreen(
-      {super.key, required this.gameId, this.initialGame});
+  const CatchmindGameScreen({super.key, required this.gameId, this.initialGame});
 
   final int gameId;
   final CatchmindGame? initialGame;
@@ -259,8 +258,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
         if (event.game != null) _applyGame(event.game!);
         setState(() {
           _chat.add(_ChatMsg(
-            text:
-                '🎉 ${event.userName ?? '누군가'}님 정답! — "${event.answer ?? ''}"',
+            text: '🎉 ${event.userName ?? '누군가'}님 정답! — "${event.answer ?? ''}"',
             system: true,
             correct: true,
           ));
@@ -367,8 +365,8 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
 
   /// STOMP 전송 — 끊겨 있으면 조용히 실패하지 않고 사용자에게 알린다.
   bool _send(String path, [Map<String, dynamic>? body]) {
-    final ok =
-        _socket?.send('/app/catchmind/${widget.gameId}/$path', body) ?? false;
+    final ok = _socket?.send('/app/catchmind/${widget.gameId}/$path', body) ??
+        false;
     if (!ok && mounted) {
       showErrorDialog(context, '실시간 연결이 끊겼어요.\n연결이 돌아오면 다시 시도해 주세요.');
     }
@@ -454,8 +452,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
     final id = _draftId;
     if (id == null) return;
     // 이미 보낸 포인트 이후의 조각만 전송.
-    final pending =
-        _draftPoints.sublist(_sentCount.clamp(0, _draftPoints.length));
+    final pending = _draftPoints.sublist(_sentCount.clamp(0, _draftPoints.length));
     if (pending.isEmpty && !done) return;
     _socket?.send(
       '/app/catchmind/${widget.gameId}/stroke',
@@ -1018,7 +1015,9 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                         ),
                         const SizedBox(height: 7),
                         Text(
-                          isDrawer ? '여기에 그려 주세요' : '곧 그림이 나타나요',
+                          isDrawer
+                              ? '여기에 그려 주세요'
+                              : '곧 그림이 나타나요',
                           style: const TextStyle(
                             fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
@@ -1129,11 +1128,14 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
                 decoration: BoxDecoration(
-                  color: m.correct ? const Color(0xFFE7F8F0) : AppColors.white,
+                  color: m.correct
+                      ? const Color(0xFFE7F8F0)
+                      : AppColors.white,
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
-                    color:
-                        m.correct ? const Color(0xFFA9E4C9) : AppColors.gray100,
+                    color: m.correct
+                        ? const Color(0xFFA9E4C9)
+                        : AppColors.gray100,
                   ),
                 ),
                 child: Text(
@@ -1143,8 +1145,9 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                     fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
-                    color:
-                        m.correct ? const Color(0xFF139361) : AppColors.gray600,
+                    color: m.correct
+                        ? const Color(0xFF139361)
+                        : AppColors.gray600,
                   ),
                 ),
               ),
@@ -1274,8 +1277,8 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                   ),
                 ],
               ),
-              child:
-                  const Icon(Icons.send_rounded, size: 20, color: Colors.white),
+              child: const Icon(Icons.send_rounded,
+                  size: 20, color: Colors.white),
             ),
           ),
         ],

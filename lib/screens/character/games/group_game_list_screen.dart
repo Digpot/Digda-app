@@ -44,7 +44,8 @@ class _GroupGameListScreenState extends State<GroupGameListScreen> {
     if (groupId == null) return;
     setState(() => _loadingInvites = true);
     try {
-      final summary = await Di.minigameRepository.invites(groupRoomId: groupId);
+      final summary =
+          await Di.minigameRepository.invites(groupRoomId: groupId);
       if (!mounted) return;
       setState(() {
         _summary = summary;
@@ -177,8 +178,7 @@ class _GroupGameListScreenState extends State<GroupGameListScreen> {
                       for (final item in invites) ...[
                         _InviteCard(
                           emoji: _gameEmoji(item.gameType),
-                          title:
-                              '${item.title}님의 ${_gameName(item.gameType)} 초대',
+                          title: '${item.title}님의 ${_gameName(item.gameType)} 초대',
                           subtitle: item.gameType == 'CATCHMIND'
                               ? '지금 ${item.playerCount}명 참가 중 — 눌러서 참가하기'
                               : '눌러서 수락/거절하기',
@@ -196,7 +196,8 @@ class _GroupGameListScreenState extends State<GroupGameListScreen> {
                       for (final item in active) ...[
                         _InviteCard(
                           emoji: _gameEmoji(item.gameType),
-                          title: '${_gameName(item.gameType)} · ${item.title}',
+                          title:
+                              '${_gameName(item.gameType)} · ${item.title}',
                           subtitle: '눌러서 이어하기',
                           accent: const Color(0xFF34A0E8),
                           onTap: () => _openGame(item),

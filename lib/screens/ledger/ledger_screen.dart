@@ -333,8 +333,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
             const SizedBox(height: 28),
             const _SectionTitle('누가 냈나요'),
             const SizedBox(height: 14),
-            _MemberBreakdown(
-                stats: summary.members, total: summary.totalAmount),
+            _MemberBreakdown(stats: summary.members, total: summary.totalAmount),
             const SizedBox(height: 28),
             const _SectionTitle('날짜별 지출'),
             const SizedBox(height: 14),
@@ -466,9 +465,7 @@ class _DiffBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            spentMore
-                ? Icons.arrow_upward_rounded
-                : Icons.arrow_downward_rounded,
+            spentMore ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
             size: 13,
             color: color,
           ),
@@ -709,7 +706,8 @@ class _DonutPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DonutPainter oldDelegate) => oldDelegate.slices != slices;
+  bool shouldRepaint(_DonutPainter oldDelegate) =>
+      oldDelegate.slices != slices;
 }
 
 // ────────────────────────────────────────────────────────────

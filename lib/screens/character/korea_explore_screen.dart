@@ -66,8 +66,8 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
     );
     _sparks = List.generate(
       18,
-      (_) =>
-          Depth3DMote.random(rand, minZ: -260, maxZ: 380, minR: 1.4, maxR: 2.6),
+      (_) => Depth3DMote.random(rand,
+          minZ: -260, maxZ: 380, minR: 1.4, maxR: 2.6),
     );
     _pines = List.generate(40, (_) => _Pine.random(rand));
     _petals = List.generate(14, (_) => _Petal.random(rand));
@@ -191,8 +191,8 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
         insetPadding: const EdgeInsets.symmetric(horizontal: 44),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side:
-              BorderSide(color: const Color(0xFFFCD34D).withValues(alpha: 0.5)),
+          side: BorderSide(
+              color: const Color(0xFFFCD34D).withValues(alpha: 0.5)),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 30, 24, 22),
@@ -375,8 +375,8 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                 if (visited)
                   Container(
                     margin: const EdgeInsets.only(top: 3),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 7, vertical: 2),
                     decoration: BoxDecoration(
                       color: s.glow.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(999),
@@ -446,7 +446,8 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
           child: GestureDetector(
             onTap: () => _openSpot(s),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   colors: [Color(0xFFC2410C), Color(0xFFD97706)],
@@ -530,7 +531,8 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                           borderRadius: BorderRadius.circular(999),
                           border: Border.all(
                             color: done >= total
-                                ? const Color(0xFFFCD34D).withValues(alpha: 0.7)
+                                ? const Color(0xFFFCD34D)
+                                    .withValues(alpha: 0.7)
                                 : Colors.white.withValues(alpha: 0.18),
                           ),
                         ),
@@ -561,7 +563,8 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                   decoration: BoxDecoration(
                     color: era.glow.withValues(alpha: 0.16),
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: era.glow.withValues(alpha: 0.55)),
+                    border:
+                        Border.all(color: era.glow.withValues(alpha: 0.55)),
                   ),
                   child: Text(
                     '🕰 지금은 ${era.name} · ${era.period}',
@@ -597,8 +600,9 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
     final angle = math.atan2(dir.dy, dir.dx);
     final cx =
         sp.dx.clamp(64.0, math.max(64.0, _viewport.width - 64.0)).toDouble();
-    final cy =
-        sp.dy.clamp(150.0, math.max(150.0, _viewport.height - 90.0)).toDouble();
+    final cy = sp.dy
+        .clamp(150.0, math.max(150.0, _viewport.height - 90.0))
+        .toDouble();
     return [
       Positioned(
         left: cx - 55,
@@ -945,7 +949,8 @@ class _KoreaWorldPainter extends CustomPainter {
       final a = _eras[i];
       final b = _eras[i + 1];
       if (worldX <= b.pos.dx) {
-        final f = ((worldX - a.pos.dx) / (b.pos.dx - a.pos.dx)).clamp(0.0, 1.0);
+        final f =
+            ((worldX - a.pos.dx) / (b.pos.dx - a.pos.dx)).clamp(0.0, 1.0);
         return (
           Color.lerp(a.skyTop, b.skyTop, f)!,
           Color.lerp(a.skyMid, b.skyMid, f)!,
@@ -1127,8 +1132,8 @@ class _KoreaWorldPainter extends CustomPainter {
         ..moveTo(base.dx - h * 0.04, base.dy)
         ..quadraticBezierTo(
             base.dx - h * 0.12, base.dy - h * 0.5, top.dx, top.dy)
-        ..quadraticBezierTo(
-            base.dx - h * 0.06, base.dy - h * 0.5, base.dx + h * 0.05, base.dy)
+        ..quadraticBezierTo(base.dx - h * 0.06, base.dy - h * 0.5,
+            base.dx + h * 0.05, base.dy)
         ..close(),
       Paint()..color = trunk,
     );
@@ -1316,7 +1321,11 @@ const List<_KoreaEra> _eras = [
       ('BC 108', '멸망', '한나라와의 전쟁 끝에 막을 내렸어요.', true),
     ],
     heritage: ['고인돌', '비파형 동검', '미송리식 토기'],
-    quiz: ('단군 신화에서 곰이 사람이 되려고 먹은 것은?', ['쑥과 마늘', '사과와 딸기', '피자와 콜라'], 0),
+    quiz: (
+      '단군 신화에서 곰이 사람이 되려고 먹은 것은?',
+      ['쑥과 마늘', '사과와 딸기', '피자와 콜라'],
+      0
+    ),
     pos: Offset(650, 1000),
     size: 185,
     kind: _EraKind.dolmen,
@@ -1582,8 +1591,8 @@ class _EraSpotPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [Color.lerp(color, Colors.white, 0.25)!, color],
-        ).createShader(
-            Rect.fromCenter(center: center, width: width, height: height * 2)),
+        ).createShader(Rect.fromCenter(
+            center: center, width: width, height: height * 2)),
     );
   }
 
@@ -1745,8 +1754,8 @@ class _EraSpotPainter extends CustomPainter {
     canvas.drawPath(
       Path()
         ..moveTo(pc.dx, pc.dy)
-        ..quadraticBezierTo(pc.dx + w * 0.08, pc.dy - h * 0.05, pc.dx + w * 0.1,
-            pc.dy - h * 0.1)
+        ..quadraticBezierTo(pc.dx + w * 0.08, pc.dy - h * 0.05,
+            pc.dx + w * 0.1, pc.dy - h * 0.1)
         ..quadraticBezierTo(pc.dx + w * 0.04, pc.dy - h * 0.04, pc.dx, pc.dy)
         ..close(),
       gold,
@@ -1781,8 +1790,8 @@ class _EraSpotPainter extends CustomPainter {
       canvas.drawCircle(Offset(x, h * 0.29), 4, gold);
     }
     for (final (fx, fy) in const [(0.3, 0.68), (0.5, 0.7), (0.7, 0.68)]) {
-      canvas.drawCircle(
-          Offset(w * fx, h * fy), 4, Paint()..color = const Color(0xFF10B981));
+      canvas.drawCircle(Offset(w * fx, h * fy), 4,
+          Paint()..color = const Color(0xFF10B981));
     }
     for (final (i, (fx, fy)) in const [
       (0, (0.26, 0.36)),
@@ -1894,14 +1903,14 @@ class _EraSpotPainter extends CustomPainter {
         ..color = const Color(0xFF9CA3AF)
         ..strokeWidth = 4,
     );
-    canvas.drawCircle(
-        Offset(w * 0.2, h * 0.14), 4, Paint()..color = const Color(0xFFFCD34D));
+    canvas.drawCircle(Offset(w * 0.2, h * 0.14), 4,
+        Paint()..color = const Color(0xFFFCD34D));
     final wave1 = math.sin(t * 4) * h * 0.02;
     final wave2 = math.sin(t * 4 + 1.4) * h * 0.03;
     final flag = Path()
       ..moveTo(w * 0.2, h * 0.2)
-      ..cubicTo(w * 0.4, h * 0.18 + wave1, w * 0.6, h * 0.22 + wave2, w * 0.82,
-          h * 0.2 + wave1)
+      ..cubicTo(w * 0.4, h * 0.18 + wave1, w * 0.6, h * 0.22 + wave2,
+          w * 0.82, h * 0.2 + wave1)
       ..lineTo(w * 0.82, h * 0.52 + wave1)
       ..cubicTo(w * 0.6, h * 0.54 + wave2, w * 0.4, h * 0.5 + wave1, w * 0.2,
           h * 0.52)
@@ -2024,7 +2033,8 @@ class _EraSheet extends StatelessWidget {
                       SizedBox(
                         width: 96,
                         height: 88,
-                        child: CustomPaint(painter: _EraSpotPainter(s, t: 1.2)),
+                        child:
+                            CustomPaint(painter: _EraSpotPainter(s, t: 1.2)),
                       ),
                       const SizedBox(width: 14),
                       Expanded(

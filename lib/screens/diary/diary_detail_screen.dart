@@ -180,7 +180,8 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
       _showLockedDialog();
       return;
     }
-    await Navigator.of(context).pushNamed('/edit-diary', arguments: diaryId);
+    await Navigator.of(context)
+        .pushNamed('/edit-diary', arguments: diaryId);
     if (!mounted) return;
     _load();
   }
@@ -195,7 +196,8 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
     showLimitDialog(
       context,
       title: '수정·삭제할 수 없어요',
-      message: '작성한 지 $kDiaryEditableMonths개월이 지난 일기는\n수정하거나 삭제할 수 없어요.',
+      message:
+          '작성한 지 $kDiaryEditableMonths개월이 지난 일기는\n수정하거나 삭제할 수 없어요.',
     );
   }
 
@@ -370,7 +372,8 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.error_outline, size: 48, color: _muted),
+                  const Icon(Icons.error_outline,
+                      size: 48, color: _muted),
                   const SizedBox(height: 12),
                   Text(
                     _errorMessage!,
@@ -680,8 +683,8 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                 ),
                 const SizedBox(height: 14),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 14, vertical: 7),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(999),
@@ -693,7 +696,8 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(weather.emoji, style: const TextStyle(fontSize: 14)),
+                      Text(weather.emoji,
+                          style: const TextStyle(fontSize: 14)),
                       const SizedBox(width: 6),
                       Text(
                         '${weather.label} · ${mood.label}',
@@ -796,8 +800,8 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
             ),
           ),
           const SizedBox(height: 18),
-          _buildAuthorRow(
-              author.name, groupName, timeText, author.profileImage),
+          _buildAuthorRow(author.name, groupName, timeText,
+              author.profileImage),
           const SizedBox(height: 18),
           Text(
             diary.content,
@@ -1062,80 +1066,83 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
     // 입력창은 카톡처럼 줄바꿈으로 늘어나고(최대 5줄), 전송 버튼은 하단에 붙는다.
     // 높이를 고정하지 않아야 받침 있는 한글(예: '요')의 아랫부분이 잘리지 않는다.
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            constraints: const BoxConstraints(minHeight: 40),
-            decoration: BoxDecoration(
-              color: _chipBg,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: TextField(
-              controller: _commentController,
-              focusNode: _commentFocus,
-              cursorColor: _coral,
-              maxLength: 200,
-              minLines: 1,
-              maxLines: 5,
-              keyboardType: TextInputType.multiline,
-              textInputAction: TextInputAction.newline,
-              style: const TextStyle(
-                fontFamily: 'Pretendard',
-                fontWeight: FontWeight.w500,
-                fontSize: 14,
-                height: 1.45,
-                color: _ink,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              constraints: const BoxConstraints(minHeight: 40),
+              decoration: BoxDecoration(
+                color: _chipBg,
+                borderRadius: BorderRadius.circular(20),
               ),
-              decoration: InputDecoration(
-                isCollapsed: true,
-                counterText: '',
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                hintText: _replyTarget != null ? '답글을 남겨보세요' : '댓글로 마음을 남겨보세요',
-                hintStyle: const TextStyle(
+              child: TextField(
+                controller: _commentController,
+                focusNode: _commentFocus,
+                cursorColor: _coral,
+                maxLength: 200,
+                minLines: 1,
+                maxLines: 5,
+                keyboardType: TextInputType.multiline,
+                textInputAction: TextInputAction.newline,
+                style: const TextStyle(
                   fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   height: 1.45,
-                  color: _muted,
+                  color: _ink,
+                ),
+                decoration: InputDecoration(
+                  isCollapsed: true,
+                  counterText: '',
+                  border: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                  hintText: _replyTarget != null
+                      ? '답글을 남겨보세요'
+                      : '댓글로 마음을 남겨보세요',
+                  hintStyle: const TextStyle(
+                    fontFamily: 'Pretendard',
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    height: 1.45,
+                    color: _muted,
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        const SizedBox(width: 8),
-        GestureDetector(
-          onTap: _sendComment,
-          child: Container(
-            width: 40,
-            height: 40,
-            decoration: const BoxDecoration(
-              color: _coral,
-              shape: BoxShape.circle,
-            ),
-            child: _commentSending
-                ? const Padding(
-                    padding: EdgeInsets.all(10),
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
+          const SizedBox(width: 8),
+          GestureDetector(
+            onTap: _sendComment,
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: const BoxDecoration(
+                color: _coral,
+                shape: BoxShape.circle,
+              ),
+              child: _commentSending
+                  ? const Padding(
+                      padding: EdgeInsets.all(10),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.white,
+                      ),
+                    )
+                  : const Icon(
+                      Icons.arrow_upward_rounded,
+                      size: 20,
                       color: AppColors.white,
                     ),
-                  )
-                : const Icon(
-                    Icons.arrow_upward_rounded,
-                    size: 20,
-                    color: AppColors.white,
-                  ),
+            ),
           ),
-        ),
-      ],
+        ],
     );
   }
 
   static String _formatDate(DateTime d) {
-    final weekday = ['월', '화', '수', '목', '금', '토', '일'][d.weekday - 1];
+    final weekday =
+        ['월', '화', '수', '목', '금', '토', '일'][d.weekday - 1];
     return DateFormat('yyyy년 M월 d일').format(d) + ' · $weekday요일';
   }
 
@@ -1320,7 +1327,8 @@ class _ReactionPill extends StatelessWidget {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 120),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding:
+            const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: active ? const Color(0xFFFFEDED) : const Color(0xFFF6F7F9),
           borderRadius: BorderRadius.circular(999),
@@ -1340,7 +1348,9 @@ class _ReactionPill extends StatelessWidget {
                 fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 12,
-                color: active ? AppColors.primary : const Color(0xFF4E5968),
+                color: active
+                    ? AppColors.primary
+                    : const Color(0xFF4E5968),
               ),
             ),
           ],
@@ -1384,8 +1394,8 @@ class _CommentRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF6F7F9),
                   borderRadius: const BorderRadius.only(
@@ -1689,7 +1699,8 @@ class _MoreMenuRow extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        padding:
+            const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         child: Row(
           children: [
             Container(

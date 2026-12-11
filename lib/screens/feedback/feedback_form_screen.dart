@@ -591,14 +591,10 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
           children: [
             Text('낮음',
                 style: TextStyle(
-                    fontFamily: 'Pretendard',
-                    fontSize: 11.5,
-                    color: AppColors.gray400)),
+                    fontFamily: 'Pretendard', fontSize: 11.5, color: AppColors.gray400)),
             Text('높음',
                 style: TextStyle(
-                    fontFamily: 'Pretendard',
-                    fontSize: 11.5,
-                    color: AppColors.gray400)),
+                    fontFamily: 'Pretendard', fontSize: 11.5, color: AppColors.gray400)),
           ],
         ),
       ],
@@ -611,8 +607,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
       children: [
         for (var r = 0; r < q.gridRows.length; r++)
           Container(
-            margin:
-                EdgeInsets.only(bottom: r == q.gridRows.length - 1 ? 0 : 10),
+            margin: EdgeInsets.only(bottom: r == q.gridRows.length - 1 ? 0 : 10),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: AppColors.gray50,
@@ -664,9 +659,8 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
                             fontWeight:
                                 isSelected ? FontWeight.w700 : FontWeight.w500,
                             fontSize: 13,
-                            color: isSelected
-                                ? AppColors.white
-                                : AppColors.gray600,
+                            color:
+                                isSelected ? AppColors.white : AppColors.gray600,
                           ),
                         ),
                       ),

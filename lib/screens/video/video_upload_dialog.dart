@@ -83,9 +83,7 @@ class _VideoUploadDialogState extends State<_VideoUploadDialog> {
       });
       result = const VideoUploadDone();
     } catch (e) {
-      result = _cancelToken.isCancelled
-          ? const VideoUploadCancelled()
-          : VideoUploadFailed(e);
+      result = _cancelToken.isCancelled ? const VideoUploadCancelled() : VideoUploadFailed(e);
     }
     _finished = true;
     if (!mounted) return;
@@ -125,10 +123,7 @@ class _VideoUploadDialogState extends State<_VideoUploadDialog> {
                     Center(
                       child: Text(
                         '${(_progress * 100).floor()}%',
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 28,
-                            color: AppColors.gray900),
+                        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 28, color: AppColors.gray900),
                       ),
                     ),
                   ],
@@ -141,26 +136,20 @@ class _VideoUploadDialogState extends State<_VideoUploadDialog> {
                     : finishing
                         ? '거의 다 됐어요'
                         : '영상을 올리는 중',
-                style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 18,
-                    color: AppColors.gray900),
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18, color: AppColors.gray900),
               ),
               const SizedBox(height: 8),
               const Text(
                 '화면을 벗어나지 말고 기다려 주세요.\n앱을 끄면 업로드가 취소돼요.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                    fontSize: 12, height: 1.6, color: AppColors.gray500),
+                style: TextStyle(fontSize: 12, height: 1.6, color: AppColors.gray500),
               ),
               const SizedBox(height: 10),
               const AdBanner(padding: EdgeInsets.zero),
               const SizedBox(height: 4),
               TextButton(
                 style: TextButton.styleFrom(foregroundColor: AppColors.gray600),
-                onPressed: finishing || cancelling
-                    ? null
-                    : () => setState(_cancelToken.cancel),
+                onPressed: finishing || cancelling ? null : () => setState(_cancelToken.cancel),
                 child: const Text('업로드 취소'),
               ),
             ],
