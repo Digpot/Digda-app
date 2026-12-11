@@ -165,7 +165,7 @@ class _GroupHomeViewState extends State<GroupHomeView>
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding:
-                    EdgeInsets.only(top: topPad + (kWinterSeason ? 18 : 4)),
+                    EdgeInsets.only(top: topPad + (kWinterSeason ? 26 : 4)),
                 children: [
                   _TopBar(
                     group: group,
@@ -1109,7 +1109,7 @@ class _LedgerCard extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    empty ? '아직 기록이 없어요' : formatWon(total),
+                    empty ? '첫 지출을 기록해 보세요' : formatWon(total),
                     style: TextStyle(
                       fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
@@ -1206,20 +1206,68 @@ class _FeatureList extends StatelessWidget {
               caption: '같이 할 일 체크',
               onTap: onTodo),
           if (isOwner) ...[
-            _FeatureRow(
-                icon: Icons.tune_rounded,
-                tint: AppColors.gray600,
-                title: '그룹 설정',
-                caption: '정보 · 멤버 관리',
-                onTap: onGroupSettings),
-            _FeatureRow(
-                icon: Icons.swap_horiz_rounded,
-                tint: const Color(0xFF845EF7),
-                title: '방장 양도',
-                caption: '다른 멤버에게 방장 넘기기',
-                onTap: onTransferOwner),
+            Padding(
+              padding: const EdgeInsets.only(right: 8, top: 6, bottom: 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _OwnerButton(
+                        icon: Icons.tune_rounded,
+                        label: '그룹 설정',
+                        onTap: onGroupSettings),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _OwnerButton(
+                        icon: Icons.swap_horiz_rounded,
+                        label: '방장 양도',
+                        onTap: onTransferOwner),
+                  ),
+                ],
+              ),
+            ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// 방장 전용 작은 회색 버튼 — 자주 안 쓰는 관리 메뉴라 목록 행보다 가볍게.
+class _OwnerButton extends StatelessWidget {
+  const _OwnerButton(
+      {required this.icon, required this.label, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return TapScale(
+      onTap: onTap,
+      child: Container(
+        height: 44,
+        decoration: BoxDecoration(
+          color: AppColors.gray50,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 17, color: AppColors.gray600),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: const TextStyle(
+                fontFamily: 'Pretendard',
+                fontWeight: FontWeight.w600,
+                fontSize: 13.5,
+                color: AppColors.gray700,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
