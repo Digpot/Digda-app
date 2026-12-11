@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../core/di.dart';
 import '../../core/network/api_exception.dart';
 import '../../features/user/models/user_models.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 
 class PrivacySettingsScreen extends StatefulWidget {
@@ -61,24 +63,22 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
           children: [
             Container(
               color: AppColors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 20,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   const Text(
                     '개인정보 관리',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontFamily: 'Pretendard',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -102,7 +102,8 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(_error!,
-                  style: const TextStyle(color: AppColors.gray700, fontSize: 14)),
+                  style:
+                      const TextStyle(color: AppColors.gray700, fontSize: 14)),
               const SizedBox(height: 12),
               TextButton(onPressed: _load, child: const Text('다시 시도')),
             ],
@@ -125,10 +126,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
           _sectionLabel('계정 관리'),
           const SizedBox(height: 10),
           Container(
-            decoration: BoxDecoration(
-              color: AppColors.gray50,
-              borderRadius: BorderRadius.circular(16),
-            ),
+            decoration: softCard(radius: 20),
             child: Column(
               children: [
                 _actionRow(
@@ -138,13 +136,17 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
                   onTap: () => _showLogoutDialog(context),
                 ),
                 const Divider(
-                    color: AppColors.gray100, height: 1, indent: 52, endIndent: 16),
+                    color: AppColors.gray100,
+                    height: 1,
+                    indent: 52,
+                    endIndent: 16),
                 _actionRow(
                   icon: Icons.delete_outline,
                   iconColor: AppColors.primaryDark,
                   label: '회원 탈퇴',
                   labelColor: AppColors.primaryDark,
-                  onTap: () => Navigator.of(context).pushNamed('/delete-account'),
+                  onTap: () =>
+                      Navigator.of(context).pushNamed('/delete-account'),
                 ),
               ],
             ),
@@ -173,10 +175,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: AppColors.gray50,
-        borderRadius: BorderRadius.circular(20),
-      ),
+      decoration: softCard(radius: 22),
       child: Column(
         children: [
           Container(
@@ -191,7 +190,8 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
               borderRadius: BorderRadius.circular(24),
             ),
             child: Center(
-              child: profile.profileImage != null && profile.profileImage!.isNotEmpty
+              child: profile.profileImage != null &&
+                      profile.profileImage!.isNotEmpty
                   ? ClipRRect(
                       borderRadius: BorderRadius.circular(24),
                       child: Image.network(
@@ -199,8 +199,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
                         width: 72,
                         height: 72,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) =>
-                            _initialAvatar(initial),
+                        errorBuilder: (_, __, ___) => _initialAvatar(initial),
                       ),
                     )
                   : _initialAvatar(initial),
@@ -274,10 +273,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
         ? '${joined.year}.${joined.month.toString().padLeft(2, '0')}.${joined.day.toString().padLeft(2, '0')}'
         : '-';
     return Container(
-      decoration: BoxDecoration(
-        color: AppColors.gray50,
-        borderRadius: BorderRadius.circular(16),
-      ),
+      decoration: softCard(radius: 20),
       child: Column(
         children: [
           _infoRow(
@@ -286,14 +282,16 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
             label: '이름',
             value: profile.name,
           ),
-          const Divider(color: AppColors.gray100, height: 1, indent: 52, endIndent: 16),
+          const Divider(
+              color: AppColors.gray100, height: 1, indent: 52, endIndent: 16),
           _infoRow(
             icon: Icons.email_outlined,
             iconColor: AppColors.green,
             label: '이메일',
             value: profile.email ?? '-',
           ),
-          const Divider(color: AppColors.gray100, height: 1, indent: 52, endIndent: 16),
+          const Divider(
+              color: AppColors.gray100, height: 1, indent: 52, endIndent: 16),
           _infoRow(
             icon: Icons.calendar_today_outlined,
             iconColor: AppColors.purple,
@@ -425,8 +423,8 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
           '로그아웃',
           style: TextStyle(
             fontFamily: 'Pretendard',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),

@@ -81,8 +81,8 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
           '대표 썸네일 변경',
           style: TextStyle(
             fontFamily: 'Pretendard',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
@@ -181,7 +181,8 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
         backgroundColor: AppColors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.gray900),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              size: 20, color: AppColors.gray900),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
@@ -313,8 +314,9 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
               diary: diary,
               isRepresentative: isRep,
               onTap: diary.hidden ? null : () => _openDetail(diary),
-              onSetRepresentative:
-                  (diary.hidden || isRep) ? null : () => _changeRepresentative(diary),
+              onSetRepresentative: (diary.hidden || isRep)
+                  ? null
+                  : () => _changeRepresentative(diary),
             ),
           );
         },

@@ -6,6 +6,7 @@ import '../../features/membership/models/membership_models.dart';
 import '../../features/ledger/models/ledger_models.dart';
 import '../../features/schedule/models/schedule_models.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/expense_editor.dart';
 import '../../widgets/primary_button.dart';
@@ -181,8 +182,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
         expenses: _expenses,
       );
       if (_isEdit) {
-        await Di.scheduleRepository.update(
-            groupId, _editingScheduleId!, body);
+        await Di.scheduleRepository.update(groupId, _editingScheduleId!, body);
       } else {
         await Di.scheduleRepository.create(groupId, body);
       }
@@ -240,24 +240,22 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   Text(
                     _isEdit ? '일정 수정' : '일정 등록',
                     style: const TextStyle(
                       fontFamily: 'Pretendard',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -348,8 +346,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                             Expanded(
                               child: GestureDetector(
                                 onTap: () => _pickTime(isStart: true),
-                                child:
-                                    _buildTimeField(_formatTime(_startTime)),
+                                child: _buildTimeField(_formatTime(_startTime)),
                               ),
                             ),
                             const Padding(
@@ -366,8 +363,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                             Expanded(
                               child: GestureDetector(
                                 onTap: () => _pickTime(isStart: false),
-                                child:
-                                    _buildTimeField(_formatTime(_endTime)),
+                                child: _buildTimeField(_formatTime(_endTime)),
                               ),
                             ),
                           ],
@@ -484,9 +480,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: PrimaryButton(
-                text: _saving
-                    ? '저장 중...'
-                    : (_isEdit ? '일정 수정하기' : '일정 저장하기'),
+                text: _saving ? '저장 중...' : (_isEdit ? '일정 수정하기' : '일정 저장하기'),
                 onPressed: _canSave ? _save : null,
               ),
             ),
@@ -1168,8 +1162,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
                 height: 36,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border:
-                      Border.all(color: AppColors.primary, width: 1.5),
+                  border: Border.all(color: AppColors.primary, width: 1.5),
                 ),
               ),
             // 선택된 날짜 원형 배경
@@ -1187,9 +1180,8 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
               '${day.day}',
               style: TextStyle(
                 fontFamily: 'Pretendard',
-                fontWeight: (isSelected || isToday)
-                    ? FontWeight.w700
-                    : FontWeight.w400,
+                fontWeight:
+                    (isSelected || isToday) ? FontWeight.w700 : FontWeight.w400,
                 fontSize: 13,
                 color: textColor,
               ),

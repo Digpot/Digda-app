@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/di.dart';
 import '../../core/network/api_exception.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/primary_button.dart';
 
@@ -64,8 +65,8 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
           '정말 탈퇴하시겠습니까?',
           style: TextStyle(
             fontFamily: 'Pretendard',
-            fontWeight: FontWeight.w700,
-            fontSize: 18,
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
@@ -122,24 +123,22 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
           children: [
             // Header
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   const Text(
                     '회원 탈퇴',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontFamily: 'Pretendard',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -194,7 +193,8 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                       child: Row(
                         children: [
                           GestureDetector(
-                            onTap: () => setState(() => _confirmed = !_confirmed),
+                            onTap: () =>
+                                setState(() => _confirmed = !_confirmed),
                             child: Icon(
                               _confirmed
                                   ? Icons.check_box

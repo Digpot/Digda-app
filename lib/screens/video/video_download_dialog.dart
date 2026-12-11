@@ -17,11 +17,13 @@ Future<void> downloadVideoWithDialog(
   final result = await showDialog<_DownloadOutcome>(
     context: context,
     barrierDismissible: false,
-    builder: (_) => _VideoDownloadDialog(urlProvider: urlProvider, fileName: fileName),
+    builder: (_) =>
+        _VideoDownloadDialog(urlProvider: urlProvider, fileName: fileName),
   );
   if (result == null || !context.mounted) return;
   if (result.failed) {
-    await showErrorPopup(context, title: '영상을 저장하지 못했어요', message: result.message);
+    await showErrorPopup(context,
+        title: '영상을 저장하지 못했어요', message: result.message);
   } else {
     showAppSnackBar(context, result.message);
   }
@@ -35,7 +37,8 @@ class _DownloadOutcome {
 }
 
 class _VideoDownloadDialog extends StatefulWidget {
-  const _VideoDownloadDialog({required this.urlProvider, required this.fileName});
+  const _VideoDownloadDialog(
+      {required this.urlProvider, required this.fileName});
 
   final Future<String> Function() urlProvider;
   final String fileName;
@@ -73,14 +76,19 @@ class _VideoDownloadDialogState extends State<_VideoDownloadDialog> {
           if (mounted) setState(() => _progress = p.clamp(0, 1).toDouble());
         },
       );
-      outcome = const _DownloadOutcome('갤러리의 "${VideoDownloader.album}" 앨범에 저장했어요');
+      outcome =
+          const _DownloadOutcome('갤러리의 "${VideoDownloader.album}" 앨범에 저장했어요');
     } catch (e) {
       if (_cancelToken.isCancelled) {
         outcome = const _DownloadOutcome('저장을 취소했어요');
       } else if (e is VideoDownloadException && e.isPermissionDenied) {
-        outcome = const _DownloadOutcome('사진 보관함 접근을 허용해야 저장할 수 있어요.\n설정에서 권한을 켜주세요.', failed: true);
+        outcome = const _DownloadOutcome(
+            '사진 보관함 접근을 허용해야 저장할 수 있어요.\n설정에서 권한을 켜주세요.',
+            failed: true);
       } else {
-        outcome = _DownloadOutcome(errorMessageOf(e, fallback: '네트워크 상태를 확인하고 다시 시도해주세요.'), failed: true);
+        outcome = _DownloadOutcome(
+            errorMessageOf(e, fallback: '네트워크 상태를 확인하고 다시 시도해주세요.'),
+            failed: true);
       }
     }
     _finished = true;
@@ -105,12 +113,18 @@ class _VideoDownloadDialogState extends State<_VideoDownloadDialog> {
             children: [
               const Text(
                 '영상을 저장하는 중',
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18, color: AppColors.gray900),
+                style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 18,
+                    color: AppColors.gray900),
               ),
               const SizedBox(height: 4),
               Text(
                 '$percent%',
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 32, color: AppColors.primary),
+                style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 32,
+                    color: AppColors.primary),
               ),
               const SizedBox(height: 14),
               ClipRRect(

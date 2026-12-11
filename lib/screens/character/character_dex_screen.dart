@@ -4,6 +4,7 @@ import '../../core/di.dart';
 import '../../core/network/error_message.dart';
 import '../../features/character/models/character_models.dart';
 import '../../features/character/widgets/mochi_character_view.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
 import '../../widgets/app_dialog.dart';
 
@@ -77,15 +78,16 @@ class _CharacterDexScreenState extends State<CharacterDexScreen> {
         backgroundColor: AppColors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.gray900),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              size: 20, color: AppColors.gray900),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text(
           '모찌 도감',
           style: TextStyle(
             fontFamily: 'Pretendard',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
@@ -136,7 +138,9 @@ class _CharacterDexScreenState extends State<CharacterDexScreen> {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(999),
             child: LinearProgressIndicator(
-              value: tree.stages.isEmpty ? 0.0 : unlockedCount / tree.stages.length,
+              value: tree.stages.isEmpty
+                  ? 0.0
+                  : unlockedCount / tree.stages.length,
               minHeight: 6,
               backgroundColor: AppColors.gray100,
               valueColor:
@@ -219,10 +223,26 @@ class _DexCard extends StatelessWidget {
                         ? const ColorFilter.mode(
                             Colors.transparent, BlendMode.dst)
                         : const ColorFilter.matrix(<double>[
-                            0.2126, 0.7152, 0.0722, 0, 0,
-                            0.2126, 0.7152, 0.0722, 0, 0,
-                            0.2126, 0.7152, 0.0722, 0, 0,
-                            0, 0, 0, 1, 0,
+                            0.2126,
+                            0.7152,
+                            0.0722,
+                            0,
+                            0,
+                            0.2126,
+                            0.7152,
+                            0.0722,
+                            0,
+                            0,
+                            0.2126,
+                            0.7152,
+                            0.0722,
+                            0,
+                            0,
+                            0,
+                            0,
+                            0,
+                            1,
+                            0,
                           ]),
                     child: MochiCharacterView(
                       appearance: appearance,
@@ -303,11 +323,7 @@ class _ComingSoonCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.gray50,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.gray100, width: 1),
-      ),
+      decoration: softCard(radius: 20),
       child: Column(
         children: [
           Expanded(
