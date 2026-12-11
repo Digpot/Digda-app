@@ -97,7 +97,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       _hideTimer?.cancel();
     } else {
       // 끝까지 본 뒤에는 처음부터 다시 재생한다.
-      if (v.duration > Duration.zero && v.position >= v.duration) {
+      if (_validDuration(v.duration) && v.position >= v.duration) {
         _controller.seekTo(Duration.zero);
       }
       _controller.play();
@@ -110,7 +110,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     final target = v.position + Duration(seconds: seconds);
     final clamped = target < Duration.zero
         ? Duration.zero
-        : (target > v.duration ? v.duration : target);
+        : (_validDuration(v.duration) && target > v.duration ? v.duration : target);
     await _controller.seekTo(clamped);
     if (_showControls) _scheduleHide();
   }
@@ -148,7 +148,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     }
   }
 
+  /// 길이를 모르는 영상(스트리밍 중이거나 메타데이터가 없는 파일)은 0 이하나 비정상 값이 온다.
+  static bool _validDuration(Duration d) => d > Duration.zero && d < const Duration(hours: 24);
+
   static String _fmt(Duration d) {
+    if (d.isNegative) d = Duration.zero;
     final h = d.inHours;
     final m = d.inMinutes.remainder(60).toString().padLeft(2, '0');
     final s = d.inSeconds.remainder(60).toString().padLeft(2, '0');
@@ -255,10 +259,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
   Widget _buildControls(VideoPlayerValue value) {
     final duration = value.duration;
-    final totalMs = duration.inMilliseconds.toDouble();
+    final knownLength = _validDuration(duration);
+    final totalMs = knownLength ? duration.inMilliseconds.toDouble() : 0.0;
     final posMs = value.position.inMilliseconds.toDouble().clamp(0, totalMs <= 0 ? 1 : totalMs).toDouble();
     final sliderValue = _dragging ? _dragValue : posMs;
-    final ended = duration > Duration.zero && value.position >= duration;
+    final ended = knownLength && value.position >= duration;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -341,15 +346,15 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     min: 0,
                     max: totalMs <= 0 ? 1 : totalMs,
                     value: sliderValue.clamp(0, totalMs <= 0 ? 1 : totalMs).toDouble(),
-                    onChangeStart: (v) {
+                    onChangeStart: !knownLength ? null : (v) {
                       _hideTimer?.cancel();
                       setState(() {
                         _dragging = true;
                         _dragValue = v;
                       });
                     },
-                    onChanged: (v) => setState(() => _dragValue = v),
-                    onChangeEnd: (v) async {
+                    onChanged: !knownLength ? null : (v) => setState(() => _dragValue = v),
+                    onChangeEnd: !knownLength ? null : (v) async {
                       await _controller.seekTo(Duration(milliseconds: v.round()));
                       if (mounted) setState(() => _dragging = false);
                       _scheduleHide();
@@ -360,7 +365,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   children: [
                     const SizedBox(width: 4),
                     Text(
-                      '${_fmt(Duration(milliseconds: sliderValue.round()))} / ${_fmt(duration)}',
+                      knownLength
+                          ? '${_fmt(Duration(milliseconds: sliderValue.round()))} / ${_fmt(duration)}'
+                          : _fmt(value.position),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 13,

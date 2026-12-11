@@ -37,7 +37,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
   List<ExpenseWrite> _expenses = const [];
 
   final List<Color> _colorOptions = [
-    AppColors.primary,
+    AppColors.eventRed, // 코랄 — 시즌 테마색(AppColors.primary)을 쓰면 데이터에 겨울색이 저장된다
     AppColors.purple,
     AppColors.blue,
     AppColors.green,
@@ -148,6 +148,8 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
   }
 
   String _hexFromColor(Color c) {
+    // 혹시 시즌 테마색이 넘어와도 저장 데이터는 항상 코랄 계열로 맞춘다.
+    if (c == const Color(0xFFD63D4E)) c = AppColors.eventRed;
     final r = (c.r * 255).round() & 0xff;
     final g = (c.g * 255).round() & 0xff;
     final b = (c.b * 255).round() & 0xff;
