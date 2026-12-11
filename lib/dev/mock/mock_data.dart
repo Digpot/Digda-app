@@ -114,7 +114,8 @@ final List<(String, RegExp, Object? Function(RequestOptions))> mockRoutes = [
   ('GET', RegExp(r'^/users/me/privacy-settings$'), (_) => <String, dynamic>{}),
   ('GET', RegExp(r'^/app-config$'), (_) => {'noticeEnabled': true, 'noticeMessage': '🎄 메리 크리스마스! 연말 일정 미리 공유해요'}),
   ('GET', RegExp(r'^/blocks/users$'), (_) => <dynamic>[]),
-  ('GET', RegExp(r'^/notifications$'), (_) => {'notifications': <dynamic>[], 'total': 0, 'unreadCount': 3}),
+  ('GET', RegExp(r'^/notifications$'), (_) => {'notifications': _notis(), 'total': 6, 'unreadCount': 2}),
+  ('GET', RegExp(r'^/group-rooms/\d+/highlights$'), (_) => {'highlights': <dynamic>[]}),
   ('GET', RegExp(r'^/group-rooms$'), (_) => {
         'groupRooms': [
           {
@@ -218,3 +219,16 @@ final List<(String, RegExp, Object? Function(RequestOptions))> mockRoutes = [
       }),
   ('GET', RegExp(r'^/titles'), (_) => <String, dynamic>{'titles': <dynamic>[]}),
 ];
+
+List<Map<String, dynamic>> _notis() {
+  String ago(int m) => DateTime.now().toUtc().subtract(Duration(minutes: m)).toIso8601String();
+  Map<String, dynamic> n(String id, String type, String t, String msg, int m, bool read) => {
+        'id': id, 'type': type, 'title': t, 'message': msg, 'groupRoomId': '101',
+        'groupRoomName': '우리 가족', 'isRead': read, 'createdAt': ago(m),
+      };
+  return [
+    n('n1', 'diary_created', '엄마가 그림일기를 남겼어요', '오늘 다 같이 트리 꾸민 날 🎄', 12, false),
+    n('n2', 'schedule_created', '아빠가 일정을 추가했어요', '크리스마스 가족 저녁 · 12월 24일', 95, false),
+    n('n3', 'comment_created', '동생이 댓글을 달았어요', '케이크는 내가 살게!', 60 * 5, true),
+  ];
+}
