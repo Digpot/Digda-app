@@ -143,8 +143,8 @@ class _ExploreSpotExtrasState extends State<ExploreSpotExtras>
               AnimatedBuilder(
                 animation: _revealCtrl,
                 builder: (_, child) {
-                  final v = Curves.elasticOut.transform(
-                      _revealCtrl.value.clamp(0.0, 1.0));
+                  final v = Curves.elasticOut
+                      .transform(_revealCtrl.value.clamp(0.0, 1.0));
                   return Transform.rotate(
                     angle: (1 - v) * -0.5,
                     child: Transform.scale(scale: 0.3 + v * 0.7, child: child),

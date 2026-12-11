@@ -244,9 +244,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen>
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                shiny > 0
-                    ? '반짝이 기념품 $shiny개를 모았어요!'
-                    : '명소를 탐험하고 기념품 도감을 채워보세요',
+                shiny > 0 ? '반짝이 기념품 $shiny개를 모았어요!' : '명소를 탐험하고 기념품 도감을 채워보세요',
                 style: const TextStyle(
                   fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
@@ -450,8 +448,8 @@ class _CardScenePainter extends CustomPainter {
       }
       // 홍등 — 은은히 흔들린다.
       for (var i = 0; i < 4; i++) {
-        final x = size.width * (0.15 + i * 0.24) +
-            math.sin(t * 2 * math.pi + i) * 3;
+        final x =
+            size.width * (0.15 + i * 0.24) + math.sin(t * 2 * math.pi + i) * 3;
         final y = size.height * 0.42;
         canvas.drawCircle(
           Offset(x, y),
@@ -460,8 +458,7 @@ class _CardScenePainter extends CustomPainter {
             ..shader = RadialGradient(colors: [
               const Color(0xFFFCA5A5).withValues(alpha: 0.95),
               const Color(0xFFDC2626).withValues(alpha: 0.6),
-            ]).createShader(
-                Rect.fromCircle(center: Offset(x, y), radius: 7)),
+            ]).createShader(Rect.fromCircle(center: Offset(x, y), radius: 7)),
         );
         canvas.drawLine(
           Offset(x, y - 7),
@@ -477,8 +474,8 @@ class _CardScenePainter extends CustomPainter {
       // 깊이별로 겹치는 나무 실루엣 — 안개에 잠긴 밀림.
       for (var layer = 0; layer < 3; layer++) {
         final depth = layer / 2; // 0=가까움, 1=멂
-        final color = Color.lerp(const Color(0xFF052E16),
-            const Color(0xFF86EFAC), depth * 0.55)!;
+        final color = Color.lerp(
+            const Color(0xFF052E16), const Color(0xFF86EFAC), depth * 0.55)!;
         final baseY = size.height * (0.98 - depth * 0.12);
         final treeH = size.height * (0.55 - depth * 0.14);
         for (var i = 0; i < 7; i++) {
@@ -500,7 +497,8 @@ class _CardScenePainter extends CustomPainter {
       for (var i = 0; i < 9; i++) {
         final x = rand.nextDouble() * size.width;
         final y = size.height * (0.3 + rand.nextDouble() * 0.55);
-        final blink = 0.3 + 0.7 * (0.5 + 0.5 * math.sin(t * 2 * math.pi * 2 + i));
+        final blink =
+            0.3 + 0.7 * (0.5 + 0.5 * math.sin(t * 2 * math.pi * 2 + i));
         canvas.drawCircle(Offset(x, y), 2.0,
             Paint()..color = const Color(0xFFFDE047).withValues(alpha: blink));
       }
@@ -513,8 +511,7 @@ class _CardScenePainter extends CustomPainter {
         final x = rand.nextDouble() * size.width;
         final y = rand.nextDouble() * size.height;
         final ph = rand.nextDouble() * 2 * math.pi;
-        final a = 0.25 +
-            0.6 * (0.5 + 0.5 * math.sin(ph + t * 2 * math.pi * 2));
+        final a = 0.25 + 0.6 * (0.5 + 0.5 * math.sin(ph + t * 2 * math.pi * 2));
         star.color = Colors.white.withValues(alpha: a);
         canvas.drawCircle(Offset(x, y), 0.8 + rand.nextDouble() * 1.2, star);
       }
@@ -533,8 +530,7 @@ class _CardScenePainter extends CustomPainter {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 5
         ..color = const Color(0xFFFCD34D).withValues(alpha: 0.7);
-      canvas.drawOval(
-          Rect.fromCenter(center: c, width: 96, height: 26), ring);
+      canvas.drawOval(Rect.fromCenter(center: c, width: 96, height: 26), ring);
     } else {
       // 빛내림(god ray).
       for (var i = 0; i < 3; i++) {

@@ -16,8 +16,7 @@ class EmptyStateScreen extends StatefulWidget {
   State<EmptyStateScreen> createState() => _EmptyStateScreenState();
 }
 
-class _EmptyStateScreenState extends State<EmptyStateScreen>
-    with RouteAware {
+class _EmptyStateScreenState extends State<EmptyStateScreen> with RouteAware {
   /// 그룹방 목록 조회 결과를 알기 전까지는 컨텐츠를 그리지 않는다.
   /// 그룹방이 1개라도 있으면 즉시 /group-list 로 replace 하므로, 잠깐의 빈 화면이
   /// 깜빡이지 않도록 로딩 인디케이터로 가린다.
@@ -97,8 +96,7 @@ class _EmptyStateScreenState extends State<EmptyStateScreen>
           children: [
             // 헤더
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 children: [
                   SvgPicture.asset(
@@ -122,8 +120,7 @@ class _EmptyStateScreenState extends State<EmptyStateScreen>
                   const NotificationBellIcon(),
                   const SizedBox(width: 16),
                   GestureDetector(
-                    onTap: () =>
-                        Navigator.of(context).pushNamed('/my-page'),
+                    onTap: () => Navigator.of(context).pushNamed('/my-page'),
                     child: const Icon(
                       Icons.settings_outlined,
                       size: 22,
@@ -347,7 +344,9 @@ class _CodeInputBottomSheetState extends State<CodeInputBottomSheet> {
         left: 24,
         right: 24,
         top: 16,
-        bottom: MediaQuery.of(context).viewInsets.bottom + MediaQuery.of(context).padding.bottom + 24,
+        bottom: MediaQuery.of(context).viewInsets.bottom +
+            MediaQuery.of(context).padding.bottom +
+            24,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

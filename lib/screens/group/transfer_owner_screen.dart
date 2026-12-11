@@ -4,6 +4,7 @@ import '../../core/di.dart';
 import '../../core/network/error_message.dart';
 import '../../features/membership/models/membership_models.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 
 class TransferOwnerScreen extends StatefulWidget {
@@ -89,8 +90,8 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
           '방장 양도 확인',
           style: TextStyle(
             fontFamily: 'Pretendard',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
@@ -162,25 +163,23 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   const Expanded(
                     child: Text(
                       '방장 양도',
                       style: TextStyle(
                         fontFamily: 'Pretendard',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 22,
+                        letterSpacing: -0.4,
                         color: AppColors.gray900,
                       ),
                     ),
@@ -194,8 +193,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                   : _errorMessage != null
                       ? _buildError()
                       : SingleChildScrollView(
-                          padding:
-                              const EdgeInsets.symmetric(horizontal: 24),
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -204,8 +202,8 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                 width: double.infinity,
                                 padding: const EdgeInsets.all(16),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary
-                                      .withValues(alpha: 0.06),
+                                  color:
+                                      AppColors.primary.withValues(alpha: 0.06),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
                                     color: AppColors.primary
@@ -213,8 +211,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                   ),
                                 ),
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
                                       children: [
@@ -265,8 +262,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                               const SizedBox(height: 12),
                               if (_members.isEmpty)
                                 const Padding(
-                                  padding:
-                                      EdgeInsets.symmetric(vertical: 24),
+                                  padding: EdgeInsets.symmetric(vertical: 24),
                                   child: Center(
                                     child: Text(
                                       '양도할 수 있는 멤버가 없어요',
@@ -281,8 +277,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                 )
                               else
                                 ..._members.map((m) {
-                                  final selected =
-                                      _selectedUserId == m.userId;
+                                  final selected = _selectedUserId == m.userId;
                                   final color = _hexToColor(m.color);
                                   return Padding(
                                     padding: const EdgeInsets.only(bottom: 8),
@@ -300,13 +295,20 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                                   .withValues(alpha: 0.06)
                                               : AppColors.white,
                                           borderRadius:
-                                              BorderRadius.circular(12),
+                                              BorderRadius.circular(18),
                                           border: Border.all(
                                             color: selected
                                                 ? AppColors.primary
-                                                : AppColors.gray200,
+                                                : const Color(0xFFF0F1F4),
                                             width: selected ? 1.5 : 1,
                                           ),
+                                          boxShadow: const [
+                                            BoxShadow(
+                                              color: Color(0x0F191F28),
+                                              blurRadius: 18,
+                                              offset: Offset(0, 6),
+                                            ),
+                                          ],
                                         ),
                                         child: Row(
                                           children: [
@@ -319,21 +321,42 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                                     alpha: 0.15),
                                                 shape: BoxShape.circle,
                                               ),
-                                              child: (m.profileImage != null && m.profileImage!.isNotEmpty)
+                                              child: (m.profileImage != null &&
+                                                      m.profileImage!
+                                                          .isNotEmpty)
                                                   ? Image.network(
                                                       m.profileImage!,
                                                       fit: BoxFit.cover,
-                                                      errorBuilder: (_, __, ___) => Center(
+                                                      errorBuilder:
+                                                          (_, __, ___) =>
+                                                              Center(
                                                         child: Text(
-                                                          m.name.isNotEmpty ? m.name[0] : '?',
-                                                          style: TextStyle(fontFamily: 'Pretendard', fontWeight: FontWeight.w700, fontSize: 14, color: color),
+                                                          m.name.isNotEmpty
+                                                              ? m.name[0]
+                                                              : '?',
+                                                          style: TextStyle(
+                                                              fontFamily:
+                                                                  'Pretendard',
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w700,
+                                                              fontSize: 14,
+                                                              color: color),
                                                         ),
                                                       ),
                                                     )
                                                   : Center(
                                                       child: Text(
-                                                        m.name.isNotEmpty ? m.name[0] : '?',
-                                                        style: TextStyle(fontFamily: 'Pretendard', fontWeight: FontWeight.w700, fontSize: 14, color: color),
+                                                        m.name.isNotEmpty
+                                                            ? m.name[0]
+                                                            : '?',
+                                                        style: TextStyle(
+                                                            fontFamily:
+                                                                'Pretendard',
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            fontSize: 14,
+                                                            color: color),
                                                       ),
                                                     ),
                                             ),
@@ -392,8 +415,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     decoration: BoxDecoration(
-                      color:
-                          canSubmit ? AppColors.primary : AppColors.gray200,
+                      color: canSubmit ? AppColors.primary : AppColors.gray200,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Center(
@@ -432,8 +454,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.error_outline,
-              size: 48, color: AppColors.gray400),
+          const Icon(Icons.error_outline, size: 48, color: AppColors.gray400),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),

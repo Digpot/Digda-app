@@ -42,10 +42,8 @@ class _CharacterQuizResultScreenState extends State<CharacterQuizResultScreen>
       vsync: this,
       duration: const Duration(milliseconds: 550),
     )..forward();
-    _scaleAnim =
-        CurvedAnimation(parent: _enterCtrl, curve: Curves.easeOutBack);
-    _opacityAnim =
-        CurvedAnimation(parent: _enterCtrl, curve: Curves.easeIn);
+    _scaleAnim = CurvedAnimation(parent: _enterCtrl, curve: Curves.easeOutBack);
+    _opacityAnim = CurvedAnimation(parent: _enterCtrl, curve: Curves.easeIn);
 
     Future.delayed(const Duration(milliseconds: 450), () {
       if (!mounted) return;
@@ -114,8 +112,7 @@ class _CharacterQuizResultScreenState extends State<CharacterQuizResultScreen>
                           decoration: BoxDecoration(
                             color: const Color(0xFFFFF7E2),
                             borderRadius: BorderRadius.circular(999),
-                            border: Border.all(
-                                color: const Color(0xFFFCD34D)),
+                            border: Border.all(color: const Color(0xFFFCD34D)),
                           ),
                           child: Text(
                             '진화! ${_stageName(widget.result.stageBefore)} → ${widget.result.character.stageDisplayName} 🌟',
@@ -252,8 +249,7 @@ class _Verdict extends StatelessWidget {
     final label = correct ? '정답!' : '아쉬워요';
     return Center(
       child: Container(
-        padding:
-            const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(999),
@@ -415,9 +411,8 @@ class _RewardChip extends StatelessWidget {
               fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 13,
-              color: color == const Color(0xFFFCD34D)
-                  ? AppColors.gray900
-                  : color,
+              color:
+                  color == const Color(0xFFFCD34D) ? AppColors.gray900 : color,
             ),
           ),
           const Spacer(),

@@ -152,15 +152,16 @@ class _CharacterQuizCreateScreenState extends State<CharacterQuizCreateScreen> {
         backgroundColor: AppColors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.gray900),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              size: 20, color: AppColors.gray900),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text(
           '퀴즈 만들기',
           style: TextStyle(
             fontFamily: 'Pretendard',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
@@ -381,8 +382,7 @@ class _QuizImagePicker extends StatelessWidget {
                   color: Colors.black54,
                   shape: BoxShape.circle,
                 ),
-                child:
-                    const Icon(Icons.close, color: Colors.white, size: 16),
+                child: const Icon(Icons.close, color: Colors.white, size: 16),
               ),
             ),
           ),
@@ -391,8 +391,7 @@ class _QuizImagePicker extends StatelessWidget {
             left: 8,
             bottom: 8,
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: 8, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 color: AppColors.primary.withValues(alpha: 0.92),
                 borderRadius: BorderRadius.circular(999),
@@ -477,7 +476,8 @@ class _BoxedField extends StatelessWidget {
         filled: true,
         fillColor: AppColors.gray50,
         counterText: '',
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,

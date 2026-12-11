@@ -245,7 +245,9 @@ class _EmptyState extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       children: const [
         SizedBox(height: 120),
-        Center(child: Icon(Icons.collections_outlined, size: 44, color: AppColors.gray300)),
+        Center(
+            child: Icon(Icons.collections_outlined,
+                size: 44, color: AppColors.gray300)),
         SizedBox(height: 12),
         Text(
           '아직 등록된 별명이 없어요.',

@@ -69,13 +69,15 @@ class _CharacterLevelUpScreenState extends State<CharacterLevelUpScreen>
     super.initState();
 
     final rng = Random(12345);
-    _stars = List.generate(14, (i) => _StarInfo(
-          x: rng.nextDouble(),
-          y: rng.nextDouble() * 0.72,
-          size: 7.0 + rng.nextDouble() * 14.0,
-          delay: rng.nextDouble(),
-          type: i % 3,
-        ));
+    _stars = List.generate(
+        14,
+        (i) => _StarInfo(
+              x: rng.nextDouble(),
+              y: rng.nextDouble() * 0.72,
+              size: 7.0 + rng.nextDouble() * 14.0,
+              delay: rng.nextDouble(),
+              type: i % 3,
+            ));
 
     _enterCtrl = AnimationController(
       vsync: this,

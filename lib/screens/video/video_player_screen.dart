@@ -110,7 +110,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     final target = v.position + Duration(seconds: seconds);
     final clamped = target < Duration.zero
         ? Duration.zero
-        : (_validDuration(v.duration) && target > v.duration ? v.duration : target);
+        : (_validDuration(v.duration) && target > v.duration
+            ? v.duration
+            : target);
     await _controller.seekTo(clamped);
     if (_showControls) _scheduleHide();
   }
@@ -149,7 +151,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   }
 
   /// 길이를 모르는 영상(스트리밍 중이거나 메타데이터가 없는 파일)은 0 이하나 비정상 값이 온다.
-  static bool _validDuration(Duration d) => d > Duration.zero && d < const Duration(hours: 24);
+  static bool _validDuration(Duration d) =>
+      d > Duration.zero && d < const Duration(hours: 24);
 
   static String _fmt(Duration d) {
     if (d.isNegative) d = Duration.zero;
@@ -175,7 +178,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           child: _failed
               ? _buildFailed()
               : !value.isInitialized
-                  ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+                  ? const Center(
+                      child:
+                          CircularProgressIndicator(color: AppColors.primary))
                   : Column(
                       children: [
                         Expanded(child: _buildStage(value)),
@@ -184,7 +189,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                             color: Colors.black,
                             child: SizedBox(
                               width: double.infinity,
-                              child: AdBanner(padding: EdgeInsets.symmetric(vertical: 6)),
+                              child: AdBanner(
+                                  padding: EdgeInsets.symmetric(vertical: 6)),
                             ),
                           ),
                       ],
@@ -197,14 +203,19 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   Widget _buildFailed() {
     return Stack(
       children: [
-        Align(alignment: Alignment.topLeft, child: _topButton(Icons.arrow_back_ios_new_rounded, () => Navigator.pop(context))),
+        Align(
+            alignment: Alignment.topLeft,
+            child: _topButton(Icons.arrow_back_ios_new_rounded,
+                () => Navigator.pop(context))),
         const Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.error_outline_rounded, color: Colors.white54, size: 44),
+              Icon(Icons.error_outline_rounded,
+                  color: Colors.white54, size: 44),
               SizedBox(height: 12),
-              Text('영상을 재생할 수 없어요', style: TextStyle(color: Colors.white, fontSize: 15)),
+              Text('영상을 재생할 수 없어요',
+                  style: TextStyle(color: Colors.white, fontSize: 15)),
             ],
           ),
         ),
@@ -234,10 +245,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
               ),
             ),
             if (value.isBuffering)
-              const CircularProgressIndicator(color: Colors.white, strokeWidth: 3),
+              const CircularProgressIndicator(
+                  color: Colors.white, strokeWidth: 3),
             if (_skipSide != 0)
               Align(
-                alignment: _skipSide < 0 ? Alignment.centerLeft : Alignment.centerRight,
+                alignment: _skipSide < 0
+                    ? Alignment.centerLeft
+                    : Alignment.centerRight,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 48),
                   child: _SkipBadge(forward: _skipSide > 0),
@@ -261,7 +275,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
     final duration = value.duration;
     final knownLength = _validDuration(duration);
     final totalMs = knownLength ? duration.inMilliseconds.toDouble() : 0.0;
-    final posMs = value.position.inMilliseconds.toDouble().clamp(0, totalMs <= 0 ? 1 : totalMs).toDouble();
+    final posMs = value.position.inMilliseconds
+        .toDouble()
+        .clamp(0, totalMs <= 0 ? 1 : totalMs)
+        .toDouble();
     final sliderValue = _dragging ? _dragValue : posMs;
     final ended = knownLength && value.position >= duration;
 
@@ -296,7 +313,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   widget.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700),
                 ),
               ),
               if (widget.onDownload != null)
@@ -312,18 +332,26 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _RoundControl(icon: Icons.replay_10_rounded, size: 34, onTap: () => _skip(-10)),
+                _RoundControl(
+                    icon: Icons.replay_10_rounded,
+                    size: 34,
+                    onTap: () => _skip(-10)),
                 const SizedBox(width: 28),
                 _RoundControl(
                   icon: ended
                       ? Icons.replay_rounded
-                      : (value.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded),
+                      : (value.isPlaying
+                          ? Icons.pause_rounded
+                          : Icons.play_arrow_rounded),
                   size: 52,
                   filled: true,
                   onTap: _togglePlay,
                 ),
                 const SizedBox(width: 28),
-                _RoundControl(icon: Icons.forward_10_rounded, size: 34, onTap: () => _skip(10)),
+                _RoundControl(
+                    icon: Icons.forward_10_rounded,
+                    size: 34,
+                    onTap: () => _skip(10)),
               ],
             ),
           ),
@@ -335,8 +363,10 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                 SliderTheme(
                   data: SliderTheme.of(context).copyWith(
                     trackHeight: 3.5,
-                    thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
-                    overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
+                    thumbShape:
+                        const RoundSliderThumbShape(enabledThumbRadius: 7),
+                    overlayShape:
+                        const RoundSliderOverlayShape(overlayRadius: 16),
                     activeTrackColor: AppColors.primary,
                     inactiveTrackColor: Colors.white24,
                     thumbColor: Colors.white,
@@ -345,20 +375,29 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                   child: Slider(
                     min: 0,
                     max: totalMs <= 0 ? 1 : totalMs,
-                    value: sliderValue.clamp(0, totalMs <= 0 ? 1 : totalMs).toDouble(),
-                    onChangeStart: !knownLength ? null : (v) {
-                      _hideTimer?.cancel();
-                      setState(() {
-                        _dragging = true;
-                        _dragValue = v;
-                      });
-                    },
-                    onChanged: !knownLength ? null : (v) => setState(() => _dragValue = v),
-                    onChangeEnd: !knownLength ? null : (v) async {
-                      await _controller.seekTo(Duration(milliseconds: v.round()));
-                      if (mounted) setState(() => _dragging = false);
-                      _scheduleHide();
-                    },
+                    value: sliderValue
+                        .clamp(0, totalMs <= 0 ? 1 : totalMs)
+                        .toDouble(),
+                    onChangeStart: !knownLength
+                        ? null
+                        : (v) {
+                            _hideTimer?.cancel();
+                            setState(() {
+                              _dragging = true;
+                              _dragValue = v;
+                            });
+                          },
+                    onChanged: !knownLength
+                        ? null
+                        : (v) => setState(() => _dragValue = v),
+                    onChangeEnd: !knownLength
+                        ? null
+                        : (v) async {
+                            await _controller
+                                .seekTo(Duration(milliseconds: v.round()));
+                            if (mounted) setState(() => _dragging = false);
+                            _scheduleHide();
+                          },
                   ),
                 ),
                 Row(
@@ -379,21 +418,27 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     GestureDetector(
                       onTap: _cycleSpeed,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.16),
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: Text(
                           '${_speed == _speed.roundToDouble() ? _speed.toInt() : _speed}x',
-                          style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700),
                         ),
                       ),
                     ),
                     IconButton(
                       onPressed: _toggleFullscreen,
                       icon: Icon(
-                        _fullscreen ? Icons.fullscreen_exit_rounded : Icons.fullscreen_rounded,
+                        _fullscreen
+                            ? Icons.fullscreen_exit_rounded
+                            : Icons.fullscreen_rounded,
                         color: Colors.white,
                       ),
                     ),
@@ -409,7 +454,11 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 }
 
 class _RoundControl extends StatelessWidget {
-  const _RoundControl({required this.icon, required this.size, required this.onTap, this.filled = false});
+  const _RoundControl(
+      {required this.icon,
+      required this.size,
+      required this.onTap,
+      this.filled = false});
 
   final IconData icon;
   final double size;
@@ -425,7 +474,9 @@ class _RoundControl extends StatelessWidget {
         height: size + 22,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: filled ? Colors.white.withValues(alpha: 0.22) : Colors.transparent,
+          color: filled
+              ? Colors.white.withValues(alpha: 0.22)
+              : Colors.transparent,
         ),
         child: Icon(icon, color: Colors.white, size: size),
       ),
@@ -449,9 +500,12 @@ class _SkipBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(forward ? Icons.fast_forward_rounded : Icons.fast_rewind_rounded, color: Colors.white, size: 20),
+          Icon(forward ? Icons.fast_forward_rounded : Icons.fast_rewind_rounded,
+              color: Colors.white, size: 20),
           const SizedBox(width: 4),
-          const Text('10초', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+          const Text('10초',
+              style:
+                  TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
         ],
       ),
     );

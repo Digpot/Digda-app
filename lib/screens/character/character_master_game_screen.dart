@@ -439,8 +439,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
             width: double.infinity,
             height: 54,
             child: ElevatedButton(
-              onPressed:
-                  (_starting || !canAfford) ? null : _startCountdown,
+              onPressed: (_starting || !canAfford) ? null : _startCountdown,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 disabledBackgroundColor: AppColors.gray300,
@@ -505,9 +504,17 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Row(
             children: [
-              Expanded(child: _MetricCard(label: '남은 시간', value: '${_remaining}s', accent: AppColors.primary)),
+              Expanded(
+                  child: _MetricCard(
+                      label: '남은 시간',
+                      value: '${_remaining}s',
+                      accent: AppColors.primary)),
               const SizedBox(width: 12),
-              Expanded(child: _MetricCard(label: '점수', value: '$_score', accent: const Color(0xFFFFB347))),
+              Expanded(
+                  child: _MetricCard(
+                      label: '점수',
+                      value: '$_score',
+                      accent: const Color(0xFFFFB347))),
             ],
           ),
         ),
@@ -568,12 +575,12 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
                 curve: Curves.easeOutBack,
                 child: MochiCharacterView(
                   key: ValueKey('mochi-$index-$_isFakeActive'),
-                  appearance: _isFakeActive ? _fakeAppearance : widget.appearance,
+                  appearance:
+                      _isFakeActive ? _fakeAppearance : widget.appearance,
                   stage: widget.stage,
                   size: size * 0.78,
-                  expression: _isFakeActive
-                      ? MochiEmotion.sleepy
-                      : MochiEmotion.happy,
+                  expression:
+                      _isFakeActive ? MochiEmotion.sleepy : MochiEmotion.happy,
                 ),
               )
             : Container(
@@ -808,14 +815,10 @@ class _CoinStatusCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: canAfford
-            ? const Color(0xFFFFF7E2)
-            : const Color(0xFFFFEDED),
+        color: canAfford ? const Color(0xFFFFF7E2) : const Color(0xFFFFEDED),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: canAfford
-              ? const Color(0xFFFCD34D)
-              : const Color(0xFFFFB1B1),
+          color: canAfford ? const Color(0xFFFCD34D) : const Color(0xFFFFB1B1),
           width: 1,
         ),
       ),
@@ -825,9 +828,8 @@ class _CoinStatusCard extends StatelessWidget {
             width: 30,
             height: 30,
             decoration: BoxDecoration(
-              color: canAfford
-                  ? const Color(0xFFFCD34D)
-                  : const Color(0xFFFF8A8A),
+              color:
+                  canAfford ? const Color(0xFFFCD34D) : const Color(0xFFFF8A8A),
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
@@ -857,16 +859,13 @@ class _CoinStatusCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  canAfford
-                      ? '입장료: $entryFee 코인'
-                      : '입장료 $entryFee 코인이 부족해요',
+                  canAfford ? '입장료: $entryFee 코인' : '입장료 $entryFee 코인이 부족해요',
                   style: TextStyle(
                     fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 12,
-                    color: canAfford
-                        ? AppColors.gray700
-                        : const Color(0xFFA23838),
+                    color:
+                        canAfford ? AppColors.gray700 : const Color(0xFFA23838),
                   ),
                 ),
               ],

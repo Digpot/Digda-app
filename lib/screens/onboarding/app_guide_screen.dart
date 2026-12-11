@@ -724,9 +724,8 @@ class _CalendarIllo extends StatelessWidget {
                       width: 8,
                       height: 8,
                       decoration: BoxDecoration(
-                        color: isHighlight
-                            ? AppColors.white
-                            : AppColors.gray200,
+                        color:
+                            isHighlight ? AppColors.white : AppColors.gray200,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -872,17 +871,34 @@ class _PeninsulaPainter extends CustomPainter {
 
   // 정규화 박스(100×130, y는 아래로). 한반도를 단순화한 윤곽 점들.
   static const List<Offset> _outline = [
-    Offset(38, 6), Offset(52, 2), Offset(66, 5), Offset(82, 9),
-    Offset(89, 20), Offset(80, 30), Offset(76, 45), Offset(72, 61),
-    Offset(70, 77), Offset(64, 89), Offset(54, 94), Offset(46, 89),
-    Offset(40, 99), Offset(32, 91), Offset(35, 77), Offset(26, 67),
-    Offset(33, 57), Offset(24, 47), Offset(31, 36), Offset(22, 26),
+    Offset(38, 6),
+    Offset(52, 2),
+    Offset(66, 5),
+    Offset(82, 9),
+    Offset(89, 20),
+    Offset(80, 30),
+    Offset(76, 45),
+    Offset(72, 61),
+    Offset(70, 77),
+    Offset(64, 89),
+    Offset(54, 94),
+    Offset(46, 89),
+    Offset(40, 99),
+    Offset(32, 91),
+    Offset(35, 77),
+    Offset(26, 67),
+    Offset(33, 57),
+    Offset(24, 47),
+    Offset(31, 36),
+    Offset(22, 26),
     Offset(30, 15),
   ];
 
   // 다녀온(채워진) 지역 중심 — 정규화 좌표.
   static const List<Offset> _filled = [
-    Offset(52, 42), Offset(45, 66), Offset(59, 80),
+    Offset(52, 42),
+    Offset(45, 66),
+    Offset(59, 80),
   ];
 
   @override
@@ -895,7 +911,8 @@ class _PeninsulaPainter extends CustomPainter {
     // 1) 윤곽 점들을 중점 경유 2차 베지어로 이어 매끄러운 반도 path 생성.
     final pts = _outline.map(p).toList();
     final n = pts.length;
-    Offset mid(Offset a, Offset b) => Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
+    Offset mid(Offset a, Offset b) =>
+        Offset((a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
     final path = Path();
     path.moveTo(mid(pts[n - 1], pts[0]).dx, mid(pts[n - 1], pts[0]).dy);
     for (var i = 0; i < n; i++) {

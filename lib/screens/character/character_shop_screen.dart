@@ -100,7 +100,8 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
         await TitleCatalog.ensureLoaded();
         earnedTitles = await Di.titleRepository.list();
         final gstr = Di.activeGroup.groupRoomId;
-        if (gstr != null) equippedTitle = await Di.titleRepository.equipped(gstr);
+        if (gstr != null)
+          equippedTitle = await Di.titleRepository.equipped(gstr);
       } catch (_) {/* 칭호 로드 실패 무시 */}
       if (!mounted) return;
       setState(() {
@@ -244,8 +245,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
         _changed = true;
       });
       try {
-        final shop =
-            await Di.characterRepository.getShop(groupRoomId: groupId);
+        final shop = await Di.characterRepository.getShop(groupRoomId: groupId);
         if (!mounted) return;
         setState(() => _shop = shop);
       } catch (_) {/* 시각 동기화 실패는 무시 — pull-to-refresh 로 복구 가능 */}
@@ -293,8 +293,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
         _changed = true;
       });
       try {
-        final shop =
-            await Di.characterRepository.getShop(groupRoomId: groupId);
+        final shop = await Di.characterRepository.getShop(groupRoomId: groupId);
         if (!mounted) return;
         setState(() => _shop = shop);
       } catch (_) {}
@@ -354,15 +353,16 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
           backgroundColor: AppColors.white,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: AppColors.gray900),
+            icon: const Icon(Icons.arrow_back_ios_new_rounded,
+                size: 20, color: AppColors.gray900),
             onPressed: () => Navigator.of(context).pop(_changed),
           ),
           title: const Text(
             '모찌 상점',
             style: TextStyle(
               fontFamily: 'Pretendard',
-              fontWeight: FontWeight.w700,
-              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              fontSize: 20,
               color: AppColors.gray900,
             ),
           ),
@@ -829,14 +829,14 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
             child: Align(
               alignment: Alignment.centerRight,
               child: TextButton.icon(
-                onPressed: _pendingAction == null
-                    ? () => _unequipSlot(type)
-                    : null,
+                onPressed:
+                    _pendingAction == null ? () => _unequipSlot(type) : null,
                 icon: const Icon(Icons.close_rounded, size: 16),
                 label: Text('${type.displayName} 해제'),
                 style: TextButton.styleFrom(
                   foregroundColor: AppColors.gray700,
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   textStyle: const TextStyle(
                     fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
@@ -923,14 +923,14 @@ class _PreviewCard extends StatelessWidget {
             const Positioned(
               top: 22,
               right: 26,
-              child: Icon(Icons.star_rounded,
-                  size: 16, color: Color(0xFFFCD34D)),
+              child:
+                  Icon(Icons.star_rounded, size: 16, color: Color(0xFFFCD34D)),
             ),
             const Positioned(
               bottom: 28,
               left: 30,
-              child: Icon(Icons.auto_awesome,
-                  size: 14, color: Color(0xFFF4B6CD)),
+              child:
+                  Icon(Icons.auto_awesome, size: 14, color: Color(0xFFF4B6CD)),
             ),
             Center(
               child: AnimatedMochiWidget(
@@ -1020,8 +1020,7 @@ class _ItemTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final pendingBuy = pendingKey == 'buy:${item.itemKey}';
     final pendingEquip = pendingKey == 'equip:${item.itemKey}';
-    final disabledByOther =
-        pendingKey != null && !pendingBuy && !pendingEquip;
+    final disabledByOther = pendingKey != null && !pendingBuy && !pendingEquip;
 
     final Border tileBorder = item.equipped
         ? Border.all(color: AppColors.primary, width: 2)

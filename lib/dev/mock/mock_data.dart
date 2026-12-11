@@ -190,6 +190,7 @@ final List<(String, RegExp, Object? Function(RequestOptions))> mockRoutes = [
         'month': int.tryParse('${o.queryParameters['month']}') ?? _today.month,
         'totalAmount': 0,
       }),
+  ('GET', RegExp(r'^/group-rooms/\d+/diaries/by-date$'), (_) => {'date': DateTime.now().toUtc().toIso8601String(), 'diaries': _diaries}),
   ('GET', RegExp(r'^/group-rooms/\d+/diaries$'), (_) => {'diaries': _diaries, 'total': _diaries.length}),
   ('GET', RegExp(r'^/group-rooms/\d+/diaries/calendar$'), (_) => {
         'entries': [

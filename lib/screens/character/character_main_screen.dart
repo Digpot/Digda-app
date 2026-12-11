@@ -118,7 +118,8 @@ class _CharacterMainScreenState extends State<CharacterMainScreen> {
       _errorMessage = null;
     });
     try {
-      final state = await Di.characterRepository.getMyState(groupRoomId: groupId);
+      final state =
+          await Di.characterRepository.getMyState(groupRoomId: groupId);
       if (!mounted) return;
       final isFirst = !_hasLoadedOnce;
       setState(() {
@@ -286,37 +287,36 @@ class _CharacterMainScreenState extends State<CharacterMainScreen> {
     Di.characterRepository
         .addExp(groupRoomId: groupId, amount: 5, source: 'pet')
         .then((result) async {
-          _petInProgress = false;
-          if (!mounted) return;
-          setState(() => _state = result.character);
-          if (result.stageChanged) {
-            _mochiCtrl.triggerProud();
-            await CharacterEvolutionScreen.show(
-              context,
-              character: result.character,
-              stageBefore: result.stageBefore,
-            );
-          } else if (result.levelGained > 0) {
-            _mochiCtrl.triggerHappy();
-            await CharacterLevelUpScreen.show(
-              context,
-              character: result.character,
-              levelGained: result.levelGained,
-            );
-          }
-          // 진화/레벨업 컷씬을 먼저 보여준 뒤 디코 등장. 동시 발생해도 사용자가 둘 다 본다.
-          // markSeen 까지 묶어 처리해 다음 _load 에서 중복 트리거되지 않게 한다.
-          if (result.dikoJustUnlocked && mounted) {
-            await CharacterDikoIntroScreen.show(
-              context,
-              character: result.character,
-              groupId: groupId,
-            );
-          }
-        })
-        .catchError((_) {
-          _petInProgress = false;
-        });
+      _petInProgress = false;
+      if (!mounted) return;
+      setState(() => _state = result.character);
+      if (result.stageChanged) {
+        _mochiCtrl.triggerProud();
+        await CharacterEvolutionScreen.show(
+          context,
+          character: result.character,
+          stageBefore: result.stageBefore,
+        );
+      } else if (result.levelGained > 0) {
+        _mochiCtrl.triggerHappy();
+        await CharacterLevelUpScreen.show(
+          context,
+          character: result.character,
+          levelGained: result.levelGained,
+        );
+      }
+      // 진화/레벨업 컷씬을 먼저 보여준 뒤 디코 등장. 동시 발생해도 사용자가 둘 다 본다.
+      // markSeen 까지 묶어 처리해 다음 _load 에서 중복 트리거되지 않게 한다.
+      if (result.dikoJustUnlocked && mounted) {
+        await CharacterDikoIntroScreen.show(
+          context,
+          character: result.character,
+          groupId: groupId,
+        );
+      }
+    }).catchError((_) {
+      _petInProgress = false;
+    });
   }
 
   /// 사진 저장 옵션 시트 — 해금 상태(레벨)에 따라 2종 중 선택.
@@ -580,9 +580,7 @@ class _CharacterMainScreenState extends State<CharacterMainScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            s.dikoUnlocked
-                ? '모찌와 디코를 함께 만나보세요'
-                : '탭하거나 꾹 눌러서 쓰다듬어 봐요',
+            s.dikoUnlocked ? '모찌와 디코를 함께 만나보세요' : '탭하거나 꾹 눌러서 쓰다듬어 봐요',
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontFamily: 'Pretendard',
@@ -749,8 +747,7 @@ class _GradientCta extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Text(locked ? '🔒' : emoji,
-                  style: const TextStyle(fontSize: 22)),
+              Text(locked ? '🔒' : emoji, style: const TextStyle(fontSize: 22)),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
@@ -765,8 +762,8 @@ class _GradientCta extends StatelessWidget {
               ),
               if (locked && requiredLevel != null)
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.22),
                     borderRadius: BorderRadius.circular(999),
@@ -958,9 +955,8 @@ class _MasterGameCta extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final title = isEvolutionExam ? '마스터 진화 시험' : '챔피언 챌린지';
-    final subtitle = isEvolutionExam
-        ? '입장료 20코인 · 훌륭 이상이면 마스터로 진화!'
-        : '입장료 20코인 · 점수 따라 보상';
+    final subtitle =
+        isEvolutionExam ? '입장료 20코인 · 훌륭 이상이면 마스터로 진화!' : '입장료 20코인 · 점수 따라 보상';
     final emoji = isEvolutionExam ? '✨' : '🏆';
     return Material(
       color: Colors.transparent,
@@ -1135,8 +1131,7 @@ class _StatusCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: const Color(0xFFFFF7E2),
                   borderRadius: BorderRadius.circular(999),
-                  border:
-                      Border.all(color: const Color(0xFFFCD34D), width: 1),
+                  border: Border.all(color: const Color(0xFFFCD34D), width: 1),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

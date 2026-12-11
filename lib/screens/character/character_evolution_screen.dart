@@ -103,7 +103,8 @@ class _CharacterEvolutionScreenState extends State<CharacterEvolutionScreen>
             .chain(CurveTween(curve: Curves.easeOut)),
         weight: 50,
       ),
-    ]).animate(CurvedAnimation(parent: _enterCtrl, curve: const Interval(0.28, 0.68)));
+    ]).animate(
+        CurvedAnimation(parent: _enterCtrl, curve: const Interval(0.28, 0.68)));
 
     _beforeOpacity = Tween<double>(begin: 1.0, end: 0.0).animate(
       CurvedAnimation(
@@ -281,13 +282,12 @@ class _CharacterEvolutionScreenState extends State<CharacterEvolutionScreen>
                                 muted: true,
                               ),
                               Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 10),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 10),
                                 child: Icon(
                                   Icons.arrow_forward_rounded,
                                   size: 22,
-                                  color:
-                                      Colors.white.withValues(alpha: 0.85),
+                                  color: Colors.white.withValues(alpha: 0.85),
                                 ),
                               ),
                               _StageLabel(
@@ -351,8 +351,7 @@ class _CharacterEvolutionScreenState extends State<CharacterEvolutionScreen>
                   FadeTransition(
                     opacity: _stageNameSlide,
                     child: Padding(
-                      padding:
-                          const EdgeInsets.fromLTRB(40, 0, 40, 48),
+                      padding: const EdgeInsets.fromLTRB(40, 0, 40, 48),
                       child: SizedBox(
                         width: double.infinity,
                         height: 56,
@@ -446,9 +445,7 @@ class _StageLabel extends StatelessWidget {
         fontFamily: 'Pretendard',
         fontWeight: FontWeight.w800,
         fontSize: muted ? 16 : 20,
-        color: muted
-            ? Colors.white.withValues(alpha: 0.6)
-            : Colors.white,
+        color: muted ? Colors.white.withValues(alpha: 0.6) : Colors.white,
         decoration: muted ? TextDecoration.lineThrough : null,
         decorationColor: Colors.white.withValues(alpha: 0.5),
       ),

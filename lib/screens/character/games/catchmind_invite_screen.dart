@@ -32,8 +32,11 @@ class _CatchmindInviteScreenState extends State<CatchmindInviteScreen> {
   static const List<int> _roundOptions = [5, 10, 15, 20];
   static const List<int> _timeOptions = [30, 60, 90, 120, 180, 300];
 
-  static String _timeLabel(int sec) =>
-      sec < 60 ? '$sec초' : sec % 60 == 0 ? '${sec ~/ 60}분' : '${sec ~/ 60}분 ${sec % 60}초';
+  static String _timeLabel(int sec) => sec < 60
+      ? '$sec초'
+      : sec % 60 == 0
+          ? '${sec ~/ 60}분'
+          : '${sec ~/ 60}분 ${sec % 60}초';
 
   String get _myId => Di.userSession.profile?.id ?? '';
 
@@ -226,9 +229,7 @@ class _CatchmindInviteScreenState extends State<CatchmindInviteScreen> {
         child: GamePrimaryButton(
           busy: _creating,
           onPressed: (count == 0 || _creating) ? null : _create,
-          label: count == 0
-              ? '초대할 그룹원을 골라주세요'
-              : '$count명 초대하고 방 만들기',
+          label: count == 0 ? '초대할 그룹원을 골라주세요' : '$count명 초대하고 방 만들기',
         ),
       ),
     );

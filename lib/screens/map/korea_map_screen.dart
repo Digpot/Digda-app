@@ -225,7 +225,8 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
     final data = _data;
     if (gid == null || groupId == null || data == null) return;
     try {
-      final scoped = await Di.diaryRepository.regionMap(groupId, scope: 'claim');
+      final scoped =
+          await Di.diaryRepository.regionMap(groupId, scope: 'claim');
       final claimCounts = scoped.countByKey;
       await TitleCatalog.ensureLoaded(); // 조건값→코드 매핑은 서버 카탈로그에서
       final map = TitleCatalog.regionBucketToCode;
@@ -338,7 +339,8 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
       vb.width * _scale,
       vb.height * _scale,
     ).inflate(16);
-    final z = (_viewport.width / screenRect.width).clamp(1.0, maxZoom).toDouble();
+    final z =
+        (_viewport.width / screenRect.width).clamp(1.0, maxZoom).toDouble();
     final zy =
         (_viewport.height / screenRect.height).clamp(1.0, maxZoom).toDouble();
     final zoom = z < zy ? z : zy;
@@ -646,89 +648,89 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
           child: FadeTransition(
             opacity: _intro,
             child: ScaleTransition(
-            scale: _introScale,
-            child: Container(
-            margin: const EdgeInsets.fromLTRB(12, 4, 12, 8),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(24),
-              color: Colors.white,
-              border: Border.all(color: const Color(0xFFF1F2F4)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 16,
-                  offset: const Offset(0, 5),
-                ),
-              ],
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final w = constraints.maxWidth;
-                final h = constraints.maxHeight;
-                final scale = (w / data.width) < (h / data.height)
-                    ? w / data.width
-                    : h / data.height;
-                final dx = (w - data.width * scale) / 2;
-                final dy = (h - data.height * scale) / 2;
-                _scale = scale;
-                _dx = dx;
-                _dy = dy;
-                _viewport = Size(w, h);
-                return InteractiveViewer(
-                  transformationController: _tc,
-                  minScale: 1.0,
-                  maxScale: 4.0,
-                  boundaryMargin: const EdgeInsets.all(120),
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTapUp: (d) => _handleTap(d.localPosition),
-                    child: Stack(
-                      children: [
-                        // 무거운 지형은 RepaintBoundary 로 캐시 — 패닝/줌·선택 땐 재래스터 안 됨.
-                        RepaintBoundary(
-                          child: CustomPaint(
-                            size: Size(w, h),
-                            painter: KoreaBasePainter(
-                              data: data,
-                              counts: _counts,
-                              completedGroups: _completedGroups,
-                              partialGroups: _partialGroups,
-                              scale: scale,
-                              dx: dx,
-                              dy: dy,
-                              focusGroup: _focusGroup,
-                              focusColor: _focusGroup == null
-                                  ? null
-                                  : (_groupColors[_focusGroup] ??
-                                      AppColors.primary),
-                            ),
-                          ),
-                        ),
-                        // 가벼운 라벨/선택 오버레이 — 변환에 맞춰 다시 그리고 화면 밖 라벨은 컬링.
-                        CustomPaint(
-                          size: Size(w, h),
-                          painter: KoreaOverlayPainter(
-                            data: data,
-                            counts: _counts,
-                            completedGroups: _completedGroups,
-                            scale: scale,
-                            dx: dx,
-                            dy: dy,
-                            transform: _tc,
-                            selectedKey: _selectedKey,
-                            focusGroup: _focusGroup,
-                          ),
-                        ),
-                      ],
+              scale: _introScale,
+              child: Container(
+                margin: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(24),
+                  color: Colors.white,
+                  border: Border.all(color: const Color(0xFFF1F2F4)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.04),
+                      blurRadius: 16,
+                      offset: const Offset(0, 5),
                     ),
-                  ),
-                );
-              },
+                  ],
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final w = constraints.maxWidth;
+                    final h = constraints.maxHeight;
+                    final scale = (w / data.width) < (h / data.height)
+                        ? w / data.width
+                        : h / data.height;
+                    final dx = (w - data.width * scale) / 2;
+                    final dy = (h - data.height * scale) / 2;
+                    _scale = scale;
+                    _dx = dx;
+                    _dy = dy;
+                    _viewport = Size(w, h);
+                    return InteractiveViewer(
+                      transformationController: _tc,
+                      minScale: 1.0,
+                      maxScale: 4.0,
+                      boundaryMargin: const EdgeInsets.all(120),
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onTapUp: (d) => _handleTap(d.localPosition),
+                        child: Stack(
+                          children: [
+                            // 무거운 지형은 RepaintBoundary 로 캐시 — 패닝/줌·선택 땐 재래스터 안 됨.
+                            RepaintBoundary(
+                              child: CustomPaint(
+                                size: Size(w, h),
+                                painter: KoreaBasePainter(
+                                  data: data,
+                                  counts: _counts,
+                                  completedGroups: _completedGroups,
+                                  partialGroups: _partialGroups,
+                                  scale: scale,
+                                  dx: dx,
+                                  dy: dy,
+                                  focusGroup: _focusGroup,
+                                  focusColor: _focusGroup == null
+                                      ? null
+                                      : (_groupColors[_focusGroup] ??
+                                          AppColors.primary),
+                                ),
+                              ),
+                            ),
+                            // 가벼운 라벨/선택 오버레이 — 변환에 맞춰 다시 그리고 화면 밖 라벨은 컬링.
+                            CustomPaint(
+                              size: Size(w, h),
+                              painter: KoreaOverlayPainter(
+                                data: data,
+                                counts: _counts,
+                                completedGroups: _completedGroups,
+                                scale: scale,
+                                dx: dx,
+                                dy: dy,
+                                transform: _tc,
+                                selectedKey: _selectedKey,
+                                focusGroup: _focusGroup,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
             ),
           ),
-          ),
-        ),
         ),
         _buildSelectedPanel(),
       ],
@@ -780,7 +782,8 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
 
   Widget _buildTab(String? g) {
     final active = _focusGroup == g;
-    final dot = g == null ? AppColors.primary : (_groupColors[g] ?? AppColors.primary);
+    final dot =
+        g == null ? AppColors.primary : (_groupColors[g] ?? AppColors.primary);
     return GestureDetector(
       onTap: () => _selectGroup(g),
       child: AnimatedContainer(
@@ -937,7 +940,8 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
               Container(
                 width: 9,
                 height: 9,
-                decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+                decoration:
+                    BoxDecoration(color: accent, shape: BoxShape.circle),
               ),
               const SizedBox(width: 7),
               Text(
@@ -950,8 +954,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                 ),
               ),
               const SizedBox(width: 6),
-              if (complete)
-                Icon(Icons.verified, size: 15, color: accent),
+              if (complete) Icon(Icons.verified, size: 15, color: accent),
               const Spacer(),
               Text(
                 '$done/${keys.length}',
@@ -1285,50 +1288,52 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                 ),
               ),
             ),
-          if (count > 0)
-            GestureDetector(
-              onTap: () {
-                final groupId = Di.activeGroup.groupRoomId;
-                if (groupId == null) return;
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => RegionDiaryListScreen(
-                      groupRoomId: groupId,
-                      regionKey: key,
-                      label: label,
+            if (count > 0)
+              GestureDetector(
+                onTap: () {
+                  final groupId = Di.activeGroup.groupRoomId;
+                  if (groupId == null) return;
+                  Navigator.of(context)
+                      .push(
+                    MaterialPageRoute(
+                      builder: (_) => RegionDiaryListScreen(
+                        groupRoomId: groupId,
+                        regionKey: key,
+                        label: label,
+                      ),
                     ),
+                  )
+                      .then((_) {
+                    // 그 지역에서 일기를 삭제하면 색칠이 줄 수 있으니 돌아오면 지도 갱신.
+                    if (mounted) _loadCounts();
+                  });
+                },
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: accent,
+                    borderRadius: BorderRadius.circular(10),
+                    boxShadow: [
+                      BoxShadow(
+                        color: accent.withValues(alpha: 0.32),
+                        blurRadius: 8,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
                   ),
-                ).then((_) {
-                  // 그 지역에서 일기를 삭제하면 색칠이 줄 수 있으니 돌아오면 지도 갱신.
-                  if (mounted) _loadCounts();
-                });
-              },
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                decoration: BoxDecoration(
-                  color: accent,
-                  borderRadius: BorderRadius.circular(10),
-                  boxShadow: [
-                    BoxShadow(
-                      color: accent.withValues(alpha: 0.32),
-                      blurRadius: 8,
-                      offset: const Offset(0, 3),
+                  child: const Text(
+                    '일기 보기',
+                    style: TextStyle(
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      color: AppColors.white,
                     ),
-                  ],
-                ),
-                child: const Text(
-                  '일기 보기',
-                  style: TextStyle(
-                    fontFamily: 'Pretendard',
-                    fontWeight: FontWeight.w700,
-                    fontSize: 13,
-                    color: AppColors.white,
                   ),
                 ),
               ),
-            ),
-        ],
+          ],
         ),
       ),
     );

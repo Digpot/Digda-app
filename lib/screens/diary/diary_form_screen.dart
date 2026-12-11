@@ -79,6 +79,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
   /// new로 추가된 이미지는 [_newFiles] 에서 별도 관리.
   final List<String> _existingUrls = <String>[];
   final List<File> _newFiles = <File>[];
+
   /// 원본 다이어리 (수정 모드에서 dirty 비교용).
   Diary? _original;
 
@@ -96,7 +97,8 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
           if (!mounted) return;
           // 폼을 먼저 닫고(이전 화면으로) 루트에 안내를 띄운다 — 순서가 반대면 pop 이
           // 다이얼로그를 먼저 닫아버린다.
-          final rootContext = Navigator.of(context, rootNavigator: true).context;
+          final rootContext =
+              Navigator.of(context, rootNavigator: true).context;
           Navigator.of(context).pop();
           showLimitDialog(
             rootContext,
@@ -154,8 +156,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
         showLimitDialog(
           rootContext,
           title: '수정할 수 없는 일기예요',
-          message:
-              '작성한 지 $kDiaryEditableMonths개월이 지난 일기는\n수정하거나 삭제할 수 없어요.',
+          message: '작성한 지 $kDiaryEditableMonths개월이 지난 일기는\n수정하거나 삭제할 수 없어요.',
         );
         return;
       }
@@ -247,8 +248,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
         try {
           final myDates =
               (await Di.diaryRepository.calendar(groupId, picked)).myDates;
-          final pickedUtc =
-              DateTime.utc(picked.year, picked.month, picked.day);
+          final pickedUtc = DateTime.utc(picked.year, picked.month, picked.day);
           final hasDuplicate = myDates.any(
             (d) => DateTime.utc(d.year, d.month, d.day) == pickedUtc,
           );
@@ -286,10 +286,9 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
       // (2.0.0 인당 하루 1편 — 다른 그룹원 일기는 무관하므로 myDates 로만 판정.
       //  서버도 같은 규칙으로 최종 검증하므로 이 검사는 UX 선제 방어용.)
       if (widget.mode == DiaryFormMode.create) {
-        final myDates =
-            (await Di.diaryRepository.calendar(groupId, _date,
-                    forceRefresh: true))
-                .myDates;
+        final myDates = (await Di.diaryRepository
+                .calendar(groupId, _date, forceRefresh: true))
+            .myDates;
         final dateUtc = DateTime.utc(_date.year, _date.month, _date.day);
         final hasDuplicate = myDates.any(
           (d) => DateTime.utc(d.year, d.month, d.day) == dateUtc,
@@ -333,8 +332,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
         final originalUrls = _original?.imageUrls ?? const <String>[];
         final unchanged =
             newIds.isEmpty && _listEquals(originalUrls, _existingUrls);
-        imageIdsField =
-            unchanged ? DiaryWriteRequest.unset : combined;
+        imageIdsField = unchanged ? DiaryWriteRequest.unset : combined;
       } else {
         imageIdsField = combined;
       }
@@ -420,8 +418,8 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                   ),
                   const SizedBox(height: 12),
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
                       color: AppColors.primary.withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(999),
@@ -503,8 +501,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.white,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(
           '변경사항이 저장되지 않아요',
           style: TextStyle(
@@ -636,8 +633,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
             onTap: _canSave ? _save : null,
             behavior: HitTestBehavior.opaque,
             child: Padding(
-              padding:
-                  const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
               child: _saving
                   ? const SizedBox(
                       width: 18,
@@ -954,8 +950,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 120),
-        padding:
-            const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: selected ? _coralSoft : _chipBg,
           borderRadius: BorderRadius.circular(999),
@@ -1039,8 +1034,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
 
   Widget _buildContentField() {
     return Container(
-      padding:
-          const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
         color: _fieldBg,
         borderRadius: BorderRadius.circular(14),
@@ -1083,7 +1077,10 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
     final len = _contentController.text.length;
     return Container(
       padding: EdgeInsets.fromLTRB(
-        16, 10, 16, 10 + MediaQuery.of(context).padding.bottom * 0.5,
+        16,
+        10,
+        16,
+        10 + MediaQuery.of(context).padding.bottom * 0.5,
       ),
       decoration: const BoxDecoration(
         color: AppColors.white,
@@ -1396,8 +1393,7 @@ class _LocationSearchSheetState extends State<_LocationSearchSheet> {
                     onTap: isConfigured ? _runSearch : null,
                     child: Container(
                       height: 48,
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 18),
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
                       decoration: BoxDecoration(
                         color: isConfigured ? _coral : _line,
                         borderRadius: BorderRadius.circular(14),
@@ -1456,8 +1452,7 @@ class _LocationSearchSheetState extends State<_LocationSearchSheet> {
     return ListView.separated(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       itemCount: _results.length,
-      separatorBuilder: (_, __) =>
-          const Divider(height: 1, color: _line),
+      separatorBuilder: (_, __) => const Divider(height: 1, color: _line),
       itemBuilder: (_, index) {
         final p = _results[index];
         return ListTile(
@@ -1474,9 +1469,7 @@ class _LocationSearchSheetState extends State<_LocationSearchSheet> {
             ),
           ),
           subtitle: Text(
-            p.roadAddressName.isNotEmpty
-                ? p.roadAddressName
-                : p.addressName,
+            p.roadAddressName.isNotEmpty ? p.roadAddressName : p.addressName,
             style: const TextStyle(
               fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,

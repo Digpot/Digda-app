@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/di.dart';
 import '../../core/network/error_message.dart';
 import '../../features/inquiry/models/inquiry_models.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
 import '../../widgets/app_dialog.dart';
 
@@ -184,9 +185,7 @@ class _SupportScreenState extends State<SupportScreen> {
         const SizedBox(height: 12),
         Container(
           decoration: BoxDecoration(
-            color: AppColors.gray50,
-            borderRadius: BorderRadius.circular(14),
-          ),
+              color: AppColors.gray50, borderRadius: BorderRadius.circular(18)),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
           child: TextField(
             controller: _controller,
@@ -302,19 +301,14 @@ class _SupportScreenState extends State<SupportScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.gray100),
-      ),
+      decoration: softCard(radius: 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: (answered ? AppColors.green : AppColors.primary)
                       .withValues(alpha: 0.12),

@@ -324,13 +324,16 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
       'DRAW' => '판이 가득 찼어요. 명승부였어요!',
       _ => isDraw
           ? '명승부였어요!'
-          : (iWon ? '오목을 완성했어요!' : '${game.nameOf(game.winnerUserId!)}님이 오목을 완성했어요.'),
+          : (iWon
+              ? '오목을 완성했어요!'
+              : '${game.nameOf(game.winnerUserId!)}님이 오목을 완성했어요.'),
     };
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       showDialog<void>(
         context: context,
-        builder: (ctx) => _ResultDialog(title: title, message: reason, won: iWon && !isDraw),
+        builder: (ctx) =>
+            _ResultDialog(title: title, message: reason, won: iWon && !isDraw),
       );
     });
   }
@@ -604,8 +607,8 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
                         color: const Color(0xFFF59E0B).withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(999),
                         border: Border.all(
-                            color: const Color(0xFFF59E0B)
-                                .withValues(alpha: 0.5)),
+                            color:
+                                const Color(0xFFF59E0B).withValues(alpha: 0.5)),
                       ),
                       child: Text(
                         '⏰ $_timeoutBanner',
@@ -626,8 +629,7 @@ class _OmokGameScreenState extends State<OmokGameScreen> {
                               horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
                             color: _remainSeconds <= 10
-                                ? const Color(0xFFDC2626)
-                                    .withValues(alpha: 0.1)
+                                ? const Color(0xFFDC2626).withValues(alpha: 0.1)
                                 : AppColors.gray50,
                             borderRadius: BorderRadius.circular(999),
                             border: Border.all(
@@ -782,7 +784,9 @@ class _PlayersBar extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: isTurn ? AppColors.primary.withValues(alpha: 0.08) : AppColors.gray50,
+          color: isTurn
+              ? AppColors.primary.withValues(alpha: 0.08)
+              : AppColors.gray50,
           borderRadius: BorderRadius.circular(999),
           border: Border.all(
             color: isTurn ? AppColors.primary : AppColors.gray100,
@@ -806,7 +810,8 @@ class _PlayersBar extends StatelessWidget {
                         center: Alignment(-0.4, -0.4),
                         colors: [Colors.white, Color(0xFFCFCFCF)],
                       ),
-                border: isBlack ? null : Border.all(color: const Color(0xFFAAAAAA)),
+                border:
+                    isBlack ? null : Border.all(color: const Color(0xFFAAAAAA)),
               ),
             ),
             const SizedBox(width: 7),

@@ -191,7 +191,8 @@ class _FormationPreviewPainter extends CustomPainter {
     final paint = Paint()..color = color;
     for (final p in pts) {
       canvas.drawCircle(
-        Offset(p.dx * size.width, p.dy * size.height * 0.9 + size.height * 0.05),
+        Offset(
+            p.dx * size.width, p.dy * size.height * 0.9 + size.height * 0.05),
         3.2,
         paint,
       );

@@ -10,7 +10,9 @@ import '../../features/report/models/report_models.dart';
 import '../../features/ledger/models/ledger_models.dart';
 import '../../features/membership/models/membership_models.dart';
 import '../../features/schedule/models/schedule_models.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/ad_banner.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/expense_editor.dart';
@@ -88,7 +90,6 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
     }
   }
 
-
   /// 일정 상세에서 금액을 바로 추가한다. 여기서 저장하면 **그 자리에서 서버에 반영**된다
   /// — 일정 수정 화면처럼 '수정 완료'를 한 번 더 누를 필요가 없다.
   ///
@@ -135,6 +136,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
       return const [];
     }
   }
+
   Future<void> _onEditTap() async {
     setState(() => _showMenu = false);
     await Navigator.of(context)
@@ -148,7 +150,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
     setState(() => _showMenu = false);
     final schedule = _detail?.schedule;
     if (schedule == null) return;
-    final copiedCount = await showScheduleCopySheet(context, schedule: schedule);
+    final copiedCount =
+        await showScheduleCopySheet(context, schedule: schedule);
     if (!mounted || copiedCount == null) return;
     await showInfoDialog(
       context,
@@ -185,14 +188,13 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(
           '일정 삭제',
           style: TextStyle(
             fontFamily: 'Pretendard',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
@@ -398,24 +400,22 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
 
   Widget _buildHeader() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
       child: Row(
         children: [
-          GestureDetector(
+          HeaderIconButton(
+            icon: Icons.arrow_back_ios_new_rounded,
+            tooltip: '뒤로',
             onTap: () => Navigator.of(context).pop(),
-            child: const Icon(
-              Icons.arrow_back_ios,
-              size: 14,
-              color: AppColors.gray900,
-            ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 2),
           const Text(
             '일정 상세',
-            style: TextStyle(
+            style: const TextStyle(
               fontFamily: 'Pretendard',
-              fontWeight: FontWeight.w700,
-              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              fontSize: 22,
+              letterSpacing: -0.4,
               color: AppColors.gray900,
             ),
           ),
@@ -446,8 +446,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline,
-                size: 48, color: AppColors.gray400),
+            const Icon(Icons.error_outline, size: 48, color: AppColors.gray400),
             const SizedBox(height: 12),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -545,10 +544,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              decoration: BoxDecoration(
-                color: AppColors.gray50,
-                borderRadius: BorderRadius.circular(16),
-              ),
+              decoration: softCard(radius: 20),
               child: Column(
                 children: [
                   _buildInfoRow(
@@ -830,7 +826,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               ),
               clipBehavior: Clip.antiAlias,
               child: p.profileImage != null && p.profileImage!.isNotEmpty
-                  ? Image.network(p.profileImage!, fit: BoxFit.cover,
+                  ? Image.network(p.profileImage!,
+                      fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) =>
                           _initialAvatar(p.name, color))
                   : _initialAvatar(p.name, color),
@@ -1031,9 +1028,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
-          color: AppColors.gray50,
-          borderRadius: BorderRadius.circular(14),
-        ),
+            color: AppColors.gray50, borderRadius: BorderRadius.circular(18)),
         child: Row(
           children: [
             const Icon(Icons.visibility_off_outlined,
@@ -1222,7 +1217,10 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
         ],
       ),
       padding: EdgeInsets.fromLTRB(
-        16, 10, 16, MediaQuery.of(context).padding.bottom + 10,
+        16,
+        10,
+        16,
+        MediaQuery.of(context).padding.bottom + 10,
       ),
       child: Row(
         // 입력창이 줄바꿈으로 늘어나도 전송 버튼은 하단에 붙는다.
@@ -1233,9 +1231,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               constraints: const BoxConstraints(minHeight: 40),
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: AppColors.gray50,
-                borderRadius: BorderRadius.circular(20),
-              ),
+                  color: AppColors.gray50,
+                  borderRadius: BorderRadius.circular(22)),
               child: TextField(
                 controller: _commentController,
                 minLines: 1,

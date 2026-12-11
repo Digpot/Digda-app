@@ -139,9 +139,8 @@ class _WordChainInviteScreenState extends State<WordChainInviteScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
                 decoration: BoxDecoration(
-                  color: o == _turnSeconds
-                      ? AppColors.primary
-                      : AppColors.white,
+                  color:
+                      o == _turnSeconds ? AppColors.primary : AppColors.white,
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
                     color: o == _turnSeconds
@@ -155,8 +154,7 @@ class _WordChainInviteScreenState extends State<WordChainInviteScreen> {
                     fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
-                    color:
-                        o == _turnSeconds ? Colors.white : AppColors.gray600,
+                    color: o == _turnSeconds ? Colors.white : AppColors.gray600,
                   ),
                 ),
               ),
@@ -177,9 +175,7 @@ class _WordChainInviteScreenState extends State<WordChainInviteScreen> {
         child: GamePrimaryButton(
           busy: _creating,
           onPressed: (count == 0 || _creating) ? null : _create,
-          label: count == 0
-              ? '초대할 그룹원을 골라주세요'
-              : '$count명 초대하고 방 만들기',
+          label: count == 0 ? '초대할 그룹원을 골라주세요' : '$count명 초대하고 방 만들기',
         ),
       ),
     );

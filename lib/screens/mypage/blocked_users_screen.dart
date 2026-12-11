@@ -49,8 +49,7 @@ class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
     showConfirmDialog(
       context,
       title: '차단을 해제할까요?',
-      message:
-          "'${user.name}' 님의 차단을 해제하면\n이 사용자의 일기·댓글·일정이 다시 보이게 돼요.",
+      message: "'${user.name}' 님의 차단을 해제하면\n이 사용자의 일기·댓글·일정이 다시 보이게 돼요.",
       confirmLabel: '차단 해제',
       cancelLabel: '취소',
       onConfirm: () => _unblock(user),

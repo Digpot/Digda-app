@@ -74,8 +74,10 @@ class _SocialLoginScreenState extends State<SocialLoginScreen> {
       body: SafeArea(
         child: Stack(
           children: [
-            const Positioned(left: 0, right: 0, bottom: 0, child: WinterHills(height: 64)),
-            const Positioned(left: 0, right: 0, top: 0, child: StringLights(height: 34)),
+            const Positioned(
+                left: 0, right: 0, bottom: 0, child: WinterHills(height: 64)),
+            const Positioned(
+                left: 0, right: 0, top: 0, child: StringLights(height: 34)),
             const Positioned.fill(child: SnowFall(color: Color(0xFFA9CBE8))),
             Column(
               children: [
@@ -172,8 +174,10 @@ class _SocialLoginScreenState extends State<SocialLoginScreen> {
                     text: 'Apple로 시작하기',
                     backgroundColor: AppColors.appleBlack,
                     textColor: AppColors.white,
-                    icon: const Icon(Icons.apple, size: 20, color: AppColors.white),
-                    onPressed: _busy ? null : () => _signIn(SocialProvider.apple),
+                    icon: const Icon(Icons.apple,
+                        size: 20, color: AppColors.white),
+                    onPressed:
+                        _busy ? null : () => _signIn(SocialProvider.apple),
                   ),
                 ],
                 const SizedBox(height: 48),
@@ -187,7 +191,8 @@ class _SocialLoginScreenState extends State<SocialLoginScreen> {
                       ),
                     ),
                     GestureDetector(
-                      onTap: () => Navigator.of(context).pushNamed('/terms-detail', arguments: 'terms'),
+                      onTap: () => Navigator.of(context)
+                          .pushNamed('/terms-detail', arguments: 'terms'),
                       child: Text(
                         '이용약관',
                         style: AppTextStyles.captionLarge.copyWith(
@@ -203,7 +208,8 @@ class _SocialLoginScreenState extends State<SocialLoginScreen> {
                       ),
                     ),
                     GestureDetector(
-                      onTap: () => Navigator.of(context).pushNamed('/terms-detail', arguments: 'privacy'),
+                      onTap: () => Navigator.of(context)
+                          .pushNamed('/terms-detail', arguments: 'privacy'),
                       child: Text(
                         '개인정보처리방침',
                         style: AppTextStyles.captionLarge.copyWith(

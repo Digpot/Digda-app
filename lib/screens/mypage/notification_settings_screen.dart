@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../core/di.dart';
 import '../../core/network/api_exception.dart';
 import '../../features/user/models/user_models.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 
 class NotificationSettingsScreen extends StatefulWidget {
@@ -14,7 +16,8 @@ class NotificationSettingsScreen extends StatefulWidget {
       _NotificationSettingsScreenState();
 }
 
-class _NotificationSettingsScreenState extends State<NotificationSettingsScreen> {
+class _NotificationSettingsScreenState
+    extends State<NotificationSettingsScreen> {
   NotificationSettings? _settings;
   bool _loading = true;
   bool _saving = false;
@@ -93,24 +96,22 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   const Text(
                     '알림 설정',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontFamily: 'Pretendard',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -141,7 +142,8 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(_error!,
-                  style: const TextStyle(color: AppColors.gray700, fontSize: 14)),
+                  style:
+                      const TextStyle(color: AppColors.gray700, fontSize: 14)),
               const SizedBox(height: 12),
               TextButton(onPressed: _load, child: const Text('다시 시도')),
             ],
@@ -181,10 +183,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                   const SizedBox(height: 10),
                   Container(
                     margin: const EdgeInsets.symmetric(horizontal: 20),
-                    decoration: BoxDecoration(
-                      color: AppColors.gray50,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                    decoration: softCard(radius: 18),
                     child: Column(
                       children: [
                         _CategoryRow(
@@ -196,7 +195,11 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                           onChanged: (v) =>
                               _update(s.copyWith(scheduleNotification: v)),
                         ),
-                        const Divider(color: AppColors.gray100, height: 1, indent: 16, endIndent: 16),
+                        const Divider(
+                            color: AppColors.gray100,
+                            height: 1,
+                            indent: 16,
+                            endIndent: 16),
                         _CategoryRow(
                           title: '일기 알림',
                           subtitle: '구성원이 새 일기를 작성했을 때',
@@ -206,7 +209,11 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                           onChanged: (v) =>
                               _update(s.copyWith(diaryNotification: v)),
                         ),
-                        const Divider(color: AppColors.gray100, height: 1, indent: 16, endIndent: 16),
+                        const Divider(
+                            color: AppColors.gray100,
+                            height: 1,
+                            indent: 16,
+                            endIndent: 16),
                         _CategoryRow(
                           title: '댓글 알림',
                           subtitle: '내 일기/일정에 새 댓글이 달렸을 때',
@@ -216,7 +223,11 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                           onChanged: (v) =>
                               _update(s.copyWith(commentNotification: v)),
                         ),
-                        const Divider(color: AppColors.gray100, height: 1, indent: 16, endIndent: 16),
+                        const Divider(
+                            color: AppColors.gray100,
+                            height: 1,
+                            indent: 16,
+                            endIndent: 16),
                         _CategoryRow(
                           title: '모찌 알림',
                           subtitle: '모찌 레벨업, 조력자 등장, 퀴즈 등 (게임 제외)',
@@ -390,10 +401,7 @@ class _GlobalToggle extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: BoxDecoration(
-        color: AppColors.gray50,
-        borderRadius: BorderRadius.circular(12),
-      ),
+      decoration: softCard(radius: 18),
       child: Row(
         children: [
           const Icon(Icons.notifications_outlined,
@@ -460,7 +468,8 @@ class _CategoryRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
-          Icon(icon, size: 22, color: enabled ? AppColors.gray700 : AppColors.gray300),
+          Icon(icon,
+              size: 22, color: enabled ? AppColors.gray700 : AppColors.gray300),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
