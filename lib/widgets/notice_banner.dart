@@ -48,7 +48,7 @@ class _NoticeBannerState extends State<NoticeBanner>
       height: 52,
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.gray50,
         borderRadius: BorderRadius.circular(20),
       ),
       clipBehavior: Clip.antiAlias,

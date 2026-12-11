@@ -5,6 +5,7 @@ import '../../core/network/error_message.dart';
 import '../../features/character/models/character_models.dart';
 import '../../features/character/widgets/mochi_character_view.dart';
 import '../../features/diary/models/diary_models.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
 import '../map/korea_map_screen.dart';
 import '../video/video_vault_screen.dart';
@@ -150,7 +151,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.gray50,
+      backgroundColor: AppColors.white,
       body: WinterSafeArea(
         child: Column(
           children: [
@@ -268,7 +269,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
     return Container(
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColors.gray50,
         borderRadius: BorderRadius.circular(9),
       ),
       child: Row(
@@ -363,10 +364,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: softCard(radius: 20),
         child: Column(
           children: [
             Text(
@@ -399,10 +397,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(24),
-      ),
+      decoration: softCard(radius: 24),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final cellWidth = constraints.maxWidth / 7;
@@ -808,10 +803,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
         },
         child: Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(24),
-          ),
+          decoration: softCard(radius: 24),
           child: Row(
             children: [
               Container(
@@ -876,10 +868,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
         },
         child: Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(24),
-          ),
+          decoration: softCard(radius: 24),
           child: Row(
             children: [
               Container(
@@ -941,10 +930,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
         },
         child: Container(
           padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(24),
-          ),
+          decoration: softCard(radius: 24),
           child: Row(
             children: [
               Container(
@@ -1038,10 +1024,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
       child: Container(
         margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
         padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: softCard(radius: 20),
         child: Row(
           children: [
             Container(

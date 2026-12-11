@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/format/money.dart';
+import '../../features/character/models/character_models.dart';
+import '../../features/character/widgets/mochi_character_view.dart';
+import '../../theme/card_style.dart';
 import '../../features/group_room/models/group_room_models.dart';
 import '../../features/ledger/models/ledger_models.dart';
 import '../../features/notification/models/notification_models.dart';
@@ -94,8 +97,8 @@ class GroupHomeView extends StatefulWidget {
   final VoidCallback onActivityInfo;
   final VoidCallback onMoreActivity;
 
-  /// 홈 바탕색 — 흰 카드가 떠 보이도록 아주 옅은 회색.
-  static const Color background = Color(0xFFF2F4F6);
+  /// 홈 바탕색 — 앱 원칙대로 흰색.
+  static const Color background = AppColors.white;
 
   @override
   State<GroupHomeView> createState() => _GroupHomeViewState();
@@ -183,18 +186,18 @@ class _GroupHomeViewState extends State<GroupHomeView>
                       onMembers: widget.onMembers,
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 18),
                   _rise(
                     1,
-                    _pad(_UpcomingCard(
-                      event: group.nextEvent,
+                    _pad(_XmasHero(
+                      groupName: group.name,
                       today: widget.today,
                       onSchedule: widget.onSchedule,
                       onDiary: widget.onDiary,
                       onUnread: widget.onNotifications,
                     )),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 22),
                   _rise(
                     2,
                     _pad(_Shortcuts(
@@ -203,6 +206,17 @@ class _GroupHomeViewState extends State<GroupHomeView>
                       onSchedule: widget.onAddSchedule,
                       onQuiz: widget.onQuiz,
                       onInvite: widget.onInvite,
+                    )),
+                  ),
+                  const SizedBox(height: 22),
+                  _rise(
+                    2,
+                    _pad(_UpcomingCard(
+                      event: group.nextEvent,
+                      today: widget.today,
+                      onSchedule: widget.onSchedule,
+                      onDiary: widget.onDiary,
+                      onUnread: widget.onNotifications,
                     )),
                   ),
                   const SizedBox(height: 12),
@@ -286,10 +300,7 @@ class _Card extends StatelessWidget {
     final card = Container(
       width: double.infinity,
       padding: padding,
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(24),
-      ),
+      decoration: softCard(radius: 24),
       child: child,
     );
     return onTap == null
@@ -503,7 +514,6 @@ class _Greeting extends StatelessWidget {
             runSpacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              const ChristmasBadge(),
               _MembersChip(
                 group: group,
                 blockedUserIds: blockedUserIds,
@@ -545,7 +555,7 @@ class _MembersChip extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(5, 4, 8, 4),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.gray50,
           borderRadius: BorderRadius.circular(999),
         ),
         child: Row(
@@ -689,7 +699,7 @@ class _UpcomingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _Card(
-      padding: const EdgeInsets.fromLTRB(20, 18, 16, 8),
+      padding: const EdgeInsets.fromLTRB(20, 18, 16, 18),
       child: Column(
         children: [
           _CardTitle('다가오는 일정', action: '전체', onAction: onSchedule),
@@ -698,45 +708,6 @@ class _UpcomingCard extends StatelessWidget {
             onTap: onSchedule,
             scale: 0.98,
             child: _EventRow(event: event),
-          ),
-          const SizedBox(height: 16),
-          Container(height: 1, color: AppColors.gray50),
-          // 오늘 요약 — 숫자만 크게, 라벨은 작게. 칸 사이 얇은 세로선.
-          IntrinsicHeight(
-            child: Row(
-              children: [
-                Expanded(
-                    child: _Stat(
-                        label: '오늘 일정',
-                        count: today.scheduleCount,
-                        onTap: onSchedule)),
-                const VerticalDivider(
-                    width: 1,
-                    thickness: 1,
-                    indent: 14,
-                    endIndent: 14,
-                    color: AppColors.gray50),
-                Expanded(
-                    child: _Stat(
-                        label: '새 일기',
-                        count: today.newDiaryCount,
-                        onTap: onDiary)),
-                const VerticalDivider(
-                    width: 1,
-                    thickness: 1,
-                    indent: 14,
-                    endIndent: 14,
-                    color: AppColors.gray50),
-                Expanded(
-                  child: _Stat(
-                    label: '안 읽은 소식',
-                    count: today.unreadCount,
-                    onTap: onUnread,
-                    highlight: today.unreadCount > 0,
-                  ),
-                ),
-              ],
-            ),
           ),
         ],
       ),
@@ -906,46 +877,266 @@ class _EventRow extends StatelessWidget {
   }
 }
 
-class _Stat extends StatelessWidget {
-  const _Stat({
+/// 홈 맨 위 크리스마스 카드 — 딥그린 + 눈 + 전구 + 산타 모자 쓴 모찌.
+/// 겨울 시즌이 아니면 코랄 카드로, D-day 대신 오늘 요약만 보여 준다.
+class _XmasHero extends StatelessWidget {
+  const _XmasHero({
+    required this.groupName,
+    required this.today,
+    required this.onSchedule,
+    required this.onDiary,
+    required this.onUnread,
+  });
+
+  final String groupName;
+  final TodaySummary today;
+  final VoidCallback onSchedule;
+  final VoidCallback onDiary;
+  final VoidCallback onUnread;
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final xmas = kWinterSeason && now.month == 12 && now.day <= 25;
+    final left = 25 - now.day;
+    final colors = kWinterSeason
+        ? const [Color(0xFF2C7A5B), Color(0xFF1F5C46), Color(0xFF17473A)]
+        : const [Color(0xFFFF8A80), AppColors.primary, Color(0xFFF0566A)];
+
+    final String kicker;
+    final String headline;
+    if (xmas) {
+      kicker = '🎄 $groupName의 크리스마스';
+      headline = left == 0 ? '메리 크리스마스!' : '크리스마스까지\nD-$left';
+    } else if (kWinterSeason) {
+      kicker = '❄️ $groupName';
+      headline = '따뜻한 연말\n함께 보내요';
+    } else {
+      kicker = groupName;
+      headline = '오늘도\n함께해요';
+    }
+
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: colors,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: colors[1].withValues(alpha: 0.28),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          if (kWinterSeason) ...[
+            const Positioned.fill(
+                child: IgnorePointer(child: SnowFall(count: 30))),
+            const Positioned(
+              left: 0,
+              right: 0,
+              top: -4,
+              child: IgnorePointer(child: StringLights(height: 24)),
+            ),
+            // 바닥 눈 언덕
+            Positioned(
+              left: -20,
+              right: -20,
+              bottom: -36,
+              child: Container(
+                height: 70,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.10),
+                  borderRadius: const BorderRadius.vertical(
+                      top: Radius.elliptical(260, 60)),
+                ),
+              ),
+            ),
+          ],
+          Padding(
+            padding: EdgeInsets.fromLTRB(20, kWinterSeason ? 30 : 20, 14, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              kicker,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontFamily: 'Pretendard',
+                                fontWeight: FontWeight.w600,
+                                fontSize: 12,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            headline,
+                            style: const TextStyle(
+                              fontFamily: 'Pretendard',
+                              fontWeight: FontWeight.w800,
+                              fontSize: 27,
+                              height: 1.25,
+                              letterSpacing: -0.8,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // 산타 모자 쓴 모찌
+                    SizedBox(
+                      width: 120,
+                      height: 120,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          const Positioned(
+                            left: -20,
+                            right: -20,
+                            bottom: -20,
+                            child: MochiCharacterView(
+                              appearance: MochiAppearance.coral,
+                              stage: CharacterStage.bloom,
+                              size: 160,
+                              expression: MochiEmotion.happy,
+                              part: MochiCharacterPart.body,
+                            ),
+                          ),
+                          if (kWinterSeason)
+                            const Positioned(
+                              left: 25,
+                              top: -1,
+                              child: SantaHat(size: 64, angle: 0.3),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: IntrinsicHeight(
+                    child: Row(
+                      children: [
+                        Expanded(
+                            child: _HeroStat(
+                                label: '오늘 일정',
+                                count: today.scheduleCount,
+                                onTap: onSchedule)),
+                        _heroDivider(),
+                        Expanded(
+                            child: _HeroStat(
+                                label: '새 일기',
+                                count: today.newDiaryCount,
+                                onTap: onDiary)),
+                        _heroDivider(),
+                        Expanded(
+                            child: _HeroStat(
+                                label: '안 읽은 소식',
+                                count: today.unreadCount,
+                                onTap: onUnread,
+                                dot: today.unreadCount > 0)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static Widget _heroDivider() => VerticalDivider(
+        width: 1,
+        thickness: 1,
+        indent: 14,
+        endIndent: 14,
+        color: Colors.white.withValues(alpha: 0.18),
+      );
+}
+
+class _HeroStat extends StatelessWidget {
+  const _HeroStat({
     required this.label,
     required this.count,
     required this.onTap,
-    this.highlight = false,
+    this.dot = false,
   });
 
   final String label;
   final int count;
   final VoidCallback onTap;
-  final bool highlight;
+  final bool dot;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(18),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        padding: const EdgeInsets.symmetric(vertical: 12),
         child: Column(
           children: [
-            Text(
-              count > 99 ? '99+' : '$count',
-              style: TextStyle(
-                fontFamily: 'Pretendard',
-                fontWeight: FontWeight.w700,
-                fontSize: 20,
-                letterSpacing: -0.5,
-                color: highlight ? AppColors.primary : AppColors.gray900,
-              ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  count > 99 ? '99+' : '$count',
+                  style: const TextStyle(
+                    fontFamily: 'Pretendard',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 20,
+                    letterSpacing: -0.5,
+                    color: Colors.white,
+                  ),
+                ),
+                if (dot) ...[
+                  const SizedBox(width: 4),
+                  Container(
+                    width: 6,
+                    height: 6,
+                    decoration: const BoxDecoration(
+                        color: Color(0xFFFFD166), shape: BoxShape.circle),
+                  ),
+                ],
+              ],
             ),
             const SizedBox(height: 2),
             Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 12,
-                color: AppColors.gray500,
+                color: Colors.white.withValues(alpha: 0.82),
               ),
             ),
           ],
@@ -1001,10 +1192,7 @@ class _Shortcuts extends StatelessWidget {
             tint: const Color(0xFF339AF0),
             onTap: onInvite),
     ];
-    return _Card(
-      padding: const EdgeInsets.fromLTRB(8, 18, 8, 16),
-      child: Row(children: [for (final w in items) Expanded(child: w)]),
-    );
+    return Row(children: [for (final w in items) Expanded(child: w)]);
   }
 }
 

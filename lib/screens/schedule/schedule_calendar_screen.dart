@@ -9,6 +9,7 @@ import '../../features/block/models/block_models.dart';
 import '../../features/common/models/common_models.dart';
 import '../../features/membership/models/membership_models.dart';
 import '../../features/schedule/models/schedule_models.dart' as api;
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
 import '../../widgets/winter/winter_decor.dart';
 import '../../widgets/ad_banner.dart';
@@ -974,7 +975,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     final on = _ledgerMode;
     final total = on ? _monthExpenseTotal : 0;
     return Material(
-      color: on ? AppColors.primary : AppColors.white,
+      color: on ? AppColors.primary : AppColors.gray50,
       borderRadius: BorderRadius.circular(999),
       child: InkWell(
         borderRadius: BorderRadius.circular(999),
@@ -1046,7 +1047,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
       child: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: AppColors.white,
+          color: AppColors.gray50,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
@@ -1088,7 +1089,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 14),
         decoration: BoxDecoration(
-          color: active ? AppColors.primary : AppColors.white,
+          color: active ? AppColors.primary : AppColors.gray50,
           borderRadius: BorderRadius.circular(999),
         ),
         child: Text(
@@ -1552,7 +1553,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.gray50,
+      backgroundColor: AppColors.white,
       body: WinterSafeArea(
         child: Column(
           children: [
@@ -1689,10 +1690,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                 margin: const EdgeInsets.fromLTRB(12, 2, 12, 12),
                 padding: const EdgeInsets.only(top: 10),
                 clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  borderRadius: BorderRadius.circular(24),
-                ),
+                decoration: softCard(radius: 24),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     if (_view == _CalView.week) {
