@@ -364,18 +364,16 @@ class _GroupListScreenState extends State<GroupListScreen> {
                                   ],
                                 ),
                               );
-                              // 콘텐츠가 짧아도 위에서부터, 길어지면 일반 스크롤.
+                              // 콘텐츠가 짧을 때는 세로 중앙 정렬, 길어지면 일반 스크롤.
                               return SingleChildScrollView(
                                 physics: const AlwaysScrollableScrollPhysics(),
                                 child: ConstrainedBox(
                                   constraints: BoxConstraints(
                                       minHeight: viewport.maxHeight),
-                                  // 위에서부터 쌓는다 — 가운데 정렬은 그룹이 적을 때 위쪽이 텅 비어 보였다.
-                                  child: Align(
-                                    alignment: Alignment.topCenter,
+                                  child: Center(
                                     child: Padding(
-                                      padding: const EdgeInsets.only(
-                                          top: 16, bottom: 24),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 24),
                                       child: content,
                                     ),
                                   ),

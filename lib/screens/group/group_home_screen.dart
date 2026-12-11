@@ -618,7 +618,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
         _deleteScheduledBlock ||
         _restrictedBlock;
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: GroupHomeView.background,
       bottomNavigationBar: const AppBottomNavBar(currentIndex: 0),
       floatingActionButton:
           blocked ? null : HomeCreateFab(onTap: _openCreateSheet),
