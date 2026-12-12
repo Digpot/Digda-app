@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import '../../core/di.dart';
 import '../../core/network/error_message.dart';
@@ -5,6 +6,7 @@ import '../../features/membership/models/membership_models.dart';
 import '../../features/ledger/models/ledger_models.dart';
 import '../../features/schedule/models/schedule_models.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/expense_editor.dart';
 import '../../widgets/primary_button.dart';
@@ -22,7 +24,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
   DateTime _endDate = DateTime.now();
   TimeOfDay _startTime = const TimeOfDay(hour: 9, minute: 0);
   TimeOfDay _endTime = const TimeOfDay(hour: 18, minute: 0);
-  Color _selectedColor = AppColors.primary;
+  Color _selectedColor = AppColors.eventRed; // 저장되는 일정 색은 시즌과 무관하게 코랄 고정
   bool _allDay = true;
   bool _saving = false;
   bool _loading = true;
@@ -36,7 +38,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
   List<ExpenseWrite> _expenses = const [];
 
   final List<Color> _colorOptions = [
-    AppColors.primary,
+    AppColors.eventRed, // 코랄 — 시즌 테마색(AppColors.primary)을 쓰면 데이터에 겨울색이 저장된다
     AppColors.purple,
     AppColors.blue,
     AppColors.green,
@@ -132,9 +134,9 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
   }
 
   Color _parseHex(String hex) {
-    final cleaned = hex.replaceAll('#', '');
+    final cleaned = legacyHex(hex);
     final value = int.tryParse('FF$cleaned', radix: 16);
-    return value != null ? Color(value) : AppColors.primary;
+    return value != null ? Color(value) : AppColors.eventRed;
   }
 
   TimeOfDay? _parseTime(String hhmm) {
@@ -147,6 +149,8 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
   }
 
   String _hexFromColor(Color c) {
+    // 혹시 시즌 테마색이 넘어와도 저장 데이터는 항상 코랄 계열로 맞춘다.
+    if (c == const Color(0xFFD63D4E)) c = AppColors.eventRed;
     final r = (c.r * 255).round() & 0xff;
     final g = (c.g * 255).round() & 0xff;
     final b = (c.b * 255).round() & 0xff;
@@ -178,8 +182,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
         expenses: _expenses,
       );
       if (_isEdit) {
-        await Di.scheduleRepository.update(
-            groupId, _editingScheduleId!, body);
+        await Di.scheduleRepository.update(groupId, _editingScheduleId!, body);
       } else {
         await Di.scheduleRepository.create(groupId, body);
       }
@@ -237,24 +240,22 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   Text(
                     _isEdit ? '일정 수정' : '일정 등록',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -301,7 +302,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                             child: Text(
                               '~',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontSize: 16,
                                 color: AppColors.gray400,
                               ),
@@ -324,7 +325,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                           const Text(
                             '하루 종일',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w500,
                               fontSize: 14,
                               color: AppColors.gray700,
@@ -345,8 +346,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                             Expanded(
                               child: GestureDetector(
                                 onTap: () => _pickTime(isStart: true),
-                                child:
-                                    _buildTimeField(_formatTime(_startTime)),
+                                child: _buildTimeField(_formatTime(_startTime)),
                               ),
                             ),
                             const Padding(
@@ -354,7 +354,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                               child: Text(
                                 '~',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontSize: 16,
                                   color: AppColors.gray400,
                                 ),
@@ -363,8 +363,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                             Expanded(
                               child: GestureDetector(
                                 onTap: () => _pickTime(isStart: false),
-                                child:
-                                    _buildTimeField(_formatTime(_endTime)),
+                                child: _buildTimeField(_formatTime(_endTime)),
                               ),
                             ),
                           ],
@@ -377,7 +376,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                             child: Text(
                               '종료 시간이 시작 시간보다 빠를 수 없어요',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 12,
                                 color: AppColors.primary,
@@ -430,7 +429,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                                     ? '참가자 선택'
                                     : '${_selectedIds.length}명 참가',
                                 style: const TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14,
                                   color: AppColors.gray500,
@@ -448,7 +447,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                           const Text(
                             '선택',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w500,
                               fontSize: 12,
                               color: AppColors.gray400,
@@ -459,7 +458,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                             Text(
                               '${_expenses.length}건',
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 12,
                                 color: AppColors.gray500,
@@ -481,9 +480,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: PrimaryButton(
-                text: _saving
-                    ? '저장 중...'
-                    : (_isEdit ? '일정 수정하기' : '일정 저장하기'),
+                text: _saving ? '저장 중...' : (_isEdit ? '일정 수정하기' : '일정 저장하기'),
                 onPressed: _canSave ? _save : null,
               ),
             ),
@@ -498,7 +495,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
     return Text(
       label,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w700,
         fontSize: 14,
         color: AppColors.gray900,
@@ -548,7 +545,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
     return TextField(
       controller: controller,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w400,
         fontSize: 15,
         color: AppColors.gray900,
@@ -556,7 +553,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 15,
           color: AppColors.gray300,
@@ -591,7 +588,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
           Text(
             label,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 11,
               color: AppColors.gray400,
@@ -607,7 +604,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                 child: Text(
                   '${date.month}/${date.day}',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 14,
                     color: AppColors.gray900,
@@ -631,7 +628,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
       child: Text(
         value,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 15,
           color: AppColors.gray900,
@@ -662,7 +659,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                 child: Text(
                   initial,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: color,
@@ -674,7 +671,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
               child: Text(
                 initial,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: color,
@@ -756,9 +753,9 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
   }
 
   Color _color(Membership m) {
-    final cleaned = m.color.replaceAll('#', '');
+    final cleaned = legacyHex(m.color);
     final value = int.tryParse('FF$cleaned', radix: 16);
-    return value != null ? Color(value) : AppColors.primary;
+    return value != null ? Color(value) : AppColors.eventRed;
   }
 
   String? get _myId => Di.userSession.profile?.id;
@@ -796,7 +793,7 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
           Text(
             '${_local.length}명 선택됨',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 14,
               color: AppColors.gray700,
@@ -812,7 +809,7 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
                 child: Text(
                   '나',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: AppColors.gray500,
@@ -829,7 +826,7 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
               child: Text(
                 '멤버 (${others.length})',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: AppColors.gray500,
@@ -891,7 +888,7 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
               child: Text(
                 m.name,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 16,
                   color: AppColors.gray900,
@@ -923,7 +920,7 @@ class _ParticipantPopupState extends State<_ParticipantPopup> {
       child: Text(
         name.isNotEmpty ? name[0] : '?',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 16,
           color: color,
@@ -1005,7 +1002,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
           Text(
             widget.title,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 18,
               color: AppColors.gray900,
@@ -1028,7 +1025,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
                     child: Text(
                       '${_display.year}년 ${_display.month}월',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                         color: AppColors.gray900,
@@ -1066,7 +1063,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
                     child: Text(
                       labels[i],
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
                         color: colors[i],
@@ -1117,7 +1114,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                     color: AppColors.white,
@@ -1165,8 +1162,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
                 height: 36,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border:
-                      Border.all(color: AppColors.primary, width: 1.5),
+                  border: Border.all(color: AppColors.primary, width: 1.5),
                 ),
               ),
             // 선택된 날짜 원형 배경
@@ -1183,10 +1179,9 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
             Text(
               '${day.day}',
               style: TextStyle(
-                fontFamily: 'Inter',
-                fontWeight: (isSelected || isToday)
-                    ? FontWeight.w700
-                    : FontWeight.w400,
+                fontFamily: 'Pretendard',
+                fontWeight:
+                    (isSelected || isToday) ? FontWeight.w700 : FontWeight.w400,
                 fontSize: 13,
                 color: textColor,
               ),
@@ -1300,7 +1295,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
           Text(
             widget.title,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 18,
               color: AppColors.gray900,
@@ -1377,7 +1372,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
                               child: Text(
                                 '$h',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: selected
                                       ? FontWeight.w700
                                       : FontWeight.w400,
@@ -1398,7 +1393,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
                       child: Text(
                         ':',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 28,
                           color: AppColors.gray700,
@@ -1424,7 +1419,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
                               child: Text(
                                 index.toString().padLeft(2, '0'),
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: selected
                                       ? FontWeight.w700
                                       : FontWeight.w400,
@@ -1451,7 +1446,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
             child: Text(
               '${_isAm ? '오전' : '오후'} $_hour12:${_minute.toString().padLeft(2, '0')}',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -1476,7 +1471,7 @@ class _TimePickerSheetState extends State<_TimePickerSheet> {
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                     color: AppColors.white,
@@ -1514,7 +1509,7 @@ class _AmPmToggle extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 15,
               color: selected ? AppColors.white : AppColors.gray400,

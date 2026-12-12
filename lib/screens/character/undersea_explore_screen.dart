@@ -201,7 +201,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
               const Text(
                 '심해 완전 정복!',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
                   color: Colors.white,
@@ -212,7 +212,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                 '모찌가 수면부터 마리아나 해구까지\n모든 심해 명소를 탐험했어요!',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13.5,
                   height: 1.55,
@@ -236,7 +236,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                   child: const Text(
                     '최고야!',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                     ),
@@ -355,7 +355,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                   s.name,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
                     color: Colors.white,
@@ -365,7 +365,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                   s.depthLabel,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 10.5,
                     color: Colors.white.withValues(alpha: 0.65),
@@ -385,7 +385,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                     child: Text(
                       '탐험 완료 ✓',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 10,
                         color: s.glow,
@@ -422,7 +422,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                 '다음 업데이트에서\n새로운 바다가 열려요',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 11.5,
                   height: 1.4,
@@ -502,7 +502,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
               child: Text(
                 '🤿 ${s.name} 탐험하기',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: Colors.white,
@@ -547,7 +547,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
               const Text(
                 '해저 탐험',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 19,
                   color: Colors.white,
@@ -575,7 +575,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                     child: Text(
                       '${done >= total ? '🏆' : '🐚'} $done/$total · ${depth}m',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 12.5,
                         color: done >= total
@@ -636,7 +636,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 12,
                       color: target.glow,
@@ -676,7 +676,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
               Text(
                 '잠수함 조종법',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 16,
                   color: Colors.white,
@@ -687,7 +687,7 @@ class _UnderseaExploreScreenState extends State<UnderseaExploreScreen>
                 '화면을 꾹 누르고 있으면\n모찌 잠수함이 그쪽으로 헤엄쳐요!\n깊이 내려갈수록 어두워지니 조심하세요.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13,
                   height: 1.55,
@@ -1831,7 +1831,7 @@ class _SeaSpotSheet extends StatelessWidget {
                               child: Text(
                                 '🤿 ${s.depthLabel}',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 11,
                                   color: s.glow,
@@ -1842,7 +1842,7 @@ class _SeaSpotSheet extends StatelessWidget {
                             Text(
                               '${s.name} 도착!',
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w800,
                                 fontSize: 21,
                                 color: Colors.white,
@@ -1852,7 +1852,7 @@ class _SeaSpotSheet extends StatelessWidget {
                             Text(
                               s.tagline,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 13,
                                 color: Color(0xFFA5C8DB),
@@ -1883,7 +1883,7 @@ class _SeaSpotSheet extends StatelessWidget {
                                 Text(
                                   stat.$1,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w600,
                                     fontSize: 11,
                                     color: Color(0xFF7FA8BC),
@@ -1893,7 +1893,7 @@ class _SeaSpotSheet extends StatelessWidget {
                                 Text(
                                   stat.$2,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w800,
                                     fontSize: 12.5,
                                     color: Colors.white,
@@ -1913,7 +1913,7 @@ class _SeaSpotSheet extends StatelessWidget {
                     child: Text(
                       s.story,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w500,
                         fontSize: 13.5,
                         height: 1.65,
@@ -1966,7 +1966,7 @@ class _SeaSpotSheet extends StatelessWidget {
                       child: const Text(
                         '계속 탐험하기',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 16,
                         ),
@@ -2014,7 +2014,7 @@ class _SeaGlassCard extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: Colors.white,
@@ -2097,7 +2097,7 @@ class _SeaTimelineRow extends StatelessWidget {
                         child: Text(
                           year,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 11,
                             color: accent,
@@ -2109,7 +2109,7 @@ class _SeaTimelineRow extends StatelessWidget {
                         child: Text(
                           title,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 13.5,
                             color: Colors.white,
@@ -2122,7 +2122,7 @@ class _SeaTimelineRow extends StatelessWidget {
                   Text(
                     desc,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 12.5,
                       height: 1.5,

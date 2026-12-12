@@ -3,6 +3,7 @@ import '../../core/di.dart';
 import '../../core/network/error_message.dart';
 import '../../features/todo/models/todo_models.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/ad_banner.dart';
 import '../../widgets/app_dialog.dart';
 
@@ -130,8 +131,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
         }
       }
       if (!mounted) return;
-      final next =
-          _todos.map((t) => t.id == updated.id ? updated : t).toList();
+      final next = _todos.map((t) => t.id == updated.id ? updated : t).toList();
       setState(() {
         _todos = next;
         _progress = _recomputeProgress(next);
@@ -154,21 +154,20 @@ class _TodoListScreenState extends State<TodoListScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.white,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(
           '할 일을 삭제할까요?',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: Text(
           '"${todo.text}"를 삭제하시겠어요?',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -180,7 +179,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -192,7 +191,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
             child: const Text(
               '삭제',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -262,8 +261,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
     final completed = _todos.where((t) => t.completed).toList();
     final progress = _progress;
     final total = progress?.total ?? _todos.length;
-    final completedCount =
-        progress?.completed ?? completed.length;
+    final completedCount = progress?.completed ?? completed.length;
     final progressValue = total > 0 ? completedCount / total : 0.0;
     final progressPct = progress?.percent ?? (progressValue * 100).round();
 
@@ -278,25 +276,22 @@ class _TodoListScreenState extends State<TodoListScreen> {
                 : Column(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 20, vertical: 14),
+                        padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
                         child: Row(
                           children: [
-                            GestureDetector(
+                            HeaderIconButton(
+                              icon: Icons.arrow_back_ios_new_rounded,
+                              tooltip: '뒤로',
                               onTap: () => Navigator.of(context).pop(),
-                              child: const Icon(
-                                Icons.arrow_back_ios,
-                                size: 20,
-                                color: AppColors.gray900,
-                              ),
                             ),
-                            const SizedBox(width: 16),
+                            const SizedBox(width: 2),
                             const Text(
                               '투두리스트',
-                              style: TextStyle(
-                                fontFamily: 'Inter',
-                                fontWeight: FontWeight.w700,
-                                fontSize: 20,
+                              style: const TextStyle(
+                                fontFamily: 'Pretendard',
+                                fontWeight: FontWeight.w800,
+                                fontSize: 22,
+                                letterSpacing: -0.4,
                                 color: AppColors.gray900,
                               ),
                             ),
@@ -327,8 +322,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                   ],
                                 ),
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
                                       mainAxisAlignment:
@@ -341,7 +335,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                             const Text(
                                               '진행률',
                                               style: TextStyle(
-                                                fontFamily: 'Inter',
+                                                fontFamily: 'Pretendard',
                                                 fontWeight: FontWeight.w600,
                                                 fontSize: 14,
                                                 color: AppColors.gray700,
@@ -351,7 +345,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                             Text(
                                               '$total개 중 $completedCount개 완료',
                                               style: const TextStyle(
-                                                fontFamily: 'Inter',
+                                                fontFamily: 'Pretendard',
                                                 fontWeight: FontWeight.w400,
                                                 fontSize: 12,
                                                 color: AppColors.gray500,
@@ -362,7 +356,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                         Text(
                                           '$progressPct%',
                                           style: const TextStyle(
-                                            fontFamily: 'Inter',
+                                            fontFamily: 'Pretendard',
                                             fontWeight: FontWeight.w800,
                                             fontSize: 28,
                                             color: AppColors.gray900,
@@ -378,8 +372,8 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                         minHeight: 8,
                                         backgroundColor: AppColors.gray100,
                                         valueColor:
-                                            const AlwaysStoppedAnimation<
-                                                Color>(AppColors.blue),
+                                            const AlwaysStoppedAnimation<Color>(
+                                                AppColors.blue),
                                       ),
                                     ),
                                   ],
@@ -388,12 +382,11 @@ class _TodoListScreenState extends State<TodoListScreen> {
                               const SizedBox(height: 24),
                               if (pending.isNotEmpty) ...[
                                 const Padding(
-                                  padding: EdgeInsets.only(
-                                      left: 4, bottom: 10),
+                                  padding: EdgeInsets.only(left: 4, bottom: 10),
                                   child: Text(
                                     '할 일',
                                     style: TextStyle(
-                                      fontFamily: 'Inter',
+                                      fontFamily: 'Pretendard',
                                       fontWeight: FontWeight.w700,
                                       fontSize: 14,
                                       color: AppColors.gray700,
@@ -415,7 +408,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                   child: Text(
                                     '완료 (${completed.length})',
                                     style: const TextStyle(
-                                      fontFamily: 'Inter',
+                                      fontFamily: 'Pretendard',
                                       fontWeight: FontWeight.w700,
                                       fontSize: 14,
                                       color: AppColors.gray400,
@@ -425,8 +418,8 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                 ...completed.map((t) => _buildTodoCard(
                                       text: t.text,
                                       isCompleted: true,
-                                      completedDate: _formatCompletedDate(
-                                          t.completedAt),
+                                      completedDate:
+                                          _formatCompletedDate(t.completedAt),
                                       onToggle: () => _toggleTodo(t),
                                       onDelete: () => _deleteTodo(t),
                                     )),
@@ -438,7 +431,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                     child: Text(
                                       '아직 할 일이 없어요',
                                       style: TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14,
                                         color: AppColors.gray500,
@@ -471,8 +464,8 @@ class _TodoListScreenState extends State<TodoListScreen> {
                           children: [
                             Expanded(
                               child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 16),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 16),
                                 height: 44,
                                 decoration: BoxDecoration(
                                   color: AppColors.gray50,
@@ -483,7 +476,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                   focusNode: _inputFocusNode,
                                   maxLength: 100,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w400,
                                     fontSize: 14,
                                     color: AppColors.gray900,
@@ -491,7 +484,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                                   decoration: const InputDecoration(
                                     hintText: '할 일을 입력하세요',
                                     hintStyle: TextStyle(
-                                      fontFamily: 'Inter',
+                                      fontFamily: 'Pretendard',
                                       fontWeight: FontWeight.w400,
                                       fontSize: 14,
                                       color: AppColors.gray400,
@@ -536,8 +529,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.error_outline,
-              size: 48, color: AppColors.gray400),
+          const Icon(Icons.error_outline, size: 48, color: AppColors.gray400),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -545,7 +537,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
               _errorMessage ?? '',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -558,7 +550,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
             child: const Text(
               '다시 시도',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -580,8 +572,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Container(
-        padding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(14),
@@ -611,8 +602,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                       : Border.all(color: AppColors.gray300, width: 1.5),
                 ),
                 child: isCompleted
-                    ? const Icon(Icons.check,
-                        size: 16, color: AppColors.white)
+                    ? const Icon(Icons.check, size: 16, color: AppColors.white)
                     : null,
               ),
             ),
@@ -626,14 +616,12 @@ class _TodoListScreenState extends State<TodoListScreen> {
                     Text(
                       text,
                       style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontWeight: isCompleted
-                            ? FontWeight.w400
-                            : FontWeight.w500,
+                        fontFamily: 'Pretendard',
+                        fontWeight:
+                            isCompleted ? FontWeight.w400 : FontWeight.w500,
                         fontSize: 15,
-                        color: isCompleted
-                            ? AppColors.gray400
-                            : AppColors.gray900,
+                        color:
+                            isCompleted ? AppColors.gray400 : AppColors.gray900,
                         decoration: isCompleted
                             ? TextDecoration.lineThrough
                             : TextDecoration.none,
@@ -645,7 +633,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                       Text(
                         completedDate,
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w400,
                           fontSize: 11,
                           color: AppColors.gray400,

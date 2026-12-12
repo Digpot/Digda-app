@@ -99,7 +99,7 @@ class GamePlayerAvatar extends StatelessWidget {
       child: Text(
         name.isEmpty ? '?' : name.characters.first,
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w800,
           fontSize: size * 0.4,
           color: accent,
@@ -191,7 +191,7 @@ class GamePill extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: fontSize,
               color: fg,
@@ -285,7 +285,7 @@ class _GameCountdownPillState extends State<GameCountdownPill>
             Text(
               '${widget.seconds}${widget.suffix}',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 12.5,
                 color: urgent ? AppColors.primary : AppColors.gray700,
@@ -351,7 +351,7 @@ class GamePrimaryButton extends StatelessWidget {
                   : Text(
                       label,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 15.5,
                         color: enabled ? Colors.white : AppColors.gray400,
@@ -397,7 +397,7 @@ class GameGhostButton extends StatelessWidget {
         child: Text(
           label,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w800,
             fontSize: 15,
           ),
@@ -449,7 +449,7 @@ class GameForfeitAction extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 13,
                   color: fg,
@@ -508,7 +508,7 @@ class GameLobbyIntro extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w800,
             fontSize: 19,
             color: AppColors.gray900,
@@ -519,7 +519,7 @@ class GameLobbyIntro extends StatelessWidget {
           subtitle,
           textAlign: TextAlign.center,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w500,
             fontSize: 12.5,
             color: AppColors.gray500,
@@ -569,7 +569,7 @@ class GameRosterTile extends StatelessWidget {
               isMe ? '$name (나)' : name,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 14.5,
                 color: dimmed ? AppColors.gray500 : AppColors.gray900,
@@ -584,7 +584,7 @@ class GameRosterTile extends StatelessWidget {
           Text(
             statusLabel,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 12,
               color: statusColor,
@@ -633,7 +633,7 @@ class GameConnectionBanner extends StatelessWidget {
                     child: Text(
                       '실시간 연결이 끊겼어요 — 다시 연결하는 중...',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 12,
                         color: Color(0xFF8A6417),

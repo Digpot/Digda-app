@@ -87,7 +87,7 @@ Future<void> _showAlert(
       title: Text(
         title,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 17,
           color: AppColors.gray900,
@@ -96,7 +96,7 @@ Future<void> _showAlert(
       content: Text(
         message,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 14,
           color: AppColors.gray700,
@@ -108,7 +108,7 @@ Future<void> _showAlert(
           child: const Text(
             '확인',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 14,
               color: AppColors.primary,

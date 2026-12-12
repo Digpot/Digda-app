@@ -110,7 +110,7 @@ class _PhotoViewScreenState extends State<PhotoViewScreen> {
                     child: Text(
                       '${_index + 1} / ${widget.images.length}',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                         color: Colors.white,
@@ -229,7 +229,7 @@ class _Caption extends StatelessWidget {
             Text(
               title!,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 color: Colors.white,
@@ -245,7 +245,7 @@ class _Caption extends StatelessWidget {
                 child: Text(
                   description!,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
                     height: 1.6,

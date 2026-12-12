@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../core/format/money.dart';
@@ -73,7 +74,7 @@ class ExpenseListEditor extends StatelessWidget {
                 const Text(
                   '합계',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 13,
                     color: AppColors.gray500,
@@ -83,7 +84,7 @@ class ExpenseListEditor extends StatelessWidget {
                 Text(
                   formatWon(_total),
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 15,
                     color: AppColors.ledgerInk,
@@ -146,7 +147,7 @@ class _ExpenseRow extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
                         color: AppColors.gray900,
@@ -158,7 +159,7 @@ class _ExpenseRow extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
                         color: AppColors.gray500,
@@ -171,7 +172,7 @@ class _ExpenseRow extends StatelessWidget {
               Text(
                 formatWon(expense.amount),
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 15,
                   color: AppColors.ledgerInk,
@@ -223,7 +224,7 @@ class _AddExpenseButton extends StatelessWidget {
               Text(
                 isFirst ? '이 일정에 쓴 금액 추가' : '금액 더 추가',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
                   color: AppColors.primary,
@@ -369,7 +370,7 @@ class _ExpenseEditSheetState extends State<_ExpenseEditSheet> {
                 Text(
                   widget.initial == null ? '금액 추가' : '금액 수정',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 18,
                     color: AppColors.gray900,
@@ -407,7 +408,7 @@ class _ExpenseEditSheetState extends State<_ExpenseEditSheet> {
                   controller: _memoController,
                   maxLength: 100,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 15,
                     color: AppColors.gray900,
@@ -416,7 +417,7 @@ class _ExpenseEditSheetState extends State<_ExpenseEditSheet> {
                     counterText: '',
                     hintText: '예) 숙소값, 저녁 회식',
                     hintStyle: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 15,
                       color: AppColors.gray300,
@@ -451,7 +452,7 @@ class _ExpenseEditSheetState extends State<_ExpenseEditSheet> {
   Widget _label(String text) => Text(
         text,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 14,
           color: AppColors.gray900,
@@ -486,7 +487,7 @@ class _AmountField extends StatelessWidget {
               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
               textAlign: TextAlign.right,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 24,
                 color: AppColors.ledgerInk,
@@ -494,7 +495,7 @@ class _AmountField extends StatelessWidget {
               decoration: const InputDecoration(
                 hintText: '0',
                 hintStyle: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 24,
                   color: AppColors.gray300,
@@ -509,7 +510,7 @@ class _AmountField extends StatelessWidget {
           const Text(
             '원',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 17,
               color: AppColors.gray600,
@@ -562,7 +563,7 @@ class _CategoryPicker extends StatelessWidget {
                   Text(
                     c.label,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                       color: isSelected ? color : AppColors.gray600,
@@ -590,7 +591,7 @@ class _PayerPicker extends StatelessWidget {
   final ValueChanged<String> onSelected;
 
   Color _colorOf(Membership m) {
-    final cleaned = m.color.replaceAll('#', '');
+    final cleaned = legacyHex(m.color);
     final argb = int.tryParse('FF$cleaned', radix: 16);
     return argb != null ? Color(argb) : AppColors.primary;
   }
@@ -601,7 +602,7 @@ class _PayerPicker extends StatelessWidget {
       return const Text(
         '그룹원을 불러오지 못했어요',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 13,
           color: AppColors.gray500,
@@ -637,7 +638,7 @@ class _PayerPicker extends StatelessWidget {
                   Text(
                     m.name,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                       color: isSelected ? color : AppColors.gray700,
@@ -692,7 +693,7 @@ class MemberAvatarDot extends StatelessWidget {
         child: Text(
           initial,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: size * 0.46,
             color: color,

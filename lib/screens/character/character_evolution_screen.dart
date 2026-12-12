@@ -198,7 +198,7 @@ class _CharacterEvolutionScreenState extends State<CharacterEvolutionScreen>
                           Text(
                             '진화 달성!',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 24,
                               color: Colors.white,
@@ -300,7 +300,7 @@ class _CharacterEvolutionScreenState extends State<CharacterEvolutionScreen>
                           Text(
                             'Lv. ${widget.character.level}',
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 28,
                               color: Colors.white,
@@ -332,7 +332,7 @@ class _CharacterEvolutionScreenState extends State<CharacterEvolutionScreen>
                                   Text(
                                     _rewardText()!,
                                     style: const TextStyle(
-                                      fontFamily: 'Inter',
+                                      fontFamily: 'Pretendard',
                                       fontWeight: FontWeight.w800,
                                       fontSize: 14,
                                       color: AppColors.primary,
@@ -369,7 +369,7 @@ class _CharacterEvolutionScreenState extends State<CharacterEvolutionScreen>
                           child: const Text(
                             '계속하기',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 17,
                               color: AppColors.primary,
@@ -443,7 +443,7 @@ class _StageLabel extends StatelessWidget {
     return Text(
       text,
       style: TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w800,
         fontSize: muted ? 16 : 20,
         color: muted

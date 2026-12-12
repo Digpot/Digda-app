@@ -19,7 +19,8 @@ import 'game_ui_common.dart';
 /// `/topic/wordchain/{gameId}` 이벤트로만 한다. 제한시간 초과 = 탈락,
 /// 마지막 1명이 우승. 재접속 시 REST 스냅샷으로 단어 기록까지 복원.
 class WordChainGameScreen extends StatefulWidget {
-  const WordChainGameScreen({super.key, required this.gameId, this.initialGame});
+  const WordChainGameScreen(
+      {super.key, required this.gameId, this.initialGame});
 
   final int gameId;
   final WordChainGame? initialGame;
@@ -325,7 +326,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
         content: Text(
           message,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w600,
             fontSize: 15,
             color: AppColors.gray900,
@@ -396,7 +397,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
             _errorMessage ?? '게임을 찾을 수 없어요.',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               color: AppColors.gray700,
@@ -407,9 +408,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
     }
     return switch (game.status) {
       WordChainStatus.waiting => _buildLobby(game),
-      WordChainStatus.active ||
-      WordChainStatus.finished =>
-        _buildPlaying(game),
+      WordChainStatus.active || WordChainStatus.finished => _buildPlaying(game),
       _ => _buildLobby(game),
     };
   }
@@ -517,7 +516,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                   : const Text(
                       '방장이 시작하길 기다리는 중...',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 13.5,
                         color: AppColors.gray500,
@@ -546,8 +545,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
               decoration: BoxDecoration(
                 color: const Color(0xFFFFE9E9),
                 borderRadius: BorderRadius.circular(999),
@@ -555,7 +553,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
               child: Text(
                 _rejectNote!,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 12.5,
                   color: AppColors.primary,
@@ -582,7 +580,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
             child: Text(
               '탈락했어요 — 남은 대결을 구경할 수 있어요 👀',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 12.5,
                 color: AppColors.gray500,
@@ -595,8 +593,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
   }
 
   Widget _buildTurnBar(WordChainGame game, bool finished) {
-    final lastChar =
-        game.lastWord?.characters.last ?? '';
+    final lastChar = game.lastWord?.characters.last ?? '';
     final turnName = game.currentTurnUserId == null
         ? ''
         : game.playerOf(game.currentTurnUserId!)?.name ?? '';
@@ -607,72 +604,73 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
         padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
         accent: myTurn ? AppColors.primary : null,
         child: Row(
-        children: [
-          // 이어야 할 글자 — 큼직한 원.
-          Container(
-            width: 52,
-            height: 52,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFFFF9A86), AppColors.primary],
-              ),
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.30),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
+          children: [
+            // 이어야 할 글자 — 큼직한 원.
+            Container(
+              width: 52,
+              height: 52,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFFFF9A86), AppColors.primary],
                 ),
-              ],
-            ),
-            child: Text(
-              lastChar,
-              style: const TextStyle(
-                fontFamily: 'Inter',
-                fontWeight: FontWeight.w800,
-                fontSize: 24,
-                color: Colors.white,
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  finished
-                      ? '게임이 끝났어요!'
-                      : myTurn
-                          ? '내 차례! 「$lastChar」(으)로 시작하는 단어!'
-                          : '$turnName님 차례...',
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontWeight: FontWeight.w800,
-                    fontSize: 14.5,
-                    color: myTurn ? AppColors.primary : AppColors.gray900,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColors.primary.withValues(alpha: 0.30),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
                   ),
+                ],
+              ),
+              child: Text(
+                lastChar,
+                style: const TextStyle(
+                  fontFamily: 'Pretendard',
+                  fontWeight: FontWeight.w800,
+                  fontSize: 24,
+                  color: Colors.white,
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  '단어 ${game.entries.length - 1}개째 이어지는 중',
-                  style: const TextStyle(
-                    fontFamily: 'Inter',
-                    fontWeight: FontWeight.w500,
-                    fontSize: 11.5,
-                    color: AppColors.gray500,
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
-          if (!finished)
-            GameCountdownPill(seconds: _remainingSec, urgentAt: 5, suffix: '초'),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    finished
+                        ? '게임이 끝났어요!'
+                        : myTurn
+                            ? '내 차례! 「$lastChar」(으)로 시작하는 단어!'
+                            : '$turnName님 차례...',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 14.5,
+                      color: myTurn ? AppColors.primary : AppColors.gray900,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '단어 ${game.entries.length - 1}개째 이어지는 중',
+                    style: const TextStyle(
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w500,
+                      fontSize: 11.5,
+                      color: AppColors.gray500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (!finished)
+              GameCountdownPill(
+                  seconds: _remainingSec, urgentAt: 5, suffix: '초'),
+          ],
         ),
       ),
     );
@@ -688,8 +686,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
         children: [
           for (final p in game.joinedPlayers) ...[
             Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
                 color: p.eliminated
                     ? AppColors.gray50
@@ -712,14 +709,11 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                         ? '${p.name} (나)'
                         : p.name,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 11.5,
-                  color: p.eliminated
-                      ? AppColors.gray400
-                      : AppColors.gray800,
-                  decoration:
-                      p.eliminated ? TextDecoration.lineThrough : null,
+                  color: p.eliminated ? AppColors.gray400 : AppColors.gray800,
+                  decoration: p.eliminated ? TextDecoration.lineThrough : null,
                 ),
               ),
             ),
@@ -753,7 +747,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                 child: Text(
                   '🎬 시작 단어: ${e.word}',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
                     color: AppColors.gray900,
@@ -768,16 +762,15 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 3),
             child: Column(
-              crossAxisAlignment: isMine
-                  ? CrossAxisAlignment.end
-                  : CrossAxisAlignment.start,
+              crossAxisAlignment:
+                  isMine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
               children: [
                 Padding(
                   padding: const EdgeInsets.only(left: 6, right: 6, bottom: 1),
                   child: Text(
                     e.userName ?? '',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w600,
                       fontSize: 10.5,
                       color: AppColors.gray400,
@@ -785,21 +778,18 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 14, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
-                    color: isMine
-                        ? AppColors.primary
-                        : AppColors.gray50,
+                    color: isMine ? AppColors.primary : AppColors.gray50,
                     borderRadius: BorderRadius.circular(16),
-                    border: isMine
-                        ? null
-                        : Border.all(color: AppColors.gray100),
+                    border:
+                        isMine ? null : Border.all(color: AppColors.gray100),
                   ),
                   child: Text(
                     e.word,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 15,
                       color: isMine ? Colors.white : AppColors.gray900,
@@ -833,15 +823,15 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                     ? '「${game.lastWord?.characters.last ?? ''}」(으)로 시작하는 단어'
                     : '내 차례를 기다리는 중...',
                 hintStyle: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontSize: 13.5,
                   color: AppColors.gray400,
                 ),
                 filled: true,
                 fillColor: myTurn ? AppColors.white : AppColors.gray100,
                 isDense: true,
-                contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 16, vertical: 13),
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(999),
                   borderSide: BorderSide(
@@ -862,7 +852,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                 ),
               ),
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 14.5,
                 color: AppColors.gray900,
@@ -890,8 +880,8 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                       ]
                     : null,
               ),
-              child: const Icon(Icons.send_rounded,
-                  size: 20, color: Colors.white),
+              child:
+                  const Icon(Icons.send_rounded, size: 20, color: Colors.white),
             ),
           ),
         ],
@@ -927,7 +917,7 @@ class _ResultDialog extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 20,
                 color: AppColors.gray900,
@@ -938,7 +928,7 @@ class _ResultDialog extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -962,7 +952,7 @@ class _ResultDialog extends StatelessWidget {
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),

@@ -87,7 +87,7 @@ class _RegionDiaryListScreenState extends State<RegionDiaryListScreen> {
         child: Text(
           _error!,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontSize: 13,
             color: AppColors.gray500,
           ),
@@ -99,7 +99,7 @@ class _RegionDiaryListScreenState extends State<RegionDiaryListScreen> {
         child: Text(
           '이 지역의 일기가 없어요',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontSize: 13,
             color: AppColors.gray500,
           ),
@@ -135,7 +135,7 @@ class _RegionDiaryListScreenState extends State<RegionDiaryListScreen> {
                               ? hiddenReasonMessage(d.hiddenReason, noun: '일기')
                               : d.title,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 15,
                             color: d.hidden
@@ -149,7 +149,7 @@ class _RegionDiaryListScreenState extends State<RegionDiaryListScreen> {
                               ? _fmtDate(d.date)
                               : '${_fmtDate(d.date)}${d.location != null && d.location!.isNotEmpty ? ' · ${d.location}' : ''}',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontSize: 12,
                             color: AppColors.gray500,
                           ),

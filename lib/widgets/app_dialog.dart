@@ -18,7 +18,7 @@ void showConfirmDialog(
       title: Text(
         title,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 17,
           color: AppColors.gray900,
@@ -27,7 +27,7 @@ void showConfirmDialog(
       content: Text(
         message,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 14,
           color: AppColors.gray700,
@@ -39,7 +39,7 @@ void showConfirmDialog(
           child: Text(
             cancelLabel,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 14,
               color: AppColors.gray500,
@@ -54,7 +54,7 @@ void showConfirmDialog(
           child: Text(
             confirmLabel,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 14,
               color: confirmColor ?? AppColors.primary,
@@ -119,7 +119,7 @@ void showAppSnackBar(
               child: Text(
                 message,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
                   height: 1.35,
@@ -171,7 +171,7 @@ void showErrorDialog(
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -182,7 +182,7 @@ void showErrorDialog(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -206,7 +206,7 @@ void showErrorDialog(
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
@@ -256,7 +256,7 @@ void showLimitDialog(
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -267,7 +267,7 @@ void showLimitDialog(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -291,7 +291,7 @@ void showLimitDialog(
                 child: Text(
                   confirmLabel,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
@@ -357,7 +357,7 @@ Future<void> showInfoDialog(
               title,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -368,7 +368,7 @@ Future<void> showInfoDialog(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -395,10 +395,83 @@ Future<void> showInfoDialog(
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// 오류 안내 팝업 — 둥근 카드 + 아이콘 + 제목/설명 + 큰 확인 버튼.
+/// 업로드·저장처럼 사용자가 꼭 읽어야 하는 실패에 쓴다(스낵바는 금방 사라진다).
+Future<void> showErrorPopup(
+  BuildContext context, {
+  required String message,
+  String title = '문제가 생겼어요',
+  String buttonLabel = '확인',
+}) {
+  return showDialog<void>(
+    context: context,
+    builder: (ctx) => Dialog(
+      backgroundColor: AppColors.white,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 32),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.1),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(Icons.error_outline_rounded, size: 32, color: AppColors.primary),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: 'Pretendard',
+                fontWeight: FontWeight.w700,
+                fontSize: 18,
+                color: AppColors.gray900,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: 'Pretendard',
+                fontSize: 14,
+                height: 1.55,
+                color: AppColors.gray600,
+              ),
+            ),
+            const SizedBox(height: 22),
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: FilledButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                ),
+                child: Text(
+                  buttonLabel,
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: AppColors.white),
                 ),
               ),
             ),

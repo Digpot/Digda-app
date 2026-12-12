@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/di.dart';
@@ -59,12 +60,12 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
   }
 
   static Color _parseColor(String hex, Color fallback) {
-    final cleaned = hex.replaceAll('#', '');
+    final cleaned = legacyHex(hex);
     final value = int.tryParse('FF$cleaned', radix: 16);
     return value != null ? Color(value) : fallback;
   }
 
-  Color get _accent => _parseColor(widget.schedule.color, AppColors.primary);
+  Color get _accent => _parseColor(widget.schedule.color, AppColors.eventRed);
 
   DateTime _dayKey(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -182,7 +183,7 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
             Text(
               '${d.month}월 ${d.day}일',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
                 color: accent,
@@ -227,7 +228,7 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 19,
               color: AppColors.gray900,
@@ -240,7 +241,7 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
                 : '${_selected.length}개 날짜 선택 · 최대 ${ScheduleCopySheet.maxDates}개',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 13,
               color: _selected.isEmpty ? AppColors.gray400 : AppColors.gray500,
@@ -301,7 +302,7 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
                           ? '날짜를 선택해 주세요'
                           : '${_selected.length}개 날짜에 복사',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                       ),
@@ -338,7 +339,7 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
             '${_visibleMonth.year}. ${_visibleMonth.month}.',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 18,
               color: AppColors.gray900,
@@ -374,7 +375,7 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
               child: Text(
                 l,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 13,
                   color: AppColors.gray400,
@@ -450,7 +451,7 @@ class _ScheduleCopySheetState extends State<ScheduleCopySheet> {
             child: Text(
               '${day.day}',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight:
                     selected || isToday ? FontWeight.w700 : FontWeight.w500,
                 fontSize: 16,

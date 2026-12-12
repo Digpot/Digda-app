@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 
 class TermsDetailScreen extends StatelessWidget {
   const TermsDetailScreen({super.key, this.type = 'terms'});
@@ -21,24 +22,22 @@ class TermsDetailScreen extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   Text(
                     title,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -51,7 +50,7 @@ class TermsDetailScreen extends StatelessWidget {
                 child: Text(
                   body,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
                     height: 1.8,
@@ -163,7 +162,8 @@ const String _termsOfService = '''제1조 (목적)
 본 약관은 2026년 6월 1일부터 시행합니다.
 ''';
 
-const String _privacyPolicy = '''태리팟(이하 "회사")은 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 및 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」을 준수합니다.
+const String _privacyPolicy =
+    '''태리팟(이하 "회사")은 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 및 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」을 준수합니다.
 본 개인정보처리방침은 회사가 Google Play 및 Apple App Store를 통해 제공하는 모바일 애플리케이션 "디그팟"(이하 "서비스")에 적용됩니다.
 회사는 이용자의 개인정보를 판매하지 않습니다. 서비스에는 광고(Google AdMob)가 표시되며, 광고 식별자 등은 아래에 안내한 범위에서 이용됩니다. 기기의 GPS 위치, 연락처, 카드·계좌 등 결제수단 정보는 수집하지 않습니다.
 

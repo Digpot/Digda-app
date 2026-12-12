@@ -589,7 +589,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
         content: Text(
           message,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w600,
             fontSize: 15,
             color: AppColors.gray900,
@@ -657,7 +657,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
             _errorMessage ?? '대결을 찾을 수 없어요.',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               color: Colors.white70,
@@ -686,7 +686,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
             Text(
               '${game.inviterName}님의 알까기 초대',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 19,
                 color: Colors.white,
@@ -699,7 +699,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
               '한 수 제한시간은 30초예요.',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -713,7 +713,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
               child: Text(
                 '⚔️ 내 시작 대형 고르기',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 13.5,
                   color: Colors.white,
@@ -745,7 +745,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
                       child: const Text(
                         '거절',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 15,
                         ),
@@ -770,7 +770,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
                       child: Text(
                         _actionPending ? '수락 중...' : '수락',
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 15,
                         ),
@@ -803,7 +803,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
               '${game.inviteeName}님의 수락을 기다리는 중...',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
                 color: Colors.white,
@@ -814,7 +814,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
               '돌 ${game.stoneCount}개 대결로 초대 알림을 보냈어요.\n10분 안에 수락하지 않으면 초대가 만료돼요.',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13,
                 height: 1.5,
@@ -827,7 +827,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
               child: const Text(
                 '초대 취소',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: Colors.white60,
@@ -897,7 +897,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
             child: Text(
               '⏰ $_timeoutBanner',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 12.5,
                 color: Color(0xFFFCD34D),
@@ -912,7 +912,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
                     ? '내 차례! 내 돌을 끌었다 놓아 튕기세요'
                     : '상대의 차례를 기다리는 중...',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 13.5,
               color: myTurn ? const Color(0xFFFCD34D) : Colors.white54,
@@ -939,7 +939,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
                 child: const Text(
                   '나가기',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                   ),
@@ -1002,7 +1002,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
             Text(
               '${isMe ? '$name (나)' : name} ×$alive',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: isTurn ? FontWeight.w800 : FontWeight.w600,
                 fontSize: 12.5,
                 color: Colors.white,
@@ -1053,7 +1053,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
                     child: Text(
                       '$_remainSeconds',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 16,
                         color: urgent
@@ -1065,7 +1065,7 @@ class _AlkkagiGameScreenState extends State<AlkkagiGameScreen>
                 : const Text(
                     'VS',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 12,
                       color: Colors.white38,
@@ -1326,7 +1326,7 @@ class _ResultDialog extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 20,
                 color: AppColors.gray900,
@@ -1337,7 +1337,7 @@ class _ResultDialog extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -1361,7 +1361,7 @@ class _ResultDialog extends StatelessWidget {
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),

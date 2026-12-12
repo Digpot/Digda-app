@@ -11,7 +11,7 @@ import 'core/route_observer.dart';
 import 'core/update_gate.dart';
 import 'features/title/title_catalog.dart';
 import 'features/title/widgets/title_earned_dialog.dart';
-import 'theme/colors.dart';
+import 'theme/app_theme.dart';
 
 class DigdaApp extends StatefulWidget {
   const DigdaApp({super.key});
@@ -158,29 +158,7 @@ class _DigdaAppState extends State<DigdaApp> {
         Locale('en', 'US'),
       ],
       locale: const Locale('ko', 'KR'),
-      theme: ThemeData(
-        useMaterial3: false,
-        fontFamily: 'Inter',
-        primaryColor: AppColors.primary,
-        colorScheme: const ColorScheme.light(
-          primary: AppColors.primary,
-          onPrimary: AppColors.white,
-          surface: AppColors.white,
-          onSurface: AppColors.gray900,
-        ),
-        scaffoldBackgroundColor: AppColors.white,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: AppColors.white,
-          elevation: 0,
-          iconTheme: IconThemeData(color: AppColors.gray900),
-          titleTextStyle: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
-            color: AppColors.gray900,
-          ),
-        ),
-      ),
+      theme: buildAppTheme(),
       initialRoute: '/',
       onGenerateRoute: AppRouter.generateRoute,
     );

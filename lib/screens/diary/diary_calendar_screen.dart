@@ -5,6 +5,7 @@ import '../../core/network/error_message.dart';
 import '../../features/character/models/character_models.dart';
 import '../../features/character/widgets/mochi_character_view.dart';
 import '../../features/diary/models/diary_models.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
 import '../map/korea_map_screen.dart';
 import '../video/video_vault_screen.dart';
@@ -13,6 +14,7 @@ import '../../widgets/ad_banner.dart';
 import '../../widgets/app_bottom_nav_bar.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/month_picker_sheet.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/notification_bell_icon.dart';
 import '../../widgets/retrying_network_image.dart';
 
@@ -35,6 +37,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
   DiaryCalendarResult? _calendar;
   List<DiarySummary> _monthDiaries = const [];
   bool _loading = false;
+
   /// 썸네일 precache 완료 시 증가. 그리드 썸네일 위젯의 key 에 섞어, 캐시가 데워진
   /// 뒤 위젯을 새로 생성해 첫 진입에도 사진이 바로 뜨게 한다(상세 왕복 없이).
   int _thumbVersion = 0;
@@ -94,7 +97,8 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
     for (final e in cal.byDay.values) {
       final url = e.thumbnailUrl;
       if (url != null && url.isNotEmpty) {
-        futures.add(precacheImage(NetworkImage(url), context).catchError((_) {}));
+        futures
+            .add(precacheImage(NetworkImage(url), context).catchError((_) {}));
       }
     }
     if (futures.isEmpty) return;
@@ -176,12 +180,13 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: SantaHatOn(
+          child: FloatingActionButton(
         onPressed: _showDatePickerBottomSheet,
         backgroundColor: AppColors.primary,
         shape: const CircleBorder(),
         child: const Icon(Icons.add, color: AppColors.white, size: 28),
-      ),
+      )),
       bottomNavigationBar: const AppBottomNavBar(currentIndex: 2),
     );
   }
@@ -203,38 +208,33 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
   // ─── Header + view toggle ──────────────────────────────────────────────────
   Widget _buildHeader() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+      padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
       child: Row(
         children: [
           const Text(
             '그림일기',
             style: TextStyle(
-              fontFamily: 'Inter',
-              fontWeight: FontWeight.w700,
-              fontSize: 20,
+              fontFamily: 'Pretendard',
+              fontWeight: FontWeight.w800,
+              fontSize: 22,
+              letterSpacing: -0.4,
               color: AppColors.gray900,
             ),
           ),
           const Spacer(),
           _buildViewToggle(),
-          const SizedBox(width: 14),
-          // 모찌 시스템과 동일하게 안내(!) 아이콘을 알림 버튼 옆에 배치 — '하루 한 편' 규칙 안내.
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
+          const SizedBox(width: 6),
+          // '하루 한 편' 규칙 안내.
+          HeaderIconButton(
+            icon: Icons.info_outline_rounded,
+            tooltip: '작성 규칙',
             onTap: _showDiaryRuleInfo,
-            child: const Icon(Icons.info_outline,
-                size: 22, color: AppColors.gray700),
           ),
-          const SizedBox(width: 14),
           const NotificationBellIcon(),
-          const SizedBox(width: 14),
-          GestureDetector(
+          HeaderIconButton(
+            icon: Icons.settings_outlined,
+            tooltip: '설정',
             onTap: () => Navigator.of(context).pushNamed('/my-page'),
-            child: const Icon(
-              Icons.settings_outlined,
-              size: 22,
-              color: AppColors.gray700,
-            ),
           ),
         ],
       ),
@@ -252,17 +252,10 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
-            color: active ? AppColors.white : Colors.transparent,
+            color: active
+                ? AppColors.primary.withValues(alpha: 0.1)
+                : Colors.transparent,
             borderRadius: BorderRadius.circular(7),
-            boxShadow: active
-                ? [
-                    BoxShadow(
-                      color: AppColors.gray900.withValues(alpha: 0.08),
-                      blurRadius: 4,
-                      offset: const Offset(0, 1),
-                    ),
-                  ]
-                : null,
           ),
           child: Icon(
             icon,
@@ -276,7 +269,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
     return Container(
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        color: AppColors.gray100,
+        color: AppColors.gray50,
         borderRadius: BorderRadius.circular(9),
       ),
       child: Row(
@@ -307,7 +300,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             child: Text(
               '${_focusedDay.year}년 ${_focusedDay.month}월',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -334,7 +327,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
     final topMood = stats?.topMood;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
       child: Row(
         children: [
           _statCard(
@@ -370,19 +363,16 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
   }) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(14),
-        ),
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: softCard(radius: 20),
         child: Column(
           children: [
             Text(
               value,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
-                fontSize: 16,
+                fontSize: 18,
                 color: valueColor,
               ),
             ),
@@ -390,7 +380,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             Text(
               label,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 11,
                 color: AppColors.gray500,
@@ -404,8 +394,10 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
 
   // ─── Photo grid ────────────────────────────────────────────────────────────
   Widget _buildPhotoGrid() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
+      decoration: softCard(radius: 24),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final cellWidth = constraints.maxWidth / 7;
@@ -425,13 +417,13 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             ),
             daysOfWeekStyle: const DaysOfWeekStyle(
               weekdayStyle: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 11,
                 color: AppColors.gray500,
               ),
               weekendStyle: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 11,
                 color: AppColors.gray500,
@@ -450,7 +442,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                   child: Text(
                     labels[idx],
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 11,
                       color: color,
@@ -510,9 +502,8 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
           decoration: BoxDecoration(
             color: AppColors.gray100,
             borderRadius: BorderRadius.circular(10),
-            border: today
-                ? Border.all(color: AppColors.primary, width: 2)
-                : null,
+            border:
+                today ? Border.all(color: AppColors.primary, width: 2) : null,
           ),
           child: Stack(
             fit: StackFit.expand,
@@ -523,7 +514,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                 child: Text(
                   '${day.day}',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 11,
                     color: AppColors.gray500,
@@ -548,21 +539,18 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
           decoration: BoxDecoration(
             color: AppColors.purple.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(10),
-            border: today
-                ? Border.all(color: AppColors.primary, width: 2)
-                : null,
+            border:
+                today ? Border.all(color: AppColors.primary, width: 2) : null,
           ),
           child: Stack(
             fit: StackFit.expand,
             children: [
-              if (entry.thumbnailUrl != null &&
-                  entry.thumbnailUrl!.isNotEmpty)
+              if (entry.thumbnailUrl != null && entry.thumbnailUrl!.isNotEmpty)
                 // 갓 작성한 일기 사진은 서버 썸네일 생성이 잠깐 늦을 수 있어, 첫 실패에
                 // 고정되지 않도록 자동 재시도하는 이미지로 그린다. precache 완료 후
                 // _thumbVersion 이 바뀌면 위젯이 새로 생성돼 데워진 캐시에서 다시 로드된다.
                 RetryingNetworkImage(
-                  key: ValueKey(
-                      '${entry.thumbnailUrl}#v$_thumbVersion'),
+                  key: ValueKey('${entry.thumbnailUrl}#v$_thumbVersion'),
                   url: entry.thumbnailUrl!,
                   fit: BoxFit.cover,
                   fallback: _moodTileBg(entry.mood),
@@ -570,8 +558,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
               else
                 _moodTileBg(entry.mood),
               // 하단 그라데이션(사진 위 대비 보조)
-              if (entry.thumbnailUrl != null &&
-                  entry.thumbnailUrl!.isNotEmpty)
+              if (entry.thumbnailUrl != null && entry.thumbnailUrl!.isNotEmpty)
                 Positioned.fill(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
@@ -593,7 +580,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                 child: Text(
                   '${day.day}',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 11,
                     color: AppColors.white,
@@ -623,7 +610,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     child: Text(
                       '+${entry.count - 1}',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 8,
                         color: AppColors.white,
@@ -647,7 +634,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
       child: Text(
         '${day.day}',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 13,
           color: dayColor,
@@ -723,7 +710,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
         title: const Text(
           '일기가 없어요',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -732,7 +719,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
         content: Text(
           '${day.month}월 ${day.day}일 일기를 작성할까요?',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -747,7 +734,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -767,7 +754,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
             child: const Text(
               '작성하기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -790,14 +777,13 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
 
     // 2.0.0 인당 하루 1편 — '작성 완료'는 그룹 아닌 "내가" 오늘 썼는지로 판정한다.
     final bool done = _calendar?.hasMine(now) ?? false;
-    final String title =
-        done ? '✅ 오늘 일기를 남겼어요!' : '✏️ 오늘은 어떤 하루였나요?';
+    final String title = done ? '오늘 일기를 남겼어요' : '오늘은 어떤 하루였나요?';
     final String subtitle = done
         ? (streak > 0 ? '연속 $streak일째 기록 중이에요 🔥' : '오늘의 추억을 남겼어요 💖')
         : '지금 기록하면 연속 ${streak + 1}일째 🔥';
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: GestureDetector(
         onTap: () {
           if (done) {
@@ -816,19 +802,26 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
           }
         },
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: done
-                  ? const [Color(0xFFFFB36B), Color(0xFFFF8A8A)]
-                  : const [AppColors.primary, Color(0xFFFF9472)],
-            ),
-            borderRadius: BorderRadius.circular(16),
-          ),
+          padding: const EdgeInsets.all(18),
+          decoration: softCard(radius: 24),
           child: Row(
             children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: done
+                      ? const Color(0xFF12B886).withValues(alpha: 0.12)
+                      : AppColors.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(
+                  done ? Icons.check_rounded : Icons.edit_rounded,
+                  size: 22,
+                  color: done ? const Color(0xFF12B886) : AppColors.primary,
+                ),
+              ),
+              const SizedBox(width: 14),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -836,26 +829,26 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     Text(
                       title,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
-                        fontSize: 15,
-                        color: AppColors.white,
+                        fontSize: 16,
+                        color: AppColors.gray900,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: TextStyle(
-                        fontFamily: 'Inter',
+                      style: const TextStyle(
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
-                        fontSize: 12,
-                        color: AppColors.white.withValues(alpha: 0.9),
+                        fontSize: 13,
+                        color: AppColors.gray500,
                       ),
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_right, color: AppColors.white),
+              const Icon(Icons.chevron_right_rounded, color: AppColors.gray400),
             ],
           ),
         ),
@@ -866,7 +859,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
   // ─── 시그니처 지도 진입 버튼 ────────────────────────────────────────────────
   Widget _buildMapButton() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: GestureDetector(
         onTap: () {
           Navigator.of(context).push(
@@ -874,20 +867,16 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
           );
         },
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFFFD2C8)),
-          ),
+          padding: const EdgeInsets.all(18),
+          decoration: softCard(radius: 24),
           child: Row(
             children: [
               Container(
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF1EE),
-                  borderRadius: BorderRadius.circular(12),
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(Icons.map_outlined,
                     color: AppColors.primary, size: 22),
@@ -900,7 +889,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     const Text(
                       '대한민국 지도를 채워봐요',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: AppColors.gray900,
@@ -910,7 +899,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     Text(
                       '일기에 다녀온 곳을 남기면 그 지역이 색칠돼요',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
                         color: AppColors.gray500.withValues(alpha: 1),
@@ -930,7 +919,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
   // ─── 영상 보관함 진입 버튼 ──────────────────────────────────────────────────
   Widget _buildVideoButton() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: GestureDetector(
         onTap: () {
           Navigator.of(context).push(
@@ -940,20 +929,16 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
           );
         },
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFFFD2C8)),
-          ),
+          padding: const EdgeInsets.all(18),
+          decoration: softCard(radius: 24),
           child: Row(
             children: [
               Container(
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF1EE),
-                  borderRadius: BorderRadius.circular(12),
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(Icons.video_library_outlined,
                     color: AppColors.primary, size: 22),
@@ -966,7 +951,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     Text(
                       '우리 영상 보관함',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: AppColors.gray900,
@@ -976,7 +961,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                     Text(
                       '모찌가 자랄수록 매달 더 많이 담을 수 있어요',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
                         color: AppColors.gray500,
@@ -1007,7 +992,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
               Text(
                 _loading ? '불러오는 중...' : '이번 달 일기가 없어요',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 13,
                   color: AppColors.gray500,
@@ -1037,13 +1022,9 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
           .pushNamed('/diary-detail', arguments: diary.id)
           .then((_) => _loadMonth()),
       child: Container(
-        margin: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.gray100),
-        ),
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+        padding: const EdgeInsets.all(18),
+        decoration: softCard(radius: 20),
         child: Row(
           children: [
             Container(
@@ -1068,7 +1049,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                         child: Text(
                           diary.title,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 15,
                             color: AppColors.gray900,
@@ -1083,7 +1064,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                   Text(
                     _formatDate(diary.date),
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 11,
                       color: AppColors.gray400,
@@ -1196,7 +1177,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                   const Text(
                     '날짜 선택',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 17,
                       color: AppColors.gray900,
@@ -1206,7 +1187,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                   const Text(
                     '일기를 작성할 날짜를 선택해주세요',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 13,
                       color: AppColors.gray500,
@@ -1232,7 +1213,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                         Text(
                           '${pickerFocusedDay.year}년 ${pickerFocusedDay.month}월',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w500,
                             fontSize: 15,
                             color: AppColors.gray700,
@@ -1280,25 +1261,25 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                             shape: BoxShape.circle,
                           ),
                           todayTextStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
                             color: AppColors.white,
                           ),
                           defaultTextStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray900,
                           ),
                           outsideTextStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray300,
                           ),
                           disabledTextStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray200,
@@ -1320,13 +1301,13 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                         },
                         daysOfWeekStyle: const DaysOfWeekStyle(
                           weekdayStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 11,
                             color: AppColors.gray500,
                           ),
                           weekendStyle: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 11,
                             color: AppColors.gray500,
@@ -1345,7 +1326,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                               child: Text(
                                 labels[idx],
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 11,
                                   color: color,
@@ -1409,7 +1390,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                               ? '${pickerSelectedDay!.month}월 ${pickerSelectedDay!.day}일에 일기 쓰기'
                               : '날짜를 선택해주세요',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
                             fontSize: 15,
                             color: pickerSelectedDay != null

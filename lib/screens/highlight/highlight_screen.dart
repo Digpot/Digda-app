@@ -214,7 +214,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                         child: Text(
                           '${it.year}.${it.monthValue.toString().padLeft(2, '0')}',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontSize: 13,
                             fontWeight: on ? FontWeight.w700 : FontWeight.w500,
                             color: on ? Colors.white : AppColors.gray600,
@@ -283,7 +283,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
               text,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontSize: 14,
                 height: 1.7,
                 color: AppColors.gray600,
@@ -376,7 +376,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
               child: Text(
                 d.monthValue.toString().padLeft(2, '0'),
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 120,
                   height: 1,
@@ -405,7 +405,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                   child: Text(
                     '${_monthEn[(d.monthValue - 1).clamp(0, 11)]} ${d.year}',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 11,
                       letterSpacing: 1.6,
@@ -417,7 +417,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                 const Text(
                   '우리의 기록',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 40,
                     height: 1.1,
@@ -428,7 +428,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                 Text(
                   '${d.groupRoomName} · ${d.totalDiaryCount}편의 일기',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontSize: 14,
                     color: Colors.white.withValues(alpha: 0.9),
                   ),
@@ -498,7 +498,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                           Text(
                             '${d.activeDays}',
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 26,
                               height: 1,
@@ -509,7 +509,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                           Text(
                             '/ ${d.daysInMonth}일',
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontSize: 11,
                               color: AppColors.gray500,
                             ),
@@ -528,7 +528,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                     const Text(
                       '이달의 일기',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontSize: 13,
                         color: AppColors.gray500,
                       ),
@@ -544,7 +544,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                           builder: (_, v, __) => Text(
                             '$v',
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 52,
                               height: 1,
@@ -557,7 +557,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                           child: Text(
                             '편',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w700,
                               fontSize: 18,
                               color: AppColors.gray900,
@@ -570,7 +570,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                     Text(
                       '${d.activeDays}일 동안 함께 기록했어요',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontSize: 12,
                         color: AppColors.gray600,
                       ),
@@ -602,7 +602,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                         Text(
                           facts[i].$2,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontSize: 12,
                             color: AppColors.gray600,
                           ),
@@ -613,7 +613,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 17,
                             color: AppColors.gray900,
@@ -646,7 +646,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
               Text(
                 t,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 22,
                   color: AppColors.gray900,
@@ -659,7 +659,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
             Text(
               caption,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontSize: 13,
                 color: AppColors.gray500,
               ),
@@ -697,7 +697,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 15,
                                 color: AppColors.gray900,
@@ -718,7 +718,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                               child: const Text(
                                 '기록왕',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 10,
                                   color: Colors.white,
@@ -754,7 +754,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                 Text(
                   '${m.diaryCount}편',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: AppColors.gray700,
@@ -816,7 +816,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
   Widget _initialText(String s) => Text(
         s,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w800,
           fontSize: 16,
           color: AppColors.primary,
@@ -885,7 +885,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                   Text(
                     '${diary.date.replaceAll('-', '.')}  ·  ${diary.authorName}',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontSize: 12,
                       color: AppColors.gray500,
                     ),
@@ -896,7 +896,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 19,
                       height: 1.3,
@@ -909,7 +909,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontSize: 14,
                       height: 1.7,
                       color: AppColors.gray700,
@@ -927,7 +927,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                       const Text(
                         '일기 보러가기',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 12,
                           color: AppColors.primary,
@@ -956,7 +956,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
       child: Text(
         rank == 0 ? '👑 $label' : label,
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w800,
           fontSize: 11,
           color: rank == 0 ? const Color(0xFF5B3A00) : AppColors.primary,
@@ -973,7 +973,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
           Text(
             value,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 13,
               color: AppColors.gray700,
@@ -1000,7 +1000,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
           Text(
             '“',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 64,
               height: 0.9,
@@ -1010,7 +1010,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
           const Text(
             '이달의 이야기',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 13,
               letterSpacing: 0.6,
@@ -1021,7 +1021,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
           Text(
             d.summary,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 17,
               height: 1.85,
@@ -1074,7 +1074,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                   d.closingMessage,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                     height: 1.75,
@@ -1085,7 +1085,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                 Text(
                   'DIGDA POT',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 11,
                     letterSpacing: 3,
@@ -1237,7 +1237,7 @@ class _PhotoCarouselState extends State<_PhotoCarousel> {
               const Text(
                 '이달의 사진',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 22,
                   color: AppColors.gray900,
@@ -1247,7 +1247,7 @@ class _PhotoCarouselState extends State<_PhotoCarousel> {
               Text(
                 '${(_page.round() + 1).clamp(1, photos.length)} / ${photos.length}',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
                   color: AppColors.gray500,
@@ -1259,7 +1259,7 @@ class _PhotoCarouselState extends State<_PhotoCarousel> {
           const Text(
             '가장 사랑받은 순간들을 골랐어요',
             style: TextStyle(
-                fontFamily: 'Inter', fontSize: 13, color: AppColors.gray500),
+                fontFamily: 'Pretendard', fontSize: 13, color: AppColors.gray500),
           ),
           const SizedBox(height: 16),
           SizedBox(

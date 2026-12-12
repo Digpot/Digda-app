@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../theme/card_style.dart';
 import '../theme/colors.dart';
 import 'group_default_avatar.dart';
+import 'tap_scale.dart';
 
 class GroupListTile extends StatelessWidget {
   final String name;
@@ -41,23 +43,12 @@ class GroupListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return TapScale(
       onTap: onTap,
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.gray100, width: 1),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.gray900.withValues(alpha: 0.04),
-              blurRadius: 14,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
+        decoration: softCard(radius: 22),
         child: Row(
           children: [
             ClipRRect(
@@ -97,7 +88,7 @@ class GroupListTile extends StatelessWidget {
                           name,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 16,
                             height: 1.3,
@@ -120,7 +111,7 @@ class GroupListTile extends StatelessWidget {
                           child: const Text(
                             '삭제 예정',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w500,
                               fontSize: 11,
                               color: AppColors.primary,
@@ -134,7 +125,7 @@ class GroupListTile extends StatelessWidget {
                   Text(
                     memberCount,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 13,
                       height: 1.3,
@@ -158,7 +149,7 @@ class GroupListTile extends StatelessWidget {
                           const Text(
                             '24시간 내 복구 가능',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w500,
                               fontSize: 12,
                               color: AppColors.primary,
@@ -189,7 +180,7 @@ class GroupListTile extends StatelessWidget {
                       Text(
                         '복구',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
                           color: AppColors.white,
@@ -305,7 +296,7 @@ class _DeleteCountdownTextState extends State<_DeleteCountdownText> {
     return Text(
       label,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w500,
         fontSize: 12,
         color: AppColors.primary,

@@ -124,7 +124,7 @@ class _TermsAgreementScreenState extends State<TermsAgreementScreen> {
               const Text(
                 '필수 항목 동의 후 서비스를 시작할 수 있어요.\n선택 항목은 거부해도 서비스 이용에 제한이 없습니다.',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 13,
                   height: 1.5,
@@ -312,7 +312,7 @@ class _TermsAgreementScreenState extends State<TermsAgreementScreen> {
                   Text(
                     item.description,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 12,
                       height: 1.5,

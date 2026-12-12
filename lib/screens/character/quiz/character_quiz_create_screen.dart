@@ -152,15 +152,16 @@ class _CharacterQuizCreateScreenState extends State<CharacterQuizCreateScreen> {
         backgroundColor: AppColors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.gray900),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              size: 20, color: AppColors.gray900),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text(
           '퀴즈 만들기',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
@@ -172,7 +173,7 @@ class _CharacterQuizCreateScreenState extends State<CharacterQuizCreateScreen> {
             child: Text(
               _submitting ? '등록 중...' : '등록',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 14,
                 color: (_valid && !_submitting)
@@ -210,7 +211,7 @@ class _CharacterQuizCreateScreenState extends State<CharacterQuizCreateScreen> {
                 ? '사진을 첨부하면 이미지 퀴즈가 돼요. 비워두면 텍스트 퀴즈로 등록돼요.'
                 : '사진 퀴즈는 디코가 등장한 후(모찌 Lv.10) 부터 만들 수 있어요.',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 12,
               color: AppColors.gray500,
@@ -267,7 +268,7 @@ class _CharacterQuizCreateScreenState extends State<CharacterQuizCreateScreen> {
           const Text(
             '높을수록 정답 시 더 많은 EXP·코인을 줍니다. (1x · 2x · 3x)',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 12,
               color: AppColors.gray500,
@@ -327,7 +328,7 @@ class _QuizImagePicker extends StatelessWidget {
                 Text(
                   locked ? '디코 등장 후 사용 가능' : '사진 추가하기',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 13,
                     color: AppColors.gray500,
@@ -381,8 +382,7 @@ class _QuizImagePicker extends StatelessWidget {
                   color: Colors.black54,
                   shape: BoxShape.circle,
                 ),
-                child:
-                    const Icon(Icons.close, color: Colors.white, size: 16),
+                child: const Icon(Icons.close, color: Colors.white, size: 16),
               ),
             ),
           ),
@@ -391,8 +391,7 @@ class _QuizImagePicker extends StatelessWidget {
             left: 8,
             bottom: 8,
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: 8, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
                 color: AppColors.primary.withValues(alpha: 0.92),
                 borderRadius: BorderRadius.circular(999),
@@ -405,7 +404,7 @@ class _QuizImagePicker extends StatelessWidget {
                   Text(
                     '업로드 완료',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 11,
                       color: Colors.white,
@@ -429,7 +428,7 @@ class _SectionLabel extends StatelessWidget {
     return Text(
       text,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w700,
         fontSize: 13,
         color: AppColors.gray700,
@@ -461,7 +460,7 @@ class _BoxedField extends StatelessWidget {
       maxLines: maxLines,
       onChanged: onChanged,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w500,
         fontSize: 15,
         color: AppColors.gray900,
@@ -469,7 +468,7 @@ class _BoxedField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 14,
           color: AppColors.gray400,
@@ -477,7 +476,8 @@ class _BoxedField extends StatelessWidget {
         filled: true,
         fillColor: AppColors.gray50,
         counterText: '',
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide.none,
@@ -517,7 +517,7 @@ class _CategorySelector extends StatelessWidget {
             child: Text(
               c.displayName,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
                 color: selected ? Colors.white : AppColors.gray700,
@@ -558,7 +558,7 @@ class _MultiplierSelector extends StatelessWidget {
                   child: Text(
                     '${i}x',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: value == i ? Colors.white : AppColors.gray700,

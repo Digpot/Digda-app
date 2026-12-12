@@ -41,7 +41,7 @@ class _HighlightEntryCardState extends State<HighlightEntryCard> {
     final item = _latest;
     if (item == null) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       child: GestureDetector(
         onTap: () => Navigator.of(context)
             .pushNamed('/highlight', arguments: {'month': item.month}),
@@ -51,9 +51,9 @@ class _HighlightEntryCardState extends State<HighlightEntryCard> {
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.28),
-                blurRadius: 22,
-                offset: const Offset(0, 10),
+                color: AppColors.gray900.withValues(alpha: 0.08),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
               ),
             ],
           ),
@@ -104,7 +104,7 @@ class _HighlightEntryCardState extends State<HighlightEntryCard> {
                             child: const Text(
                               'MONTHLY HIGHLIGHT',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w800,
                                 fontSize: 9,
                                 letterSpacing: 1.2,
@@ -116,7 +116,7 @@ class _HighlightEntryCardState extends State<HighlightEntryCard> {
                           Text(
                             '${item.monthValue}월, 우리의 기록',
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 20,
                               color: Colors.white,
@@ -126,7 +126,7 @@ class _HighlightEntryCardState extends State<HighlightEntryCard> {
                           Text(
                             '${item.totalDiaryCount}편의 추억을 돌아봐요',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontSize: 12,
                               color: Colors.white.withValues(alpha: 0.9),
                             ),

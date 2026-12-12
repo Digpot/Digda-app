@@ -100,7 +100,8 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
         await TitleCatalog.ensureLoaded();
         earnedTitles = await Di.titleRepository.list();
         final gstr = Di.activeGroup.groupRoomId;
-        if (gstr != null) equippedTitle = await Di.titleRepository.equipped(gstr);
+        if (gstr != null)
+          equippedTitle = await Di.titleRepository.equipped(gstr);
       } catch (_) {/* 칭호 로드 실패 무시 */}
       if (!mounted) return;
       setState(() {
@@ -244,8 +245,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
         _changed = true;
       });
       try {
-        final shop =
-            await Di.characterRepository.getShop(groupRoomId: groupId);
+        final shop = await Di.characterRepository.getShop(groupRoomId: groupId);
         if (!mounted) return;
         setState(() => _shop = shop);
       } catch (_) {/* 시각 동기화 실패는 무시 — pull-to-refresh 로 복구 가능 */}
@@ -293,8 +293,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
         _changed = true;
       });
       try {
-        final shop =
-            await Di.characterRepository.getShop(groupRoomId: groupId);
+        final shop = await Di.characterRepository.getShop(groupRoomId: groupId);
         if (!mounted) return;
         setState(() => _shop = shop);
       } catch (_) {}
@@ -354,15 +353,16 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
           backgroundColor: AppColors.white,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: AppColors.gray900),
+            icon: const Icon(Icons.arrow_back_ios_new_rounded,
+                size: 20, color: AppColors.gray900),
             onPressed: () => Navigator.of(context).pop(_changed),
           ),
           title: const Text(
             '모찌 상점',
             style: TextStyle(
-              fontFamily: 'Inter',
-              fontWeight: FontWeight.w700,
-              fontSize: 17,
+              fontFamily: 'Pretendard',
+              fontWeight: FontWeight.w800,
+              fontSize: 20,
               color: AppColors.gray900,
             ),
           ),
@@ -410,12 +410,12 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
             labelColor: AppColors.primary,
             unselectedLabelColor: AppColors.gray500,
             labelStyle: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 13,
             ),
             unselectedLabelStyle: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 13,
             ),
@@ -508,7 +508,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
                 '오늘은 여기까지예요',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 18,
                   color: AppColors.gray900,
@@ -519,7 +519,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
                 '광고 보상은 하루 5번까지 받을 수 있어요.\n내일 다시 코인을 모아보세요 🪙',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 13.5,
                   height: 1.5,
@@ -543,7 +543,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
                   child: const Text(
                     '확인',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 16,
                     ),
@@ -614,7 +614,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
                   Text(
                     soldOut ? '오늘 광고 보상을 다 받았어요' : '광고 보고 코인 받기',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 14.5,
                       color: Colors.white,
@@ -624,7 +624,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
                   Text(
                     subtitle,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 11.5,
                       color: Color(0xE6FFFFFF),
@@ -681,7 +681,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
               const Text(
                 '칭호 장착',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.gray900,
@@ -698,7 +698,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     textStyle: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w600,
                       fontSize: 12,
                     ),
@@ -713,7 +713,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
               child: Text(
                 '아직 획득한 칭호가 없어요. 지도 정복·기록으로 모아보세요!',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 12.5,
                   color: AppColors.gray400,
@@ -765,7 +765,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: isEquipped
                                   ? FontWeight.w700
                                   : FontWeight.w500,
@@ -805,7 +805,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
           '카테고리에 아이템이 아직 없어요.',
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w500,
             fontSize: 13,
             color: AppColors.gray500,
@@ -829,16 +829,16 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
             child: Align(
               alignment: Alignment.centerRight,
               child: TextButton.icon(
-                onPressed: _pendingAction == null
-                    ? () => _unequipSlot(type)
-                    : null,
+                onPressed:
+                    _pendingAction == null ? () => _unequipSlot(type) : null,
                 icon: const Icon(Icons.close_rounded, size: 16),
                 label: Text('${type.displayName} 해제'),
                 style: TextButton.styleFrom(
                   foregroundColor: AppColors.gray700,
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   textStyle: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 12,
                   ),
@@ -923,14 +923,14 @@ class _PreviewCard extends StatelessWidget {
             const Positioned(
               top: 22,
               right: 26,
-              child: Icon(Icons.star_rounded,
-                  size: 16, color: Color(0xFFFCD34D)),
+              child:
+                  Icon(Icons.star_rounded, size: 16, color: Color(0xFFFCD34D)),
             ),
             const Positioned(
               bottom: 28,
               left: 30,
-              child: Icon(Icons.auto_awesome,
-                  size: 14, color: Color(0xFFF4B6CD)),
+              child:
+                  Icon(Icons.auto_awesome, size: 14, color: Color(0xFFF4B6CD)),
             ),
             Center(
               child: AnimatedMochiWidget(
@@ -972,7 +972,7 @@ class _CoinHeader extends StatelessWidget {
             child: const Text(
               'C',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 14,
                 color: Colors.white,
@@ -984,7 +984,7 @@ class _CoinHeader extends StatelessWidget {
             child: Text(
               '$coin 코인',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
                 color: AppColors.gray900,
@@ -1020,8 +1020,7 @@ class _ItemTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final pendingBuy = pendingKey == 'buy:${item.itemKey}';
     final pendingEquip = pendingKey == 'equip:${item.itemKey}';
-    final disabledByOther =
-        pendingKey != null && !pendingBuy && !pendingEquip;
+    final disabledByOther = pendingKey != null && !pendingBuy && !pendingEquip;
 
     final Border tileBorder = item.equipped
         ? Border.all(color: AppColors.primary, width: 2)
@@ -1058,7 +1057,7 @@ class _ItemTile extends StatelessWidget {
                             item.displayName,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w700,
                               fontSize: 15,
                               color: AppColors.gray900,
@@ -1077,7 +1076,7 @@ class _ItemTile extends StatelessWidget {
                             child: const Text(
                               '장착 중',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 10,
                                 color: AppColors.white,
@@ -1097,7 +1096,7 @@ class _ItemTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w400,
                           fontSize: 11.5,
                           color: AppColors.gray500,
@@ -1109,7 +1108,7 @@ class _ItemTile extends StatelessWidget {
                       Text(
                         item.isDefault ? '기본 아이템' : '보유 중',
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w600,
                           fontSize: 10.5,
                           color: AppColors.gray400,
@@ -1282,7 +1281,7 @@ class _ActionButton extends StatelessWidget {
                 child: Text(
                   'C',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 10,
                     color: enabled ? Colors.white : AppColors.gray500,
@@ -1293,7 +1292,7 @@ class _ActionButton extends StatelessWidget {
             Text(
               '$cost',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 13.5,
                 color: enabled ? Colors.white : AppColors.gray500,
@@ -1328,7 +1327,7 @@ class _ActionButton extends StatelessWidget {
         child: Text(
           label,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 13,
           ),
@@ -1350,7 +1349,7 @@ class _ActionButton extends StatelessWidget {
       child: Text(
         label,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 13,
           color: AppColors.gray500,
@@ -1379,7 +1378,7 @@ class _ErrorRetry extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -1391,7 +1390,7 @@ class _ErrorRetry extends StatelessWidget {
               child: const Text(
                 '다시 시도',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.primary,

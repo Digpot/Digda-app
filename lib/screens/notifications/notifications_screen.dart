@@ -3,6 +3,7 @@ import '../../core/di.dart';
 import '../../core/network/error_message.dart';
 import '../../features/notification/models/notification_models.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 import '../character/games/omok_game_screen.dart';
 
@@ -92,21 +93,20 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.white,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(
           '모두 읽음 처리',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 18,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: const Text(
           '모든 알림을 읽음 처리하시겠습니까?',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -118,7 +118,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -141,7 +141,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             child: const Text(
               '확인',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -275,53 +275,53 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   /// 일정 댓글/일기 댓글, 자발탈퇴/강퇴)은 같은 계열 내에서만 명도를 달리한다.
   static const _iconSkins = <String, _IconSkin>{
     // 모찌(캐릭터/퀴즈) — 코랄/핑크/골드 계열로 모찌 패밀리 통일
-    'mochi_levelup':
-        _IconSkin(Icons.auto_awesome_rounded, Color(0xFFFFF1F2), Color(0xFFE11D48)),
-    'monthly_highlight':
-        _IconSkin(Icons.auto_stories_rounded, Color(0xFFF3E8FF), Color(0xFF7C3AED)),
-    'diko_unlocked':
-        _IconSkin(Icons.celebration_rounded, Color(0xFFFFE4E6), Color(0xFFBE185D)),
-    'quiz_created':
-        _IconSkin(Icons.psychology_alt_rounded, Color(0xFFFCE7F3), Color(0xFFC2185B)),
-    'quiz_answered':
-        _IconSkin(Icons.emoji_events_rounded, Color(0xFFFFF7E2), Color(0xFFC07F00)),
+    'mochi_levelup': _IconSkin(
+        Icons.auto_awesome_rounded, Color(0xFFFFF1F2), Color(0xFFE11D48)),
+    'monthly_highlight': _IconSkin(
+        Icons.auto_stories_rounded, Color(0xFFF3E8FF), Color(0xFF7C3AED)),
+    'diko_unlocked': _IconSkin(
+        Icons.celebration_rounded, Color(0xFFFFE4E6), Color(0xFFBE185D)),
+    'quiz_created': _IconSkin(
+        Icons.psychology_alt_rounded, Color(0xFFFCE7F3), Color(0xFFC2185B)),
+    'quiz_answered': _IconSkin(
+        Icons.emoji_events_rounded, Color(0xFFFFF7E2), Color(0xFFC07F00)),
     // 일정 — 블루 계열
-    'schedule_created':
-        _IconSkin(Icons.event_available_rounded, Color(0xFFE8F0FE), Color(0xFF1A73E8)),
-    'schedule_updated':
-        _IconSkin(Icons.edit_calendar_rounded, Color(0xFFE0F7FA), Color(0xFF00838F)),
+    'schedule_created': _IconSkin(
+        Icons.event_available_rounded, Color(0xFFE8F0FE), Color(0xFF1A73E8)),
+    'schedule_updated': _IconSkin(
+        Icons.edit_calendar_rounded, Color(0xFFE0F7FA), Color(0xFF00838F)),
     // 일정 리마인더 — 하루 전(티얼: 차분한 예고), 당일(딥 코랄: 가장 강조)
-    'schedule_day_before':
-        _IconSkin(Icons.event_note_rounded, Color(0xFFE0F2F1), Color(0xFF00897B)),
-    'schedule_today':
-        _IconSkin(Icons.notifications_active_rounded, Color(0xFFFFCCBC), Color(0xFFBF360C)),
+    'schedule_day_before': _IconSkin(
+        Icons.event_note_rounded, Color(0xFFE0F2F1), Color(0xFF00897B)),
+    'schedule_today': _IconSkin(Icons.notifications_active_rounded,
+        Color(0xFFFFCCBC), Color(0xFFBF360C)),
     // 일기 — 핑크
-    'diary_written':
-        _IconSkin(Icons.auto_stories_rounded, Color(0xFFFFE3EC), Color(0xFFE91E63)),
+    'diary_written': _IconSkin(
+        Icons.auto_stories_rounded, Color(0xFFFFE3EC), Color(0xFFE91E63)),
     // 댓글 — 보라 계열 (일정 댓글 = 퍼플, 일기 댓글 = 마젠타)
-    'comment_on_schedule':
-        _IconSkin(Icons.mode_comment_rounded, Color(0xFFEDE7F6), Color(0xFF5E35B1)),
+    'comment_on_schedule': _IconSkin(
+        Icons.mode_comment_rounded, Color(0xFFEDE7F6), Color(0xFF5E35B1)),
     'comment_on_diary':
         _IconSkin(Icons.forum_rounded, Color(0xFFFCE4EC), Color(0xFFAD1457)),
     // 멤버 변화 — 초록(가입) / 그레이(자발탈퇴) / 오렌지(강퇴)
-    'member_joined':
-        _IconSkin(Icons.person_add_alt_1_rounded, Color(0xFFE6F4EA), Color(0xFF2E7D32)),
+    'member_joined': _IconSkin(
+        Icons.person_add_alt_1_rounded, Color(0xFFE6F4EA), Color(0xFF2E7D32)),
     'member_left':
         _IconSkin(Icons.logout_rounded, Color(0xFFF1F3F5), Color(0xFF6B7280)),
-    'member_removed':
-        _IconSkin(Icons.person_off_rounded, Color(0xFFFFF3E0), Color(0xFFE65100)),
+    'member_removed': _IconSkin(
+        Icons.person_off_rounded, Color(0xFFFFF3E0), Color(0xFFE65100)),
     // 권한 — 골드
-    'ownership_transferred':
-        _IconSkin(Icons.workspace_premium_rounded, Color(0xFFFFF8E1), Color(0xFFF9A825)),
+    'ownership_transferred': _IconSkin(
+        Icons.workspace_premium_rounded, Color(0xFFFFF8E1), Color(0xFFF9A825)),
     // 그룹 삭제 예약 — 짙은 빨강(경고)
-    'group_delete_scheduled':
-        _IconSkin(Icons.auto_delete_rounded, Color(0xFFFFEBEE), Color(0xFFC62828)),
+    'group_delete_scheduled': _IconSkin(
+        Icons.auto_delete_rounded, Color(0xFFFFEBEE), Color(0xFFC62828)),
     // 공지 — 인디고
     'announcement':
         _IconSkin(Icons.campaign_rounded, Color(0xFFE8EAF6), Color(0xFF3949AB)),
   };
-  static const _defaultSkin =
-      _IconSkin(Icons.notifications_rounded, Color(0xFFF1F3F5), Color(0xFF9CA3AF));
+  static const _defaultSkin = _IconSkin(
+      Icons.notifications_rounded, Color(0xFFF1F3F5), Color(0xFF9CA3AF));
 
   _IconSkin _skinFor(String type) => _iconSkins[type] ?? _defaultSkin;
 
@@ -333,24 +333,22 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 16,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 2),
                   const Text(
                     '알림',
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 18,
+                    style: const TextStyle(
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -361,7 +359,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       child: const Text(
                         '모두 읽음',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w500,
                           fontSize: 14,
                           color: AppColors.primary,
@@ -379,40 +377,40 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             SizedBox(
               width: double.infinity,
               child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.fromLTRB(20, 6, 20, 12),
-              child: Row(
-                children: [
-                  _FilterChipButton(
-                    label: '전체',
-                    selected: _filter == _Filter.all,
-                    badgeCount: _unreadTotal,
-                    onTap: () => setState(() => _filter = _Filter.all),
-                  ),
-                  const SizedBox(width: 8),
-                  _FilterChipButton(
-                    label: '모찌',
-                    selected: _filter == _Filter.mochi,
-                    badgeCount: _countFor(NotificationType.mochiTypes),
-                    onTap: () => setState(() => _filter = _Filter.mochi),
-                  ),
-                  const SizedBox(width: 8),
-                  _FilterChipButton(
-                    label: '일정',
-                    selected: _filter == _Filter.schedule,
-                    badgeCount: _countFor(NotificationType.scheduleTypes),
-                    onTap: () => setState(() => _filter = _Filter.schedule),
-                  ),
-                  const SizedBox(width: 8),
-                  _FilterChipButton(
-                    label: '일기',
-                    selected: _filter == _Filter.diary,
-                    badgeCount: _countFor(NotificationType.diaryTypes),
-                    onTap: () => setState(() => _filter = _Filter.diary),
-                  ),
-                ],
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.fromLTRB(20, 6, 20, 12),
+                child: Row(
+                  children: [
+                    _FilterChipButton(
+                      label: '전체',
+                      selected: _filter == _Filter.all,
+                      badgeCount: _unreadTotal,
+                      onTap: () => setState(() => _filter = _Filter.all),
+                    ),
+                    const SizedBox(width: 8),
+                    _FilterChipButton(
+                      label: '모찌',
+                      selected: _filter == _Filter.mochi,
+                      badgeCount: _countFor(NotificationType.mochiTypes),
+                      onTap: () => setState(() => _filter = _Filter.mochi),
+                    ),
+                    const SizedBox(width: 8),
+                    _FilterChipButton(
+                      label: '일정',
+                      selected: _filter == _Filter.schedule,
+                      badgeCount: _countFor(NotificationType.scheduleTypes),
+                      onTap: () => setState(() => _filter = _Filter.schedule),
+                    ),
+                    const SizedBox(width: 8),
+                    _FilterChipButton(
+                      label: '일기',
+                      selected: _filter == _Filter.diary,
+                      badgeCount: _countFor(NotificationType.diaryTypes),
+                      onTap: () => setState(() => _filter = _Filter.diary),
+                    ),
+                  ],
+                ),
               ),
-            ),
             ),
             Expanded(
               child: _loading
@@ -432,11 +430,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                         switch (_filter) {
                                           _Filter.mochi => '아직 모찌 관련 알림이 없어요',
                                           _Filter.diary => '아직 일기 관련 알림이 없어요',
-                                          _Filter.schedule => '아직 일정 관련 알림이 없어요',
+                                          _Filter.schedule =>
+                                            '아직 일정 관련 알림이 없어요',
                                           _Filter.all => '아직 알림이 없어요',
                                         },
                                         style: const TextStyle(
-                                          fontFamily: 'Inter',
+                                          fontFamily: 'Pretendard',
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
                                           color: AppColors.gray500,
@@ -473,12 +472,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(
-                  20, sectionIndex == 0 ? 4 : 20, 20, 10),
+              padding:
+                  EdgeInsets.fromLTRB(20, sectionIndex == 0 ? 4 : 20, 20, 10),
               child: Text(
                 s.label,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 13,
                   color: AppColors.gray500,
@@ -521,13 +520,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(999),
                   ),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 22, vertical: 11),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 22, vertical: 11),
                 ),
                 child: Text(
                   remaining > 0 ? '더 많이 보기 ($remaining)' : '더 많이 보기',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                   ),
@@ -542,8 +541,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.error_outline,
-              size: 48, color: AppColors.gray400),
+          const Icon(Icons.error_outline, size: 48, color: AppColors.gray400),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -551,7 +549,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               _errorMessage ?? '',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -564,7 +562,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             child: const Text(
               '다시 시도',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -610,9 +608,7 @@ class _NotificationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isRead = notification.isRead;
     // 와이어프레임: 미읽음 = 옅은 라벤더/블루 톤, 읽음 = 옅은 그레이.
-    final bg = isRead
-        ? const Color(0xFFF6F7F9)
-        : const Color(0xFFEEF1FB);
+    final bg = isRead ? const Color(0xFFF6F7F9) : const Color(0xFFEEF1FB);
     final titleColor = isRead ? AppColors.gray500 : AppColors.gray900;
 
     return Material(
@@ -658,7 +654,7 @@ class _NotificationCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 14,
                             height: 1.3,
@@ -671,20 +667,19 @@ class _NotificationCard extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             height: 1.35,
-                            color: isRead
-                                ? AppColors.gray500
-                                : AppColors.gray700,
+                            color:
+                                isRead ? AppColors.gray500 : AppColors.gray700,
                           ),
                         ),
                         const SizedBox(height: 5),
                         Text(
                           timeLabel,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 11,
                             color: AppColors.gray400,
@@ -732,9 +727,7 @@ class _FilterChipButton extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: selected
-                ? AppColors.primary
-                : AppColors.gray50,
+            color: selected ? AppColors.primary : AppColors.gray50,
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
               color: selected ? AppColors.primary : AppColors.gray200,
@@ -746,7 +739,7 @@ class _FilterChipButton extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: selected ? Colors.white : AppColors.gray700,
@@ -755,8 +748,8 @@ class _FilterChipButton extends StatelessWidget {
               if (badgeCount > 0) ...[
                 const SizedBox(width: 6),
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 6, vertical: 1),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                   decoration: BoxDecoration(
                     color: selected
                         ? Colors.white.withValues(alpha: 0.25)
@@ -766,7 +759,7 @@ class _FilterChipButton extends StatelessWidget {
                   child: Text(
                     badgeCount > 99 ? '99+' : '$badgeCount',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 11,
                       color: selected ? Colors.white : AppColors.gray700,

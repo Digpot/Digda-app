@@ -4,7 +4,7 @@ import 'colors.dart';
 class AppTextStyles {
   AppTextStyles._();
 
-  static const String _fontFamily = 'Inter';
+  static const String _fontFamily = 'Pretendard';
 
   // Heading
   static const TextStyle heading1 = TextStyle(

@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../core/di.dart';
@@ -9,7 +10,9 @@ import '../../features/report/models/report_models.dart';
 import '../../features/ledger/models/ledger_models.dart';
 import '../../features/membership/models/membership_models.dart';
 import '../../features/schedule/models/schedule_models.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/ad_banner.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/expense_editor.dart';
@@ -87,7 +90,6 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
     }
   }
 
-
   /// 일정 상세에서 금액을 바로 추가한다. 여기서 저장하면 **그 자리에서 서버에 반영**된다
   /// — 일정 수정 화면처럼 '수정 완료'를 한 번 더 누를 필요가 없다.
   ///
@@ -134,6 +136,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
       return const [];
     }
   }
+
   Future<void> _onEditTap() async {
     setState(() => _showMenu = false);
     await Navigator.of(context)
@@ -147,7 +150,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
     setState(() => _showMenu = false);
     final schedule = _detail?.schedule;
     if (schedule == null) return;
-    final copiedCount = await showScheduleCopySheet(context, schedule: schedule);
+    final copiedCount =
+        await showScheduleCopySheet(context, schedule: schedule);
     if (!mounted || copiedCount == null) return;
     await showInfoDialog(
       context,
@@ -184,21 +188,20 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(
           '일정 삭제',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: const Text(
           '이 일정을 삭제하시겠습니까?',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -210,7 +213,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -238,7 +241,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
             child: const Text(
               '삭제',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -321,9 +324,9 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
   }
 
   Color _parseHex(String hex) {
-    final cleaned = hex.replaceAll('#', '');
+    final cleaned = legacyHex(hex);
     final value = int.tryParse('FF$cleaned', radix: 16);
-    return value != null ? Color(value) : AppColors.primary;
+    return value != null ? Color(value) : AppColors.eventRed;
   }
 
   /// '14:00' → '오후 2시', '14:30' → '오후 2시 30분'.
@@ -397,24 +400,22 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
 
   Widget _buildHeader() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
       child: Row(
         children: [
-          GestureDetector(
+          HeaderIconButton(
+            icon: Icons.arrow_back_ios_new_rounded,
+            tooltip: '뒤로',
             onTap: () => Navigator.of(context).pop(),
-            child: const Icon(
-              Icons.arrow_back_ios,
-              size: 14,
-              color: AppColors.gray900,
-            ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 2),
           const Text(
             '일정 상세',
-            style: TextStyle(
-              fontFamily: 'Inter',
-              fontWeight: FontWeight.w700,
-              fontSize: 20,
+            style: const TextStyle(
+              fontFamily: 'Pretendard',
+              fontWeight: FontWeight.w800,
+              fontSize: 22,
+              letterSpacing: -0.4,
               color: AppColors.gray900,
             ),
           ),
@@ -445,8 +446,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline,
-                size: 48, color: AppColors.gray400),
+            const Icon(Icons.error_outline, size: 48, color: AppColors.gray400),
             const SizedBox(height: 12),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -454,7 +454,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                 _errorMessage!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   color: AppColors.gray700,
@@ -467,7 +467,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               child: const Text(
                 '다시 시도',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
                   color: AppColors.primary,
@@ -515,7 +515,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
             child: Text(
               schedule.title,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 22,
                 color: accent,
@@ -531,7 +531,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                     : ' ~ ${_formatDate(schedule.endDate)}'),
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 18,
               color: AppColors.gray900,
@@ -544,10 +544,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              decoration: BoxDecoration(
-                color: AppColors.gray50,
-                borderRadius: BorderRadius.circular(16),
-              ),
+              decoration: softCard(radius: 20),
               child: Column(
                 children: [
                   _buildInfoRow(
@@ -572,7 +569,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                           const Text(
                             '참가자 없음',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w400,
                               fontSize: 15,
                               color: AppColors.gray500,
@@ -633,7 +630,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                   const Text(
                     '이 일정에 쓴 돈',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 14,
                       color: AppColors.gray700,
@@ -652,7 +649,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                     Text(
                       formatWon(schedule.expenseTotal),
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 18,
                         color: AppColors.ledgerInk,
@@ -669,7 +666,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                         child: Text(
                           '아직 기록된 금액이 없어요',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray500,
@@ -727,7 +724,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                     color: AppColors.gray900,
@@ -739,7 +736,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
                     color: AppColors.gray500,
@@ -752,7 +749,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
           Text(
             formatWon(expense.amount),
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 15,
               color: AppColors.ledgerInk,
@@ -778,7 +775,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               hiddenReasonMessage(schedule.hiddenReason, noun: '일정'),
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
                 color: AppColors.gray700,
@@ -798,7 +795,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
         Text(
           text,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 15,
             color: AppColors.gray800,
@@ -829,7 +826,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               ),
               clipBehavior: Clip.antiAlias,
               child: p.profileImage != null && p.profileImage!.isNotEmpty
-                  ? Image.network(p.profileImage!, fit: BoxFit.cover,
+                  ? Image.network(p.profileImage!,
+                      fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) =>
                           _initialAvatar(p.name, color))
                   : _initialAvatar(p.name, color),
@@ -840,7 +838,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
             Text(
               '+$more',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 12,
                 color: AppColors.gray500,
@@ -867,7 +865,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
       child: Text(
         name.isNotEmpty ? name[0] : '?',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 13,
           color: color,
@@ -908,7 +906,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
             Text(
               '참여자 (${participants.length}명)',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 17,
                 color: AppColors.gray900,
@@ -950,7 +948,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
           Text(
             user.name,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 16,
               color: AppColors.gray900,
@@ -967,7 +965,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               child: const Text(
                 '나',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 11,
                   color: AppColors.primary,
@@ -989,7 +987,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
           Text(
             '댓글 ${detail.comments.length}개',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 15,
               color: AppColors.gray900,
@@ -1003,7 +1001,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                 child: Text(
                   '아직 댓글이 없어요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 13,
                     color: AppColors.gray400,
@@ -1030,9 +1028,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
-          color: AppColors.gray50,
-          borderRadius: BorderRadius.circular(14),
-        ),
+            color: AppColors.gray50, borderRadius: BorderRadius.circular(18)),
         child: Row(
           children: [
             const Icon(Icons.visibility_off_outlined,
@@ -1042,7 +1038,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               child: Text(
                 hiddenReasonMessage(c.hiddenReason, noun: '댓글'),
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13,
                   color: AppColors.gray500,
@@ -1084,7 +1080,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                   Text(
                     c.createdBy.name,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                       color: AppColors.gray900,
@@ -1094,7 +1090,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                   Text(
                     _formatCommentTime(c.createdAt),
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 11,
                       color: AppColors.gray400,
@@ -1106,7 +1102,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               Text(
                 c.text,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
                   color: AppColors.gray800,
@@ -1221,7 +1217,10 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
         ],
       ),
       padding: EdgeInsets.fromLTRB(
-        16, 10, 16, MediaQuery.of(context).padding.bottom + 10,
+        16,
+        10,
+        16,
+        MediaQuery.of(context).padding.bottom + 10,
       ),
       child: Row(
         // 입력창이 줄바꿈으로 늘어나도 전송 버튼은 하단에 붙는다.
@@ -1232,9 +1231,8 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               constraints: const BoxConstraints(minHeight: 40),
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: AppColors.gray50,
-                borderRadius: BorderRadius.circular(20),
-              ),
+                  color: AppColors.gray50,
+                  borderRadius: BorderRadius.circular(22)),
               child: TextField(
                 controller: _commentController,
                 minLines: 1,
@@ -1242,7 +1240,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.newline,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontSize: 14,
                   height: 1.45,
                   color: AppColors.gray900,
@@ -1251,7 +1249,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                   isCollapsed: true,
                   hintText: '댓글을 입력하세요',
                   hintStyle: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontSize: 14,
                     height: 1.45,
                     color: AppColors.gray400,
@@ -1325,7 +1323,7 @@ class _MoreMenuRow extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 15,
                 color: labelColor,
@@ -1358,7 +1356,7 @@ class _ScheduleCommentActionSheet extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 15,
                   color: color ?? AppColors.gray900,
@@ -1409,7 +1407,7 @@ class _AddExpenseHint extends StatelessWidget {
         Text(
           '금액 추가',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 13,
             color: AppColors.primary,

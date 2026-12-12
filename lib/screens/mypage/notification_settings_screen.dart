@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../core/di.dart';
 import '../../core/network/api_exception.dart';
 import '../../features/user/models/user_models.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 
 class NotificationSettingsScreen extends StatefulWidget {
@@ -14,7 +16,8 @@ class NotificationSettingsScreen extends StatefulWidget {
       _NotificationSettingsScreenState();
 }
 
-class _NotificationSettingsScreenState extends State<NotificationSettingsScreen> {
+class _NotificationSettingsScreenState
+    extends State<NotificationSettingsScreen> {
   NotificationSettings? _settings;
   bool _loading = true;
   bool _saving = false;
@@ -93,24 +96,22 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   const Text(
                     '알림 설정',
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                    style: const TextStyle(
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -141,7 +142,8 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(_error!,
-                  style: const TextStyle(color: AppColors.gray700, fontSize: 14)),
+                  style:
+                      const TextStyle(color: AppColors.gray700, fontSize: 14)),
               const SizedBox(height: 12),
               TextButton(onPressed: _load, child: const Text('다시 시도')),
             ],
@@ -171,7 +173,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                     child: Text(
                       '카테고리별 알림',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 13,
                         color: AppColors.gray400,
@@ -181,10 +183,7 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                   const SizedBox(height: 10),
                   Container(
                     margin: const EdgeInsets.symmetric(horizontal: 20),
-                    decoration: BoxDecoration(
-                      color: AppColors.gray50,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                    decoration: softCard(radius: 18),
                     child: Column(
                       children: [
                         _CategoryRow(
@@ -196,7 +195,11 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                           onChanged: (v) =>
                               _update(s.copyWith(scheduleNotification: v)),
                         ),
-                        const Divider(color: AppColors.gray100, height: 1, indent: 16, endIndent: 16),
+                        const Divider(
+                            color: AppColors.gray100,
+                            height: 1,
+                            indent: 16,
+                            endIndent: 16),
                         _CategoryRow(
                           title: '일기 알림',
                           subtitle: '구성원이 새 일기를 작성했을 때',
@@ -206,7 +209,11 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                           onChanged: (v) =>
                               _update(s.copyWith(diaryNotification: v)),
                         ),
-                        const Divider(color: AppColors.gray100, height: 1, indent: 16, endIndent: 16),
+                        const Divider(
+                            color: AppColors.gray100,
+                            height: 1,
+                            indent: 16,
+                            endIndent: 16),
                         _CategoryRow(
                           title: '댓글 알림',
                           subtitle: '내 일기/일정에 새 댓글이 달렸을 때',
@@ -216,7 +223,11 @@ class _NotificationSettingsScreenState extends State<NotificationSettingsScreen>
                           onChanged: (v) =>
                               _update(s.copyWith(commentNotification: v)),
                         ),
-                        const Divider(color: AppColors.gray100, height: 1, indent: 16, endIndent: 16),
+                        const Divider(
+                            color: AppColors.gray100,
+                            height: 1,
+                            indent: 16,
+                            endIndent: 16),
                         _CategoryRow(
                           title: '모찌 알림',
                           subtitle: '모찌 레벨업, 조력자 등장, 퀴즈 등 (게임 제외)',
@@ -283,7 +294,7 @@ class _NotiTipCard extends StatelessWidget {
                 Text(
                   '알림이 안 온다면?',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: AppColors.gray900,
@@ -293,7 +304,7 @@ class _NotiTipCard extends StatelessWidget {
                 Text(
                   '휴대폰 시스템 설정에서 디그팟 알림이 꺼져 있으면 위 설정과 관계없이 알림이 오지 않을 수 있어요.',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12.5,
                     height: 1.5,
@@ -355,7 +366,7 @@ class _NotiFooter extends StatelessWidget {
               allOn ? '탭하면 모든 알림을 꺼요' : '탭하면 모든 알림을 켜요',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 13.5,
                 color: allOn ? AppColors.primary : AppColors.gray500,
@@ -366,7 +377,7 @@ class _NotiFooter extends StatelessWidget {
               '필요한 알림만 켜고 디그팟을 편하게 즐겨요 🐾',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 12,
                 height: 1.4,
@@ -390,10 +401,7 @@ class _GlobalToggle extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: BoxDecoration(
-        color: AppColors.gray50,
-        borderRadius: BorderRadius.circular(12),
-      ),
+      decoration: softCard(radius: 18),
       child: Row(
         children: [
           const Icon(Icons.notifications_outlined,
@@ -406,7 +414,7 @@ class _GlobalToggle extends StatelessWidget {
                 Text(
                   '전체 푸시 알림',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: AppColors.gray900,
@@ -416,7 +424,7 @@ class _GlobalToggle extends StatelessWidget {
                 Text(
                   '꺼두면 모든 카테고리 알림이 발송되지 않아요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
                     color: AppColors.gray500,
@@ -460,7 +468,8 @@ class _CategoryRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
-          Icon(icon, size: 22, color: enabled ? AppColors.gray700 : AppColors.gray300),
+          Icon(icon,
+              size: 22, color: enabled ? AppColors.gray700 : AppColors.gray300),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -469,7 +478,7 @@ class _CategoryRow extends StatelessWidget {
                 Text(
                   title,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: enabled ? AppColors.gray900 : AppColors.gray400,
@@ -479,7 +488,7 @@ class _CategoryRow extends StatelessWidget {
                 Text(
                   subtitle,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
                     color: AppColors.gray500,

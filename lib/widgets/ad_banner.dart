@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
@@ -30,6 +31,7 @@ class _AdBannerState extends State<AdBanner> {
   }
 
   void _load() {
+    if (kIsWeb) return; // 웹(dev 미리보기)에는 광고 SDK 가 없다.
     final ad = BannerAd(
       adUnitId: AdConfig.bannerUnitId,
       size: AdSize.banner,
@@ -58,6 +60,7 @@ class _AdBannerState extends State<AdBanner> {
 
   @override
   Widget build(BuildContext context) {
+    if (kIsWeb) return Padding(padding: widget.padding, child: const _WebAdPlaceholder());
     final ad = _ad;
     if (!_loaded || ad == null) return const SizedBox.shrink();
     return Padding(
@@ -68,6 +71,27 @@ class _AdBannerState extends State<AdBanner> {
           height: ad.size.height.toDouble(),
           child: AdWidget(ad: ad),
         ),
+      ),
+    );
+  }
+}
+
+/// 웹 미리보기에서 배너 자리를 보여 주는 회색 상자(320×50).
+class _WebAdPlaceholder extends StatelessWidget {
+  const _WebAdPlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Container(
+        width: 320,
+        height: 50,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: const Color(0xFFF2F4F6),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: const Text('AD · 배너 광고', style: TextStyle(fontSize: 12, color: Color(0xFF8B95A1))),
       ),
     );
   }

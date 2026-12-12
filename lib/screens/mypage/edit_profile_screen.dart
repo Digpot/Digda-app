@@ -6,6 +6,7 @@ import '../../core/network/api_exception.dart';
 import '../../features/upload/models/upload_models.dart';
 import '../../features/user/models/user_models.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/image_pick_helper.dart';
 
@@ -110,24 +111,22 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           children: [
             // Header
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   const Text(
                     '프로필 편집',
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                    style: const TextStyle(
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -137,7 +136,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     child: Text(
                       _saving ? '저장 중...' : '저장',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: _saving ? AppColors.gray400 : AppColors.primary,
@@ -202,7 +201,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             child: Text(
                               _imageCleared ? '기본 아바타로 초기화 됨' : '사진 변경',
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w400,
                                 fontSize: 13,
                                 color: AppColors.gray500,
@@ -242,7 +241,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                               child: Text(
                                 '칭호 수집가',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 14,
                                   color: AppColors.gray900,
@@ -269,7 +268,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget _buildAvatar(UserProfile? me) {
     if (_profileImage != null) {
       return ClipOval(
-        child: Image.file(_profileImage!, width: 96, height: 96, fit: BoxFit.cover),
+        child: Image.file(_profileImage!,
+            width: 96, height: 96, fit: BoxFit.cover),
       );
     }
     final url = !_imageCleared ? me?.profileImage : null;
@@ -301,7 +301,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     return Text(
       label,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w700,
         fontSize: 14,
         color: AppColors.gray900,
@@ -319,7 +319,7 @@ class _NameInput extends StatelessWidget {
     return TextField(
       controller: controller,
       style: const TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w400,
         fontSize: 15,
         color: AppColors.gray900,
@@ -339,7 +339,8 @@ class _NameInput extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.primary),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
     );
   }
@@ -373,7 +374,7 @@ class _ProviderBadge extends StatelessWidget {
             child: Text(
               provider.substring(0, 1).toUpperCase(),
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
                 color: fg,
@@ -384,7 +385,7 @@ class _ProviderBadge extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 15,
               color: AppColors.gray900,

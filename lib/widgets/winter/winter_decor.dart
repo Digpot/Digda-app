@@ -283,6 +283,8 @@ class _HillsPainter extends CustomPainter {
   bool shouldRepaint(_HillsPainter old) => false;
 }
 
+const bool _showTitleFlake = false;
+
 /// 화면 제목 옆의 작은 눈송이.
 class TitleSnowflake extends StatelessWidget {
   const TitleSnowflake({super.key, this.color = const Color(0xFF8FBBE0)});
@@ -291,7 +293,8 @@ class TitleSnowflake extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!kWinterSeason) return const SizedBox.shrink();
+    // 2.6.0 디자인 정리 — 제목마다 붙던 눈송이는 화면을 산만하게 해서 그리지 않는다.
+    if (!kWinterSeason || !_showTitleFlake) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(left: 6),
       child: Icon(Icons.ac_unit_rounded, size: 15, color: color),
@@ -322,8 +325,14 @@ class WinterSafeArea extends StatelessWidget {
               Expanded(child: child),
             ],
           ),
-          const Positioned.fill(
-              child: SnowFall(count: 24, color: Color(0xFF9CC4E8))),
+          // 눈은 상단 띠에만 옅게 — 목록·카드 위로 날리면 글자가 지저분해 보인다.
+          const Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            height: 150,
+            child: SnowFall(count: 9, color: Color(0xFFBFD8EE)),
+          ),
         ],
       ),
     );
@@ -405,7 +414,7 @@ class ChristmasBadge extends StatelessWidget {
           Text(
             left == 0 ? '메리 크리스마스!' : '크리스마스 D-$left',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 12,
               color: Colors.white,
@@ -438,10 +447,11 @@ class _GroundPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    _tree(canvas, Offset(w * 0.05, h * 0.82), h * 0.82);
-    _tree(canvas, Offset(w * 0.11, h * 0.84), h * 0.54);
-    _tree(canvas, Offset(w * 0.95, h * 0.82), h * 0.70);
-    _snowman(canvas, Offset(w * 0.375, h * 0.76), h * 0.28);
+    // 탭 아이콘(1/8·3/8·5/8·7/8 지점)을 가리지 않게 장식은 양 끝에만 둔다.
+    _tree(canvas, Offset(w * 0.025, h * 0.82), h * 0.78);
+    _tree(canvas, Offset(w * 0.06, h * 0.86), h * 0.5);
+    _tree(canvas, Offset(w * 0.975, h * 0.82), h * 0.66);
+    _snowman(canvas, Offset(w * 0.94, h * 0.8), h * 0.24);
 
     final snow = Path()
       ..moveTo(0, h)
@@ -501,4 +511,25 @@ class _GroundPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_GroundPainter old) => false;
+}
+
+/// 플로팅 + 버튼 같은 둥근 버튼 왼쪽 위에 산타 모자를 얹는다.
+/// [kWinterSeason] 이 false 면 [child] 만 그대로 돌려준다.
+class SantaHatOn extends StatelessWidget {
+  const SantaHatOn({super.key, required this.child, this.hatSize = 30});
+
+  final Widget child;
+  final double hatSize;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!kWinterSeason) return child;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        Positioned(left: -hatSize * 0.2, top: -hatSize * 0.42, child: SantaHat(size: hatSize)),
+      ],
+    );
+  }
 }
