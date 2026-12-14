@@ -188,7 +188,7 @@ class _PreviewScreenState extends State<_PreviewScreen> {
                               color: AppColors.primary.withValues(alpha: 0.12),
                               borderRadius: BorderRadius.circular(999),
                             ),
-                            child: const Text(
+                            child: Text(
                               '이번 달',
                               style: TextStyle(
                                 fontFamily: 'Pretendard',

@@ -219,11 +219,11 @@ class _AddExpenseButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.add_rounded, size: 18, color: AppColors.primary),
+              Icon(Icons.add_rounded, size: 18, color: AppColors.primary),
               const SizedBox(width: 6),
               Text(
                 isFirst ? '이 일정에 쓴 금액 추가' : '금액 더 추가',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 14,
@@ -430,7 +430,7 @@ class _ExpenseEditSheetState extends State<_ExpenseEditSheet> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: AppColors.primary),
+                      borderSide: BorderSide(color: AppColors.primary),
                     ),
                     contentPadding:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

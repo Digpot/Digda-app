@@ -255,7 +255,7 @@ class _MemberTile extends StatelessWidget {
                     color: AppColors.primary.withValues(alpha: 0.10),
                     borderRadius: BorderRadius.circular(999),
                   ),
-                  child: const Text(
+                  child: Text(
                     '방장',
                     style: TextStyle(
                       fontFamily: 'Pretendard',

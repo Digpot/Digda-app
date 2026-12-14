@@ -349,7 +349,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                       color: AppColors.primary.withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(9),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.workspace_premium_rounded,
@@ -404,7 +404,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
 
   Widget _avatarFallback(String initial) {
     if (initial.isEmpty) {
-      return const Icon(
+      return Icon(
         Icons.person,
         size: 36,
         color: AppColors.primary,
@@ -413,7 +413,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
     return Center(
       child: Text(
         initial,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 24,

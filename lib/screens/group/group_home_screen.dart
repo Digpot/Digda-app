@@ -39,7 +39,7 @@ class GroupHomeScreen extends StatefulWidget {
 }
 
 class _GroupHomeScreenState extends State<GroupHomeScreen> {
-  static const _avatarColors = [
+  static List<Color> get _avatarColors => [
     AppColors.primary,
     AppColors.blue,
     AppColors.green,
@@ -402,7 +402,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
                         ? const Icon(Icons.lock_clock_rounded,
                             color: AppColors.gray400, size: 20)
                         : selected
-                            ? const Icon(Icons.check_circle,
+                            ? Icon(Icons.check_circle,
                                 color: AppColors.primary, size: 20)
                             : null,
                     onTap: () {
@@ -516,7 +516,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
                               color: AppColors.primary.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Text(
+                            child: Text(
                               '차단됨',
                               style: TextStyle(
                                 fontFamily: 'Pretendard',
@@ -721,7 +721,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
               onPressed: () => Navigator.of(context)
                   .pushNamed('/manage-diary')
                   .then((_) => _load()),
-              child: const Text(
+              child: Text(
                 '그룹 관리로 이동',
                 style: TextStyle(
                   fontFamily: 'Pretendard',
@@ -760,7 +760,7 @@ class _GroupHomeScreenState extends State<GroupHomeScreen> {
           const SizedBox(height: 12),
           TextButton(
             onPressed: _load,
-            child: const Text(
+            child: Text(
               '다시 시도',
               style: TextStyle(
                 fontFamily: 'Pretendard',

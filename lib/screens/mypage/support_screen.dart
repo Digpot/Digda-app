@@ -368,10 +368,10 @@ class _SupportScreenState extends State<SupportScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.support_agent_rounded,
+              Icon(Icons.support_agent_rounded,
                   size: 16, color: AppColors.primary),
               const SizedBox(width: 6),
-              const Text(
+              Text(
                 '디그팟 답변',
                 style: TextStyle(
                   fontFamily: 'Pretendard',

@@ -416,7 +416,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.error_outline,
+                  Icon(Icons.error_outline,
                       color: AppColors.primary, size: 18),
                   const SizedBox(width: 8),
                   Expanded(
@@ -487,7 +487,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
             Transform.scale(scale: scale.clamp(0.6, 1.4), child: child),
         child: Text(
           '$_countdown',
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'Pretendard',
             fontWeight: FontWeight.w800,
             fontSize: 110,

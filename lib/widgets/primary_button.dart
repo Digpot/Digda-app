@@ -4,7 +4,8 @@ import '../theme/colors.dart';
 class PrimaryButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
-  final Color backgroundColor;
+  final Color? _backgroundColor;
+  Color get backgroundColor => _backgroundColor ?? AppColors.primary;
   final Color textColor;
   final double height;
   final double fontSize;
@@ -13,11 +14,11 @@ class PrimaryButton extends StatelessWidget {
     super.key,
     required this.text,
     this.onPressed,
-    this.backgroundColor = AppColors.primary,
+    Color? backgroundColor,
     this.textColor = AppColors.white,
     this.height = 52,
     this.fontSize = 16,
-  });
+  }) : _backgroundColor = backgroundColor;
 
   @override
   Widget build(BuildContext context) {

@@ -160,7 +160,7 @@ void showErrorDialog(
                 color: AppColors.primaryDark.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.error_outline_rounded,
                 size: 34,
                 color: AppColors.primaryDark,
@@ -346,7 +346,7 @@ Future<void> showInfoDialog(
                 color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.check_rounded,
                 size: 34,
                 color: AppColors.primary,
@@ -435,7 +435,7 @@ Future<void> showErrorPopup(
                 color: AppColors.primary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.error_outline_rounded, size: 32, color: AppColors.primary),
+              child: Icon(Icons.error_outline_rounded, size: 32, color: AppColors.primary),
             ),
             const SizedBox(height: 18),
             Text(

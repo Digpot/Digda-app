@@ -233,7 +233,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: Row(
-                          children: const [
+                          children: [
                             Icon(Icons.workspace_premium_rounded,
                                 size: 20, color: AppColors.primary),
                             SizedBox(width: 10),
@@ -294,7 +294,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           color: AppColors.primary.withValues(alpha: 0.15),
           shape: BoxShape.circle,
         ),
-        child: const Icon(Icons.person, size: 54, color: AppColors.primary),
+        child: Icon(Icons.person, size: 54, color: AppColors.primary),
       );
 
   Widget _buildFieldLabel(String label) {
@@ -337,7 +337,7 @@ class _NameInput extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.primary),
+          borderSide: BorderSide(color: AppColors.primary),
         ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

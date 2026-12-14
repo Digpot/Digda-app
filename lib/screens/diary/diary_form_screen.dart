@@ -42,7 +42,7 @@ class DiaryFormScreen extends StatefulWidget {
 }
 
 class _DiaryFormScreenState extends State<DiaryFormScreen> {
-  static const Color _coral = AppColors.primary;
+  static Color get _coral => AppColors.primary;
   static const Color _coralSoft = Color(0xFFFFEDED);
   static const Color _ink = Color(0xFF191F28);
   static const Color _sub = Color(0xFF4E5968);
@@ -227,7 +227,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
       lastDate: DateTime(now.year, now.month, now.day),
       builder: (context, child) => Theme(
         data: Theme.of(context).copyWith(
-          colorScheme: const ColorScheme.light(
+          colorScheme: ColorScheme.light(
             primary: _coral,
             onPrimary: AppColors.white,
             surface: AppColors.white,
@@ -426,7 +426,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
                       color: AppColors.primary.withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(999),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text('✨', style: TextStyle(fontSize: 13)),
@@ -529,7 +529,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text(
+            child: Text(
               '나가기',
               style: TextStyle(color: _coral, fontWeight: FontWeight.w700),
             ),
@@ -585,7 +585,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
     );
   }
 
-  Widget _buildSkeleton() => const Center(
+  Widget _buildSkeleton() => Center(
         child: CircularProgressIndicator(color: _coral),
       );
 
@@ -639,7 +639,7 @@ class _DiaryFormScreenState extends State<DiaryFormScreen> {
               padding:
                   const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
               child: _saving
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 18,
                       height: 18,
                       child: CircularProgressIndicator(
@@ -1263,7 +1263,7 @@ class _LocationSearchSheet extends StatefulWidget {
 }
 
 class _LocationSearchSheetState extends State<_LocationSearchSheet> {
-  static const Color _coral = AppColors.primary;
+  static Color get _coral => AppColors.primary;
   static const Color _ink = Color(0xFF191F28);
   static const Color _muted = Color(0xFF8B95A1);
   static const Color _line = Color(0xFFF2F4F6);
@@ -1437,7 +1437,7 @@ class _LocationSearchSheetState extends State<_LocationSearchSheet> {
       );
     }
     if (_busy) {
-      return const Center(child: CircularProgressIndicator(color: _coral));
+      return Center(child: CircularProgressIndicator(color: _coral));
     }
     if (_error != null) {
       return _SheetHint(
@@ -1463,7 +1463,7 @@ class _LocationSearchSheetState extends State<_LocationSearchSheet> {
         return ListTile(
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-          leading: const Icon(Icons.place_outlined, color: _coral),
+          leading: Icon(Icons.place_outlined, color: _coral),
           title: Text(
             p.name,
             style: const TextStyle(

@@ -112,7 +112,7 @@ final List<(String, RegExp, Object? Function(RequestOptions))> mockRoutes = [
       }),
   ('GET', RegExp(r'^/users/me/notification-settings$'), (_) => <String, dynamic>{}),
   ('GET', RegExp(r'^/users/me/privacy-settings$'), (_) => <String, dynamic>{}),
-  ('GET', RegExp(r'^/app-config$'), (_) => {'noticeEnabled': true, 'noticeMessage': '🎄 메리 크리스마스! 연말 일정 미리 공유해요'}),
+  ('GET', RegExp(r'^/app-config$'), (_) => {'noticeEnabled': true, 'noticeMessage': '🎄 메리 크리스마스! 연말 일정 미리 공유해요', 'seasonTheme': Uri.base.queryParameters['season'] ?? 'CHRISTMAS'}),
   ('GET', RegExp(r'^/blocks/users$'), (_) => <dynamic>[]),
   ('GET', RegExp(r'^/notifications$'), (_) => {'notifications': _notis(), 'total': 6, 'unreadCount': 2}),
   ('GET', RegExp(r'^/group-rooms/\d+/highlights$'), (_) => {'highlights': <dynamic>[]}),
@@ -189,6 +189,18 @@ final List<(String, RegExp, Object? Function(RequestOptions))> mockRoutes = [
         'year': int.tryParse('${o.queryParameters['year']}') ?? _today.year,
         'month': int.tryParse('${o.queryParameters['month']}') ?? _today.month,
         'totalAmount': 0,
+      }),
+  ('GET', RegExp(r'^/group-rooms/\d+/diaries/d\d+$'), (_) => {
+        'diary': {
+          ..._diaries.first,
+          'content': '오늘 아침에 일어나 보니 창밖이 온통 하얗게 변해 있었다. 다 같이 공원에 나가서 눈사람을 만들고, 돌아오는 길에 붕어빵을 사 먹었다. 손은 꽁꽁 얼었지만 마음은 따뜻했던 하루!',
+          'updatedAt': _iso(_today),
+          'imageUrls': <dynamic>[],
+        },
+        'comments': [
+          {'id': 1, 'text': '눈사람 너무 귀엽다 ☃️', 'createdBy': _mina, 'createdAt': _iso(_today)},
+          {'id': 2, 'text': '붕어빵 나도 먹고 싶어요', 'createdBy': _jun, 'createdAt': _iso(_today)},
+        ],
       }),
   ('GET', RegExp(r'^/group-rooms/\d+/diaries/by-date$'), (_) => {'date': DateTime.now().toUtc().toIso8601String(), 'diaries': _diaries}),
   ('GET', RegExp(r'^/group-rooms/\d+/diaries$'), (_) => {'diaries': _diaries, 'total': _diaries.length}),

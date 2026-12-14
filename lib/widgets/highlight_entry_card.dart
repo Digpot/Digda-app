@@ -64,7 +64,7 @@ class _HighlightEntryCardState extends State<HighlightEntryCard> {
               if (item.coverImageUrl != null)
                 RetryingNetworkImage(url: item.coverImageUrl!)
               else
-                const DecoratedBox(
+                DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
@@ -141,7 +141,7 @@ class _HighlightEntryCardState extends State<HighlightEntryCard> {
                         color: Colors.white,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.arrow_forward_rounded,
+                      child: Icon(Icons.arrow_forward_rounded,
                           size: 18, color: AppColors.primary),
                     ),
                   ],

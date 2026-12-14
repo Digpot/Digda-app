@@ -144,7 +144,7 @@ class _EmptyStateScreenState extends State<EmptyStateScreen>
                     color: AppColors.primary.withValues(alpha: 0.08),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.auto_stories_outlined,
                     size: 52,
                     color: AppColors.primary,
@@ -325,7 +325,7 @@ class _CodeInputBottomSheetState extends State<CodeInputBottomSheet> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text(
+            child: Text(
               '확인',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -423,7 +423,7 @@ class _CodeInputBottomSheetState extends State<CodeInputBottomSheet> {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(
+                      borderSide: BorderSide(
                         color: AppColors.primary,
                         width: 1.5,
                       ),

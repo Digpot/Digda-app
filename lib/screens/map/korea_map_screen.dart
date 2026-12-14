@@ -410,7 +410,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(24, 26, 24, 22),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
@@ -586,7 +586,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                       color: AppColors.primary.withValues(alpha: 0.10),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.lightbulb_outline_rounded,
                       size: 20,
                       color: AppColors.primary,
@@ -606,7 +606,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
 
   Widget _buildBody() {
     if (_loadingMap) {
-      return const Center(
+      return Center(
           child: CircularProgressIndicator(color: AppColors.primary));
     }
     if (_error != null || _data == null) {
@@ -1097,7 +1097,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                         ),
                         if (_loadingCounts) ...[
                           const SizedBox(width: 6),
-                          const SizedBox(
+                          SizedBox(
                             width: 10,
                             height: 10,
                             child: CircularProgressIndicator(
@@ -1138,7 +1138,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
               ),
               Text(
                 '${(frac * 100).round()}%',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
@@ -1155,7 +1155,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
               minHeight: 8,
               backgroundColor: AppColors.gray100,
               valueColor:
-                  const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                  AlwaysStoppedAnimation<Color>(AppColors.primary),
             ),
           ),
         ],
