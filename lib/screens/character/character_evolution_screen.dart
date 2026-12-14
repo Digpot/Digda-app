@@ -331,7 +331,7 @@ class _CharacterEvolutionScreenState extends State<CharacterEvolutionScreen>
                                   const SizedBox(width: 8),
                                   Text(
                                     _rewardText()!,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontFamily: 'Pretendard',
                                       fontWeight: FontWeight.w800,
                                       fontSize: 14,
@@ -366,7 +366,7 @@ class _CharacterEvolutionScreenState extends State<CharacterEvolutionScreen>
                               borderRadius: BorderRadius.circular(16),
                             ),
                           ),
-                          child: const Text(
+                          child: Text(
                             '계속하기',
                             style: TextStyle(
                               fontFamily: 'Pretendard',

@@ -88,7 +88,7 @@ class _PageOne extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [Color(0xFFFF8E8E), AppColors.primary],
           begin: Alignment.topCenter,
@@ -165,7 +165,7 @@ class _PageTwo extends StatelessWidget {
               happiness: 1.0,
             ),
             const Spacer(flex: 1),
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 36),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -315,7 +315,7 @@ class _BottomBar extends StatelessWidget {
               ),
               child: Text(
                 isLast ? '시작하기' : '다음',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 17,

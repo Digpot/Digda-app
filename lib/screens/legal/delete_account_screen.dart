@@ -99,7 +99,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
               // 다이얼로그가 닫힌 직후 본 화면의 컨텍스트로 탈퇴 실행.
               _executeDelete();
             },
-            child: const Text(
+            child: Text(
               '탈퇴하기',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -159,7 +159,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                         color: AppColors.primary.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.warning_amber_rounded,
                         size: 28,
                         color: AppColors.primary,
@@ -242,7 +242,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
+        Padding(
           padding: EdgeInsets.only(top: 2),
           child: Icon(
             Icons.remove_circle_outline,

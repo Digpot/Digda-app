@@ -249,7 +249,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
                       color: AppColors.primary.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(999),
                     ),
-                    child: const Text(
+                    child: Text(
                       '이번 달',
                       style: TextStyle(
                         fontFamily: 'Pretendard',
@@ -298,7 +298,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
             const SizedBox(height: 12),
             TextButton(
               onPressed: () => _load(forceRefresh: true),
-              child: const Text(
+              child: Text(
                 '다시 시도',
                 style: TextStyle(
                   fontFamily: 'Pretendard',
@@ -758,7 +758,7 @@ class _MemberBar extends StatelessWidget {
 
   /// 순위별 색 — 1등이 가장 진하다. 멤버 색(그룹 설정)을 쓰면 탈퇴자 행에 쓸 색이
   /// 없어 회색만 남으므로, 여기서는 순위 팔레트로 통일한다.
-  static const List<Color> _palette = [
+  static List<Color> get _palette => [
     AppColors.primary,
     AppColors.ledgerTransport,
     AppColors.ledgerLodging,
@@ -1109,7 +1109,7 @@ class _EmptyLedger extends StatelessWidget {
               color: AppColors.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.account_balance_wallet_outlined,
+            child: Icon(Icons.account_balance_wallet_outlined,
                 size: 30, color: AppColors.primary),
           ),
           const SizedBox(height: 16),

@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../app_router.dart';
+import '../theme/season.dart';
 import '../core/config/env.dart';
 import '../core/di.dart';
 import '../theme/app_theme.dart';
@@ -40,6 +41,9 @@ Future<void> main() async {
       await s.write(key: 'digda.dikoIntroSeen.', value: 'true');
     } catch (_) {}
   }
+  // 시즌: ?season=NONE|CHRISTMAS (기본 CHRISTMAS). 서버 값처럼 넣고 바로 고정한다.
+  SeasonController.onServerValue(Uri.base.queryParameters['season'] ?? 'CHRISTMAS');
+  SeasonController.freeze();
   final route = Uri.base.queryParameters['route'] ?? '/group-home';
   runApp(_PreviewApp(route: route));
 }

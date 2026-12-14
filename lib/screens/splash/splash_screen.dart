@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/di.dart';
 import '../../theme/colors.dart';
+import '../../theme/season.dart';
 import '../../widgets/winter/winter_decor.dart';
 import '../../theme/text_styles.dart';
 
@@ -17,11 +18,30 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    SeasonController.notifier.addListener(_onSeason);
     _decideRoute();
+  }
+
+  void _onSeason() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    SeasonController.notifier.removeListener(_onSeason);
+    super.dispose();
   }
 
   Future<void> _decideRoute() async {
     final minDelay = Future.delayed(const Duration(milliseconds: 1200));
+    // 시즌 디자인(어드민 설정)을 스플래시 동안 받아 와 첫 화면부터 적용한다.
+    // 느리거나 실패하면 지난번 저장값 그대로 진행.
+    final config = Di.appConfigRepository
+        .get(forceRefresh: true)
+        .timeout(const Duration(milliseconds: 2500))
+        .then<void>((_) {}, onError: (Object e) {
+      debugPrint('[splash] app-config 실패(무시): $e');
+    });
     String nextRoute = '/login';
 
     if (Di.authSession.isAuthenticated) {
@@ -46,6 +66,8 @@ class _SplashScreenState extends State<SplashScreen> {
     }
 
     await minDelay;
+    await config;
+    SeasonController.freeze();
     if (!mounted) return;
     // pushNamedAndRemoveUntil 로 splash/login 을 백스택에서 제거 → 앱 사용 중 뒤로가기로
     // 로그인 화면이 다시 노출되는 문제를 차단.
@@ -109,7 +131,7 @@ class _SplashScreenState extends State<SplashScreen> {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
+                    Text(
                       'DIGITAL  GROUP  POCKET',
                       style: TextStyle(
                         fontFamily: 'Pretendard',

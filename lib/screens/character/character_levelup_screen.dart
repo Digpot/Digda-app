@@ -135,7 +135,7 @@ class _CharacterLevelUpScreenState extends State<CharacterLevelUpScreen>
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
@@ -223,7 +223,7 @@ class _CharacterLevelUpScreenState extends State<CharacterLevelUpScreen>
                               borderRadius: BorderRadius.circular(16),
                             ),
                           ),
-                          child: const Text(
+                          child: Text(
                             '계속하기',
                             style: TextStyle(
                               fontFamily: 'Pretendard',
@@ -296,7 +296,7 @@ class _CharacterLevelUpScreenState extends State<CharacterLevelUpScreen>
           ),
           child: Text(
             'Lv. ${widget.character.level}',
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 32,

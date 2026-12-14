@@ -369,7 +369,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
                           ],
                         ),
                       if (!_allDay && !_timeOrderValid)
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.only(top: 8, left: 4),
                           child: Align(
                             alignment: Alignment.centerLeft,
@@ -566,7 +566,7 @@ class _AddScheduleScreenState extends State<AddScheduleScreen> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.primary),
+          borderSide: BorderSide(color: AppColors.primary),
         ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -1170,7 +1170,7 @@ class _SingleDatePickerSheetState extends State<_SingleDatePickerSheet> {
               Container(
                 width: 36,
                 height: 36,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.primary,
                   shape: BoxShape.circle,
                 ),

@@ -76,7 +76,7 @@ class UpdateGate {
         child: AlertDialog(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: const Row(
+          title: Row(
             children: [
               Icon(Icons.system_update_alt_rounded,
                   color: AppColors.primary, size: 22),

@@ -138,7 +138,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 showErrorDialog(context, errorMessageOf(e));
               }
             },
-            child: const Text(
+            child: Text(
               '확인',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -356,7 +356,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   if (_items.any((n) => !n.isRead))
                     GestureDetector(
                       onTap: _markAllRead,
-                      child: const Text(
+                      child: Text(
                         '모두 읽음',
                         style: TextStyle(
                           fontFamily: 'Pretendard',
@@ -559,7 +559,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           const SizedBox(height: 12),
           TextButton(
             onPressed: _load,
-            child: const Text(
+            child: Text(
               '다시 시도',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -783,7 +783,7 @@ class _UnreadDot extends StatelessWidget {
     return Container(
       width: 8,
       height: 8,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.primary,
         shape: BoxShape.circle,
       ),

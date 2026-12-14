@@ -178,7 +178,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
           child: _failed
               ? _buildFailed()
               : !value.isInitialized
-                  ? const Center(
+                  ? Center(
                       child:
                           CircularProgressIndicator(color: AppColors.primary))
                   : Column(

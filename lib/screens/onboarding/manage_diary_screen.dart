@@ -236,7 +236,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               children: [
                 Icon(Icons.restore_rounded, size: 20, color: AppColors.primary),
                 SizedBox(width: 8),
@@ -422,7 +422,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
                   ),
                 ),
                 if (m.isOwner)
-                  const Text(
+                  Text(
                     '방장',
                     style: TextStyle(
                       fontFamily: 'Pretendard',
@@ -446,7 +446,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
                   border: Border.all(color: AppColors.gray200),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Text(
+                child: Text(
                   '삭제',
                   style: TextStyle(
                     fontFamily: 'Pretendard',
@@ -507,7 +507,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             color: AppColors.primary.withValues(alpha: 0.3),
           ),
         ),
-        child: const Row(
+        child: Row(
           children: [
             Icon(Icons.delete_outline_rounded,
                 size: 20, color: AppColors.primary),
@@ -550,7 +550,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
           const SizedBox(height: 12),
           TextButton(
             onPressed: _load,
-            child: const Text(
+            child: Text(
               '다시 시도',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -607,7 +607,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
               Navigator.of(ctx).pop();
               _leaveGroup();
             },
-            child: const Text(
+            child: Text(
               '나가기',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -666,7 +666,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
               Navigator.of(ctx).pop();
               _showMemberRemoveFinalConfirm(m);
             },
-            child: const Text(
+            child: Text(
               '삭제',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -725,7 +725,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
               Navigator.of(ctx).pop();
               _removeMember(m);
             },
-            child: const Text(
+            child: Text(
               '내보내기',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -784,7 +784,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
               Navigator.of(ctx).pop();
               _showDeleteRoomFinalConfirm();
             },
-            child: const Text(
+            child: Text(
               '삭제',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -843,7 +843,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
               Navigator.of(ctx).pop();
               _softDelete();
             },
-            child: const Text(
+            child: Text(
               '삭제하기',
               style: TextStyle(
                 fontFamily: 'Pretendard',

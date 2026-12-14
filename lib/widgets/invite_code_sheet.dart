@@ -81,7 +81,7 @@ class _InviteCodeSheetState extends State<InviteCodeSheet> {
             child: Center(
               child: Text(
                 widget.code,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 36,

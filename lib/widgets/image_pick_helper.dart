@@ -105,7 +105,7 @@ Future<void> _showAlert(
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(),
-          child: const Text(
+          child: Text(
             '확인',
             style: TextStyle(
               fontFamily: 'Pretendard',

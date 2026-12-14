@@ -111,7 +111,7 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogCtx).pop(true),
-            child: const Text(
+            child: Text(
               '지정하기',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -231,7 +231,7 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
 
   Widget _buildBody() {
     if (_loading) {
-      return const Center(
+      return Center(
         child: CircularProgressIndicator(color: AppColors.primary),
       );
     }
@@ -257,7 +257,7 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
               const SizedBox(height: 16),
               TextButton(
                 onPressed: _load,
-                child: const Text(
+                child: Text(
                   '다시 시도',
                   style: TextStyle(
                     fontFamily: 'Pretendard',
@@ -411,7 +411,7 @@ class _DayDiaryCard extends StatelessWidget {
                                     AppColors.primary.withValues(alpha: 0.10),
                                 borderRadius: BorderRadius.circular(999),
                               ),
-                              child: const Text(
+                              child: Text(
                                 '대표',
                                 style: TextStyle(
                                   fontFamily: 'Pretendard',
@@ -498,7 +498,7 @@ class _DayDiaryCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 // 우상단 체크 — 대표는 채워진 ✔, 아니면 탭해서 대표로 지정.
                 if (isRepresentative)
-                  const Icon(Icons.check_circle_rounded,
+                  Icon(Icons.check_circle_rounded,
                       size: 24, color: AppColors.primary)
                 else if (onSetRepresentative != null)
                   GestureDetector(

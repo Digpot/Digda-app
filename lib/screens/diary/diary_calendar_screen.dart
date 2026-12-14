@@ -43,7 +43,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
   int _thumbVersion = 0;
 
   static const _amber = Color(0xFFFBBF24);
-  static const _accentPalette = [
+  static List<Color> get _accentPalette => [
     AppColors.primary,
     AppColors.blue,
     AppColors.green,
@@ -488,7 +488,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
           border: Border.all(color: AppColors.primary, width: 1.5),
           color: AppColors.primary.withValues(alpha: 0.04),
         ),
-        child: const Center(
+        child: Center(
           child: Icon(Icons.add, size: 18, color: AppColors.primary),
         ),
       );
@@ -751,7 +751,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                 if (mounted) _loadMonth();
               });
             },
-            child: const Text(
+            child: Text(
               '작성하기',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -878,7 +878,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                   color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(Icons.map_outlined,
+                child: Icon(Icons.map_outlined,
                     color: AppColors.primary, size: 22),
               ),
               const SizedBox(width: 14),
@@ -940,7 +940,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                   color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(Icons.video_library_outlined,
+                child: Icon(Icons.video_library_outlined,
                     color: AppColors.primary, size: 22),
               ),
               const SizedBox(width: 14),
@@ -1251,7 +1251,7 @@ class _DiaryCalendarScreenState extends State<DiaryCalendarScreen> {
                         },
                         calendarFormat: CalendarFormat.month,
                         headerVisible: false,
-                        calendarStyle: const CalendarStyle(
+                        calendarStyle: CalendarStyle(
                           selectedDecoration: BoxDecoration(
                             color: AppColors.primary,
                             shape: BoxShape.circle,
