@@ -84,7 +84,7 @@ class UpdateGate {
               Text(
                 '업데이트가 필요해요',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 17,
                   color: AppColors.gray900,
@@ -95,7 +95,7 @@ class UpdateGate {
           content: Text(
             '새로운 디그팟(v$minVersion 이상)으로 업데이트해야 계속 사용할 수 있어요.\n스토어에서 최신 버전을 받아주세요!',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 14,
               height: 1.5,
@@ -118,7 +118,7 @@ class UpdateGate {
                 child: const Text(
                   '지금 업데이트',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: AppColors.white,

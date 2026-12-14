@@ -23,6 +23,9 @@ class ApiClient {
   }
 
   final Dio _dio;
+
+  /// dev 미리보기에서 가짜 응답 인터셉터를 끼우기 위한 통로. 앱 코드에서는 쓰지 않는다.
+  Interceptors get debugInterceptors => _dio.interceptors;
   final TokenStorage _tokenStorage;
 
   /// 리프레시 토큰 만료 시 호출되는 콜백. [AuthSession.forceSignOut] 을 주입.

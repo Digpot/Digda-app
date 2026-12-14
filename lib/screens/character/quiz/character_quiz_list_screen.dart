@@ -1,8 +1,10 @@
+import 'package:digda/widgets/winter/winter_decor.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/di.dart';
 import '../../../core/network/error_message.dart';
 import '../../../features/character/models/character_models.dart';
+import '../../../theme/card_style.dart';
 import '../../../theme/colors.dart';
 import '../../../widgets/app_dialog.dart';
 import 'character_quiz_create_screen.dart';
@@ -167,8 +169,8 @@ class _CharacterQuizListScreenState extends State<CharacterQuizListScreen> {
       // 캐릭터 상태는 best-effort — 실패해도 목록은 보여준다 (dikoUnlocked=false 보수).
       bool dikoUnlocked = false;
       try {
-        final state = await Di.characterRepository
-            .getMyState(groupRoomId: groupRoomId);
+        final state =
+            await Di.characterRepository.getMyState(groupRoomId: groupRoomId);
         dikoUnlocked = state.dikoUnlocked;
       } catch (_) {}
       if (!mounted) return;
@@ -241,22 +243,24 @@ class _CharacterQuizListScreenState extends State<CharacterQuizListScreen> {
         backgroundColor: AppColors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.gray900),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              size: 20, color: AppColors.gray900),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text(
           '퀴즈 목록',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         centerTitle: false,
         titleSpacing: 0,
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: SantaHatOn(
+          child: FloatingActionButton.extended(
         onPressed: _openCreate,
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
@@ -265,12 +269,12 @@ class _CharacterQuizListScreenState extends State<CharacterQuizListScreen> {
         label: const Text(
           '퀴즈 만들기',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 14,
           ),
         ),
-      ),
+      )),
       body: _buildBody(),
     );
   }
@@ -453,7 +457,7 @@ class _ListToolbar extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 12,
                 color: AppColors.gray500,
@@ -464,10 +468,8 @@ class _ListToolbar extends StatelessWidget {
           Container(
             height: 32,
             decoration: BoxDecoration(
-              color: AppColors.gray50,
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: AppColors.gray100),
-            ),
+                color: AppColors.gray50,
+                borderRadius: BorderRadius.circular(999)),
             clipBehavior: Clip.antiAlias,
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -531,7 +533,7 @@ class _ToolbarSegment extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 11.5,
                     color: color,
@@ -564,9 +566,8 @@ class _SectionToggle extends StatelessWidget {
     // 오늘 섹션은 기본으로 펼쳐지는 자리라 코랄 액센트로 눈에 띄게 둔다.
     final isToday = label == '오늘';
     final labelColor = isToday ? AppColors.primary : AppColors.gray900;
-    final badgeBg = isToday
-        ? AppColors.primary.withValues(alpha: 0.10)
-        : AppColors.gray100;
+    final badgeBg =
+        isToday ? AppColors.primary.withValues(alpha: 0.10) : AppColors.gray100;
     final badgeFg = isToday ? AppColors.primary : AppColors.gray500;
     return Padding(
       padding: const EdgeInsets.only(top: 12, bottom: 4),
@@ -591,7 +592,7 @@ class _SectionToggle extends StatelessWidget {
                 Text(
                   label,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: labelColor,
@@ -608,7 +609,7 @@ class _SectionToggle extends StatelessWidget {
                   child: Text(
                     '$count',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 11,
                       color: badgeFg,
@@ -643,15 +644,13 @@ class _SearchField extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(24, 6, 24, 4),
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.gray50,
-          borderRadius: BorderRadius.circular(12),
-        ),
+            color: AppColors.gray50, borderRadius: BorderRadius.circular(18)),
         child: TextField(
           controller: controller,
           onChanged: onChanged,
           textInputAction: TextInputAction.search,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontSize: 14,
             color: AppColors.gray900,
           ),
@@ -659,7 +658,7 @@ class _SearchField extends StatelessWidget {
             isDense: true,
             hintText: '질문·선택지·출제자 검색',
             hintStyle: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontSize: 14,
               color: AppColors.gray400,
             ),
@@ -701,7 +700,7 @@ class _NoSearchResult extends StatelessWidget {
               '\'$query\' 검색 결과가 없어요',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -784,7 +783,7 @@ class _QuizCard extends StatelessWidget {
                 Text(
                   quiz.question,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                     height: 1.4,
@@ -816,7 +815,7 @@ class _QuizCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w500,
                           fontSize: 12,
                           color: AppColors.gray500,
@@ -827,8 +826,7 @@ class _QuizCard extends StatelessWidget {
                     // 풀린 퀴즈만 '다시 풀기'(연습). 미풀이 퀴즈는 '퀴즈 풀기'로
                     // 도전해야 하므로 도전 대기 칩을 보여준다(한 문제당 한 명 규칙).
                     Builder(builder: (context) {
-                      final solved =
-                          quiz.attempts.isNotEmpty || quiz.attempted;
+                      final solved = quiz.attempts.isNotEmpty || quiz.attempted;
                       final Color chipColor =
                           solved ? AppColors.primary : AppColors.gray500;
                       return Container(
@@ -852,7 +850,7 @@ class _QuizCard extends StatelessWidget {
                             Text(
                               solved ? '다시 풀기' : '도전 대기',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 12,
                                 color: chipColor,
@@ -886,16 +884,13 @@ class _OptionGrid extends StatelessWidget {
       if (i >= options.length) return const SizedBox.shrink();
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
-        decoration: BoxDecoration(
-          color: AppColors.gray50,
-          borderRadius: BorderRadius.circular(10),
-        ),
+        decoration: softCard(radius: 16),
         child: Row(
           children: [
             Text(
               '${i + 1}',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 12,
                 color: AppColors.gray400,
@@ -908,7 +903,7 @@ class _OptionGrid extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 12,
                   color: AppColors.gray700,
@@ -956,13 +951,12 @@ class _ImageBadge extends StatelessWidget {
       child: const Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.image_outlined,
-              size: 11, color: Color(0xFFA78BFA)),
+          Icon(Icons.image_outlined, size: 11, color: Color(0xFFA78BFA)),
           SizedBox(width: 3),
           Text(
             '사진',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 11,
               color: Color(0xFFA78BFA),
@@ -995,7 +989,7 @@ class _SolverList extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 12,
                 color: AppColors.gray600,
@@ -1018,7 +1012,7 @@ class _SolverList extends StatelessWidget {
             Text(
               '${attempts.length}명이 풀었어요',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 11,
                 color: AppColors.gray500,
@@ -1060,9 +1054,7 @@ class _SolverChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            attempt.correct
-                ? Icons.check_circle_rounded
-                : Icons.cancel_rounded,
+            attempt.correct ? Icons.check_circle_rounded : Icons.cancel_rounded,
             size: 12,
             color: color,
           ),
@@ -1075,7 +1067,7 @@ class _SolverChip extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 11,
                   color: AppColors.gray700,
@@ -1086,7 +1078,7 @@ class _SolverChip extends StatelessWidget {
             Text(
               attempt.correct ? '정답' : '오답',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 11,
                 color: color,
@@ -1124,7 +1116,7 @@ class _AttemptBadge extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 11,
               color: color,
@@ -1151,7 +1143,7 @@ class _CategoryChip extends StatelessWidget {
       child: Text(
         label,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 11,
           color: AppColors.primary,
@@ -1177,7 +1169,7 @@ class _ExpChip extends StatelessWidget {
       child: Text(
         'EXP x$multiplier',
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 11,
           color: AppColors.gray900,
@@ -1204,7 +1196,7 @@ class _EmptyState extends StatelessWidget {
               '아직 퀴즈가 없어요.\n+ 버튼으로 첫 퀴즈를 만들어 보세요!',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 height: 1.6,
@@ -1237,7 +1229,7 @@ class _ErrorRetry extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -1249,7 +1241,7 @@ class _ErrorRetry extends StatelessWidget {
               child: const Text(
                 '다시 시도',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.primary,

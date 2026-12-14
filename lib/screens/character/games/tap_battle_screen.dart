@@ -287,7 +287,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
         content: Text(
           message,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w600,
             fontSize: 15,
             color: AppColors.gray900,
@@ -350,7 +350,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
             _errorMessage ?? '대결을 찾을 수 없어요.',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               color: AppColors.gray700,
@@ -379,7 +379,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
             Text(
               '${game.inviterName}님의 탭배틀 초대',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 19,
                 color: AppColors.gray900,
@@ -390,7 +390,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
               '수락하면 3초 카운트다운 후 바로 시작!\n15초 동안 더 많이 탭하면 승리해요.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -448,7 +448,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
               '${game.inviteeName}님의 수락을 기다리는 중...',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
                 color: AppColors.gray900,
@@ -459,7 +459,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
               '상대에게 초대 알림을 보냈어요.\n10분 안에 수락하지 않으면 초대가 만료돼요.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13,
                 height: 1.5,
@@ -478,7 +478,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
               child: const Text(
                 '초대 취소',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.gray600,
@@ -526,7 +526,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
                           ? '$countdown'
                           : '$_battleRemain초',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: countdown > 0 ? 30 : 18,
                     color: countdown > 0
@@ -609,7 +609,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
                                 : '👆',
                         style: TextStyle(
                           fontSize: countdown > 0 ? 26 : 54,
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w800,
                           color: Colors.white,
                         ),
@@ -622,7 +622,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
                                 ? '곧 시작해요!'
                                 : '미친 듯이 탭!!',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w800,
                           fontSize: 17,
                           color: _inBattle && !finished
@@ -656,7 +656,7 @@ class _TapBattleScreenState extends State<TapBattleScreen> {
                 child: const Text(
                   '나가기',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                   ),
@@ -697,7 +697,7 @@ class _ScoreCard extends StatelessWidget {
             name,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 12.5,
               color: accent,
@@ -707,7 +707,7 @@ class _ScoreCard extends StatelessWidget {
           Text(
             '$taps',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 30,
               color: accent,
@@ -746,7 +746,7 @@ class _ResultDialog extends StatelessWidget {
             Text(
               title,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 20,
                 color: AppColors.gray900,
@@ -757,7 +757,7 @@ class _ResultDialog extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -781,7 +781,7 @@ class _ResultDialog extends StatelessWidget {
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/di.dart';
 import '../../core/network/api_exception.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/primary_button.dart';
 
@@ -63,16 +64,16 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
         title: const Text(
           '정말 탈퇴하시겠습니까?',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 18,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: const Text(
           '탈퇴 후 모든 데이터가 영구적으로 삭제되며\n복구할 수 없습니다.',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             height: 1.5,
@@ -85,7 +86,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -101,7 +102,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
             child: const Text(
               '탈퇴하기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -122,24 +123,22 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
           children: [
             // Header
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   const Text(
                     '회원 탈퇴',
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                    style: const TextStyle(
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -170,7 +169,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                     const Text(
                       '탈퇴 전 꼭 확인해주세요',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 22,
                         color: AppColors.gray900,
@@ -194,7 +193,8 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                       child: Row(
                         children: [
                           GestureDetector(
-                            onTap: () => setState(() => _confirmed = !_confirmed),
+                            onTap: () =>
+                                setState(() => _confirmed = !_confirmed),
                             child: Icon(
                               _confirmed
                                   ? Icons.check_box
@@ -210,7 +210,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                             child: Text(
                               '위 내용을 모두 확인했으며, 회원 탈퇴에 동의합니다.',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w500,
                                 fontSize: 14,
                                 color: AppColors.gray700,
@@ -255,7 +255,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
           child: Text(
             text,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 15,
               height: 1.5,

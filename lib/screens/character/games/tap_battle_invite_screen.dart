@@ -125,7 +125,7 @@ class _TapBattleInviteScreenState extends State<TapBattleInviteScreen> {
                 _errorMessage!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   color: AppColors.gray700,
@@ -146,7 +146,7 @@ class _TapBattleInviteScreenState extends State<TapBattleInviteScreen> {
             '아직 함께할 그룹원이 없어요.\n그룹에 멤버를 초대한 뒤 대결해 보세요!',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               height: 1.5,
@@ -167,7 +167,7 @@ class _TapBattleInviteScreenState extends State<TapBattleInviteScreen> {
             child: Text(
               '대결할 그룹원을 골라주세요',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13,
                 color: AppColors.gray500,
@@ -226,7 +226,7 @@ class _MemberTile extends StatelessWidget {
                 child: Text(
                   member.name.isEmpty ? '?' : member.name.characters.first,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
                     color: _accent,
@@ -239,7 +239,7 @@ class _MemberTile extends StatelessWidget {
                   member.name,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: AppColors.gray900,

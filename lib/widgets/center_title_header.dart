@@ -35,7 +35,7 @@ class CenterTitleHeader extends StatelessWidget {
                   Text(
                     title,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 17,
                       height: 1.21,
@@ -52,13 +52,13 @@ class CenterTitleHeader extends StatelessWidget {
               child: GestureDetector(
                 onTap: onBack ?? () => Navigator.of(context).pop(),
                 child: const SizedBox(
-                  width: 32,
-                  height: 36,
+                  width: 40,
+                  height: 40,
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
+                      Icons.arrow_back_ios_new_rounded,
+                      size: 18,
                       color: AppColors.gray900,
                     ),
                   ),

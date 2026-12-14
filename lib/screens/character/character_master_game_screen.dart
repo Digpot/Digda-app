@@ -353,7 +353,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
               child: Text(
                 _isEvolutionExam ? '마스터 진화 시험' : '마스터 챔피언 챌린지',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 16,
                   color: AppColors.gray900,
@@ -379,7 +379,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
           Text(
             _isEvolutionExam ? '마스터 진화 시험' : '챔피언 챌린지',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 24,
               color: AppColors.gray900,
@@ -392,7 +392,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
                 : '30초 동안 3×3 칸에서 튀어나오는\n모찌를 빠르게 두드려요.\n회색 가짜 모찌는 두드리면 -1점!',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               height: 1.55,
@@ -423,7 +423,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
                     child: Text(
                       _startError!,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
                         color: Color(0xFFA23838),
@@ -464,7 +464,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
                           ? '도전 시작! (-${CharacterMasterGameScreen.entryFee} 코인)'
                           : '코인 부족',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 16,
                       ),
@@ -488,7 +488,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
         child: Text(
           '$_countdown',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w800,
             fontSize: 110,
             color: AppColors.primary,
@@ -605,7 +605,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
               _error ?? '보상을 받지 못했어요.',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -634,7 +634,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
           Text(
             '${reward.score}점',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 60,
               color: AppColors.gray900,
@@ -645,7 +645,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
           const Text(
             '오늘의 챔피언 기록',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 12,
               color: AppColors.gray500,
@@ -667,7 +667,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
                 Text(
                   '+${reward.coinReward} 코인',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 22,
                     color: AppColors.gray900,
@@ -680,7 +680,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
           Text(
             '잔액: ${reward.character.coin} 코인',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 12,
               color: AppColors.gray500,
@@ -703,7 +703,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
                   child: const Text(
                     '나가기',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 14,
                     ),
@@ -726,7 +726,7 @@ class _CharacterMasterGameScreenState extends State<CharacterMasterGameScreen> {
                   child: const Text(
                     '한 번 더!',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 14,
                     ),
@@ -774,7 +774,7 @@ class _MetricCard extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 11,
               color: accent,
@@ -784,7 +784,7 @@ class _MetricCard extends StatelessWidget {
           Text(
             value,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 24,
               color: AppColors.gray900,
@@ -834,7 +834,7 @@ class _CoinStatusCard extends StatelessWidget {
             child: const Text(
               'C',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 15,
                 color: Colors.white,
@@ -849,7 +849,7 @@ class _CoinStatusCard extends StatelessWidget {
                 Text(
                   '내 잔액: $balance 코인',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 15,
                     color: AppColors.gray900,
@@ -861,7 +861,7 @@ class _CoinStatusCard extends StatelessWidget {
                       ? '입장료: $entryFee 코인'
                       : '입장료 $entryFee 코인이 부족해요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 12,
                     color: canAfford
@@ -919,7 +919,7 @@ class _RewardTable extends StatelessWidget {
                   child: Text(
                     _rows[i].$1,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 11,
                       color: _rows[i].$4,
@@ -931,7 +931,7 @@ class _RewardTable extends StatelessWidget {
                   child: Text(
                     _rows[i].$2,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 12,
                       color: AppColors.gray700,
@@ -941,7 +941,7 @@ class _RewardTable extends StatelessWidget {
                 Text(
                   _rows[i].$3,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
                     color: AppColors.gray900,
@@ -991,7 +991,7 @@ class _TierBadge extends StatelessWidget {
           Text(
             tier,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 20,
               color: Colors.white,

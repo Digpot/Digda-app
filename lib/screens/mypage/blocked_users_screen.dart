@@ -102,7 +102,7 @@ class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
                   const Text(
                     '차단 사용자 관리',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       color: AppColors.gray900,
@@ -131,7 +131,7 @@ class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
                 _error!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontSize: 14,
                   color: AppColors.gray700,
                 ),
@@ -155,7 +155,7 @@ class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
               Text(
                 '차단한 사용자가 없어요',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 15,
                   color: AppColors.gray500,
@@ -199,7 +199,7 @@ class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
             child: Text(
               user.name,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 15,
                 color: AppColors.gray900,
@@ -223,7 +223,7 @@ class _BlockedUsersScreenState extends State<BlockedUsersScreen> {
                 : const Text(
                     '차단 해제',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                       color: AppColors.gray700,

@@ -68,15 +68,16 @@ class _CharacterStageTreeScreenState extends State<CharacterStageTreeScreen> {
         backgroundColor: AppColors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.gray900),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              size: 20, color: AppColors.gray900),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text(
           '진화 트리',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
@@ -113,8 +114,8 @@ class _CharacterStageTreeScreenState extends State<CharacterStageTreeScreen> {
               decoration: BoxDecoration(
                 color: AppColors.primary.withValues(alpha: 0.06),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(
-                    color: AppColors.primary.withValues(alpha: 0.2)),
+                border:
+                    Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
               ),
               child: Row(
                 children: [
@@ -125,7 +126,7 @@ class _CharacterStageTreeScreenState extends State<CharacterStageTreeScreen> {
                     child: Text(
                       '다음 진화까지 $needed 레벨 남았어요',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
                         color: AppColors.primary,
@@ -185,10 +186,26 @@ class _StageCard extends StatelessWidget {
               colorFilter: unlocked
                   ? const ColorFilter.mode(Colors.transparent, BlendMode.dst)
                   : const ColorFilter.matrix(<double>[
-                      0.2126, 0.7152, 0.0722, 0, 0,
-                      0.2126, 0.7152, 0.0722, 0, 0,
-                      0.2126, 0.7152, 0.0722, 0, 0,
-                      0, 0, 0, 1, 0,
+                      0.2126,
+                      0.7152,
+                      0.0722,
+                      0,
+                      0,
+                      0.2126,
+                      0.7152,
+                      0.0722,
+                      0,
+                      0,
+                      0.2126,
+                      0.7152,
+                      0.0722,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      1,
+                      0,
                     ]),
               child: MochiCharacterView(
                 appearance: appearance,
@@ -207,11 +224,10 @@ class _StageCard extends StatelessWidget {
                     Text(
                       info.displayName,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
-                        color:
-                            unlocked ? AppColors.gray900 : AppColors.gray500,
+                        color: unlocked ? AppColors.gray900 : AppColors.gray500,
                       ),
                     ),
                     if (isCurrent) ...[
@@ -226,7 +242,7 @@ class _StageCard extends StatelessWidget {
                         child: const Text(
                           '현재',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 10,
                             color: AppColors.white,
@@ -246,7 +262,7 @@ class _StageCard extends StatelessWidget {
                       ? 'Lv. ${info.requiredLevel} 달성'
                       : 'Lv. ${info.requiredLevel} 도달 시 해금 (현재 Lv. $currentLevel)',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
                     color: AppColors.gray500,
@@ -295,7 +311,7 @@ class _ErrorRetry extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -307,7 +323,7 @@ class _ErrorRetry extends StatelessWidget {
               child: const Text(
                 '다시 시도',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.primary,

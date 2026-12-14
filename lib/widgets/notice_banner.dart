@@ -20,12 +20,13 @@ class _NoticeBannerState extends State<NoticeBanner>
   @override
   void initState() {
     super.initState();
-    _ctrl = AnimationController(vsync: this, duration: const Duration(seconds: 8))
-      ..repeat();
+    _ctrl =
+        AnimationController(vsync: this, duration: const Duration(seconds: 8))
+          ..repeat();
   }
 
   static const _textStyle = TextStyle(
-    fontFamily: 'Inter',
+    fontFamily: 'Pretendard',
     fontWeight: FontWeight.w600,
     fontSize: 13,
     color: AppColors.gray900,
@@ -44,19 +45,11 @@ class _NoticeBannerState extends State<NoticeBanner>
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 48,
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      height: 52,
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 0),
       decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.primary.withValues(alpha: 0.18)),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
+        color: AppColors.gray50,
+        borderRadius: BorderRadius.circular(20),
       ),
       clipBehavior: Clip.antiAlias,
       child: Row(
@@ -64,12 +57,12 @@ class _NoticeBannerState extends State<NoticeBanner>
           Container(
             width: 30,
             height: 30,
-            decoration: const BoxDecoration(
-              color: AppColors.primary,
-              shape: BoxShape.circle,
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(10),
             ),
             child: const Icon(Icons.campaign_rounded,
-                size: 17, color: AppColors.white),
+                size: 18, color: AppColors.primary),
           ),
           const SizedBox(width: 10),
           Expanded(child: _buildMarquee()),

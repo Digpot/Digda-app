@@ -54,7 +54,7 @@ class NotificationItem extends StatelessWidget {
                   Text(
                     groupName,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 14,
                       height: 1.21,
@@ -66,7 +66,7 @@ class NotificationItem extends StatelessWidget {
                   Text(
                     message,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 13,
                       height: 1.21,
@@ -80,7 +80,7 @@ class NotificationItem extends StatelessWidget {
                   Text(
                     time,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 11,
                       height: 1.21,

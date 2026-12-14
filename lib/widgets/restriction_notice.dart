@@ -35,7 +35,7 @@ class RestrictionNotice extends StatelessWidget {
               '서비스 이용이 제한된 계정이에요',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -46,7 +46,7 @@ class RestrictionNotice extends StatelessWidget {
               '회원님의 계정은 현재 서비스 이용이 제한되어\n마이페이지만 사용할 수 있어요.\n자세한 내용은 고객센터로 문의해주세요.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13.5,
                 height: 1.5,
@@ -70,7 +70,7 @@ class RestrictionNotice extends StatelessWidget {
                 child: const Text(
                   '마이페이지로 이동',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),

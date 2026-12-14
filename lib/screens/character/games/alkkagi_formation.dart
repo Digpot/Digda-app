@@ -154,7 +154,7 @@ class AlkkagiFormationPicker extends StatelessWidget {
                   Text(
                     f.label,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: isSel ? FontWeight.w800 : FontWeight.w600,
                       fontSize: 10.5,
                       color: isSel

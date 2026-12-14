@@ -118,7 +118,7 @@ class _CodeInputScreenState extends State<CodeInputScreen> {
         title: const Text(
           '초대 코드 오류',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -127,7 +127,7 @@ class _CodeInputScreenState extends State<CodeInputScreen> {
         content: Text(
           message,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -139,7 +139,7 @@ class _CodeInputScreenState extends State<CodeInputScreen> {
             child: const Text(
               '확인',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -199,7 +199,7 @@ class _CodeInputScreenState extends State<CodeInputScreen> {
             child: Text(
               filled ? code[i] : '',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 22,
                 color: AppColors.gray900,
@@ -276,7 +276,7 @@ class _CodeInputScreenState extends State<CodeInputScreen> {
                 const Text(
                   '초대 코드를 입력하세요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 20,
                     height: 1.3,
@@ -287,7 +287,7 @@ class _CodeInputScreenState extends State<CodeInputScreen> {
                 const Text(
                   '상대방에게 받은 6자리 코드를 입력해주세요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
                     height: 1.5,

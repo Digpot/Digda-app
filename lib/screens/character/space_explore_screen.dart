@@ -62,8 +62,8 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
     final rand = math.Random(20260719);
     _deepStars = List.generate(
       170,
-      (_) => Depth3DMote.random(rand,
-          minZ: 60, maxZ: 2600, minR: 0.9, maxR: 3.0),
+      (_) =>
+          Depth3DMote.random(rand, minZ: 60, maxZ: 2600, minR: 0.9, maxR: 3.0),
     );
     _galaxies = List.generate(5, (_) => _Galaxy.random(rand));
     _ticker = createTicker(_onTick)..start();
@@ -190,8 +190,8 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
         insetPadding: const EdgeInsets.symmetric(horizontal: 44),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: BorderSide(
-              color: const Color(0xFFFCD34D).withValues(alpha: 0.5)),
+          side:
+              BorderSide(color: const Color(0xFFFCD34D).withValues(alpha: 0.5)),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 30, 24, 22),
@@ -203,7 +203,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
               const Text(
                 '태양계 완전 정복!',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
                   color: Colors.white,
@@ -214,7 +214,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                 '모찌가 태양계의 모든 목적지를\n탐험했어요. 새로운 우주가 곧 열려요!',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13.5,
                   height: 1.55,
@@ -238,7 +238,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                   child: const Text(
                     '최고야!',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                     ),
@@ -357,7 +357,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                   p.name,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
                     color: Colors.white,
@@ -366,18 +366,17 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                 if (visited)
                   Container(
                     margin: const EdgeInsets.only(top: 3),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 7, vertical: 2),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                     decoration: BoxDecoration(
                       color: p.glow.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(999),
-                      border:
-                          Border.all(color: p.glow.withValues(alpha: 0.5)),
+                      border: Border.all(color: p.glow.withValues(alpha: 0.5)),
                     ),
                     child: Text(
                       '탐험 완료 ✓',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 10,
                         color: p.glow,
@@ -414,7 +413,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                 '다음 업데이트에서\n새로운 우주가 열려요',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 11.5,
                   height: 1.4,
@@ -466,8 +465,9 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
     final bounce = math.sin(_time * 4) * 4;
     final h = p.ringVertical ? p.size * 1.3 : p.size * 1.1;
     // 행성이 화면 가장자리에 있어도 버튼은 항상 화면 안에 온전히 보이게 클램프.
-    final left =
-        (sp.dx - 86).clamp(8.0, math.max(8.0, _viewport.width - 180)).toDouble();
+    final left = (sp.dx - 86)
+        .clamp(8.0, math.max(8.0, _viewport.width - 180))
+        .toDouble();
     final top = (sp.dy - h / 2 - 54 + bounce)
         .clamp(90.0, math.max(90.0, _viewport.height - 60))
         .toDouble();
@@ -480,8 +480,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
           child: GestureDetector(
             onTap: () => _openPlanet(p),
             child: Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   colors: [Color(0xFF6366F1), Color(0xFFA855F7)],
@@ -498,7 +497,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
               child: Text(
                 '🔭 ${p.name} 탐험하기',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: Colors.white,
@@ -519,64 +518,64 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
       child: Align(
         alignment: Alignment.topCenter,
         child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
-        child: Row(
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            // 뒤로가기 — 어두운 배경 위 원형 글래스 버튼.
-            GestureDetector(
-              onTap: () => Navigator.of(context).pop(),
-              child: Container(
-                width: 40,
-                height: 40,
-                margin: const EdgeInsets.only(left: 8),
+          padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
+          child: Row(
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              // 뒤로가기 — 어두운 배경 위 원형 글래스 버튼.
+              GestureDetector(
+                onTap: () => Navigator.of(context).pop(),
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  margin: const EdgeInsets.only(left: 8),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.10),
+                    shape: BoxShape.circle,
+                    border:
+                        Border.all(color: Colors.white.withValues(alpha: 0.14)),
+                  ),
+                  child: const Icon(Icons.arrow_back_ios_new_rounded,
+                      size: 18, color: Colors.white),
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Text(
+                '우주 탐험',
+                style: TextStyle(
+                  fontFamily: 'Pretendard',
+                  fontWeight: FontWeight.w800,
+                  fontSize: 19,
+                  color: Colors.white,
+                ),
+              ),
+              const Spacer(),
+              // 탐험 진행도.
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.10),
-                  shape: BoxShape.circle,
-                  border:
-                      Border.all(color: Colors.white.withValues(alpha: 0.14)),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: done >= total
+                        ? const Color(0xFFFCD34D).withValues(alpha: 0.7)
+                        : Colors.white.withValues(alpha: 0.14),
+                  ),
                 ),
-                child: const Icon(Icons.arrow_back_ios_new_rounded,
-                    size: 18, color: Colors.white),
-              ),
-            ),
-            const SizedBox(width: 12),
-            const Text(
-              '우주 탐험',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontWeight: FontWeight.w800,
-                fontSize: 19,
-                color: Colors.white,
-              ),
-            ),
-            const Spacer(),
-            // 탐험 진행도.
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.10),
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: done >= total
-                      ? const Color(0xFFFCD34D).withValues(alpha: 0.7)
-                      : Colors.white.withValues(alpha: 0.14),
+                child: Text(
+                  done >= total ? '🏆 $done/$total' : '🪐 $done/$total',
+                  style: TextStyle(
+                    fontFamily: 'Pretendard',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                    color:
+                        done >= total ? const Color(0xFFFCD34D) : Colors.white,
+                  ),
                 ),
               ),
-              child: Text(
-                done >= total ? '🏆 $done/$total' : '🪐 $done/$total',
-                style: TextStyle(
-                  fontFamily: 'Inter',
-                  fontWeight: FontWeight.w800,
-                  fontSize: 13,
-                  color: done >= total
-                      ? const Color(0xFFFCD34D)
-                      : Colors.white,
-                ),
-              ),
-            ),
-          ],
-        ),
+            ],
+          ),
         ),
       ),
     );
@@ -596,12 +595,10 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
     final angle = math.atan2(dir.dy, dir.dx);
     // 화면 안쪽으로 클램프한 위치에 배치.
     // (첫 프레임이 0×0 제약으로 올 수 있어 min>max 가 되지 않게 가드)
-    final cx = sp.dx
-        .clamp(64.0, math.max(64.0, _viewport.width - 64.0))
-        .toDouble();
-    final cy = sp.dy
-        .clamp(120.0, math.max(120.0, _viewport.height - 90.0))
-        .toDouble();
+    final cx =
+        sp.dx.clamp(64.0, math.max(64.0, _viewport.width - 64.0)).toDouble();
+    final cy =
+        sp.dy.clamp(120.0, math.max(120.0, _viewport.height - 90.0)).toDouble();
     return [
       Positioned(
         left: cx - 55,
@@ -613,8 +610,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
             decoration: BoxDecoration(
               color: const Color(0xFF161D3F).withValues(alpha: 0.85),
               borderRadius: BorderRadius.circular(999),
-              border: Border.all(
-                  color: target.glow.withValues(alpha: 0.55)),
+              border: Border.all(color: target.glow.withValues(alpha: 0.55)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -622,14 +618,13 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                 Transform.rotate(
                   angle: angle,
                   child: Icon(Icons.navigation_rounded,
-                      size: 15,
-                      color: target.glow),
+                      size: 15, color: target.glow),
                 ),
                 const SizedBox(width: 5),
                 Text(
                   target.name,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 12,
                     color: target.glow,
@@ -668,7 +663,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
               Text(
                 '우주선 조종법',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 16,
                   color: Colors.white,
@@ -679,7 +674,7 @@ class _SpaceExploreScreenState extends State<SpaceExploreScreen>
                 '화면을 꾹 누르고 있으면\n모찌 우주선이 그쪽으로 날아가요!\n행성에 가까이 가면 탐험할 수 있어요.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13,
                   height: 1.55,
@@ -1283,8 +1278,8 @@ class _WorldPainter extends CustomPainter {
               g.color.withValues(alpha: 0.30 * (1 - Depth3D.hazeOf(g.z))),
               g.color.withValues(alpha: 0),
             ],
-          ).createShader(
-              Rect.fromCenter(center: Offset.zero, width: r * 2, height: r * 0.7)),
+          ).createShader(Rect.fromCenter(
+              center: Offset.zero, width: r * 2, height: r * 0.7)),
       );
       canvas.restore();
     }
@@ -1334,8 +1329,7 @@ class _WorldPainter extends CustomPainter {
         final a = t * 0.25 + i * math.pi / 4;
         final len = 235 + 20 * math.sin(t * 1.7 + i * 1.3);
         final dir = Offset(math.cos(a), math.sin(a));
-        canvas.drawLine(
-            sunScreen + dir * 168, sunScreen + dir * len, ray);
+        canvas.drawLine(sunScreen + dir * 168, sunScreen + dir * len, ray);
       }
     }
 
@@ -1350,8 +1344,7 @@ class _WorldPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_WorldPainter old) =>
-      old.t != t || old.camera != camera;
+  bool shouldRepaint(_WorldPainter old) => old.t != t || old.camera != camera;
 }
 
 // ── 행성 비주얼 ──────────────────────────────────────────────────────
@@ -1414,8 +1407,7 @@ class _PlanetPainter extends CustomPainter {
             p.glow.withValues(alpha: 0.35),
             p.glow.withValues(alpha: 0),
           ],
-        ).createShader(
-            Rect.fromCircle(center: center, radius: radius * 1.25)),
+        ).createShader(Rect.fromCircle(center: center, radius: radius * 1.25)),
     );
 
     // 고리 뒤쪽 절반 — 구체 뒤로 지나가게 먼저 그린다.
@@ -1472,8 +1464,8 @@ class _PlanetPainter extends CustomPainter {
       }
       // 밝은 소용돌이 무늬 몇 개 — 자전.
       final swirl = Paint()
-        ..color = Color.lerp(p.base, Colors.white, 0.4)!
-            .withValues(alpha: 0.30);
+        ..color =
+            Color.lerp(p.base, Colors.white, 0.4)!.withValues(alpha: 0.30);
       _rotFeature(canvas, center, radius, swirl,
           lon0: 2.2, lat: -0.28, w: 0.55, h: 0.14, speed: 0.19);
       _rotFeature(canvas, center, radius, swirl,
@@ -1712,7 +1704,7 @@ class _PlanetSheet extends StatelessWidget {
                               child: Text(
                                 '🚀 ${p.distance}',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 11,
                                   color: p.glow,
@@ -1723,7 +1715,7 @@ class _PlanetSheet extends StatelessWidget {
                             Text(
                               '${p.name} 도착!',
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w800,
                                 fontSize: 22,
                                 color: Colors.white,
@@ -1733,7 +1725,7 @@ class _PlanetSheet extends StatelessWidget {
                             Text(
                               p.tagline,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 13,
                                 color: Color(0xFFB9C3E8),
@@ -1757,15 +1749,14 @@ class _PlanetSheet extends StatelessWidget {
                               color: Colors.white.withValues(alpha: 0.07),
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
-                                  color:
-                                      Colors.white.withValues(alpha: 0.10)),
+                                  color: Colors.white.withValues(alpha: 0.10)),
                             ),
                             child: Column(
                               children: [
                                 Text(
                                   stat.$1,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w600,
                                     fontSize: 11,
                                     color: Color(0xFF8B95B8),
@@ -1775,7 +1766,7 @@ class _PlanetSheet extends StatelessWidget {
                                 Text(
                                   stat.$2,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w800,
                                     fontSize: 12.5,
                                     color: Colors.white,
@@ -1796,7 +1787,7 @@ class _PlanetSheet extends StatelessWidget {
                     child: Text(
                       p.story,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w500,
                         fontSize: 13.5,
                         height: 1.65,
@@ -1850,7 +1841,7 @@ class _PlanetSheet extends StatelessWidget {
                       child: const Text(
                         '계속 탐험하기',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 16,
                         ),
@@ -1899,7 +1890,7 @@ class _GlassCard extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: Colors.white,
@@ -1984,7 +1975,7 @@ class _HistoryTimelineRow extends StatelessWidget {
                         child: Text(
                           year,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 11,
                             color: accent,
@@ -1996,7 +1987,7 @@ class _HistoryTimelineRow extends StatelessWidget {
                         child: Text(
                           title,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 13.5,
                             color: Colors.white,
@@ -2009,7 +2000,7 @@ class _HistoryTimelineRow extends StatelessWidget {
                   Text(
                     desc,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 12.5,
                       height: 1.5,

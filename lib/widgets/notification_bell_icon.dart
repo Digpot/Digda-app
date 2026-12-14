@@ -42,9 +42,10 @@ class _NotificationBellIconState extends State<NotificationBellIcon> {
         await Navigator.of(context).pushNamed('/notifications');
         _fetchCount();
       },
+      // 헤더 아이콘 버튼(HeaderIconButton)과 같은 40×44 터치 영역.
       child: SizedBox(
-        width: 28,
-        height: 28,
+        width: 40,
+        height: 44,
         child: Stack(
           clipBehavior: Clip.none,
           alignment: Alignment.center,
@@ -95,7 +96,7 @@ class _UnreadBadge extends StatelessWidget {
       child: Text(
         label,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w800,
           fontSize: 9.5,
           height: 1.0,

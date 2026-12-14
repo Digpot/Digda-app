@@ -23,30 +23,31 @@ class BackHeader extends StatelessWidget {
     final color = dark ? Colors.white : AppColors.gray900;
     return Padding(
       padding: const EdgeInsets.only(
-        left: 24,
-        right: 24,
-        top: 8,
-        bottom: 8,
+        left: 16,
+        right: 20,
+        top: 6,
+        bottom: 6,
       ),
       child: Row(
         children: [
           GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: onBack ?? () => Navigator.of(context).pop(),
-            child: Icon(
-              Icons.arrow_back_ios,
-              size: 14,
-              color: color,
+            child: SizedBox(
+              width: 40,
+              height: 40,
+              child: Icon(Icons.arrow_back_ios_new_rounded, size: 18, color: color),
             ),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: 4),
           Text(
             title,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 22,
               height: 1.21,
-              letterSpacing: 0,
+              letterSpacing: -0.4,
               color: color,
             ),
           ),

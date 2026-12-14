@@ -1,9 +1,12 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import '../../core/di.dart';
 import '../../core/network/error_message.dart';
 import '../../features/group_room/models/group_room_models.dart';
 import '../../features/membership/models/membership_models.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 
 class ManageDiaryScreen extends StatefulWidget {
@@ -67,7 +70,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
   }
 
   Color _hexToColor(String hex) {
-    final cleaned = hex.replaceAll('#', '');
+    final cleaned = legacyHex(hex);
     final value = int.tryParse('FF$cleaned', radix: 16);
     return value != null ? Color(value) : AppColors.primary;
   }
@@ -159,24 +162,22 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   const Text(
                     '그룹방 관리',
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                    style: const TextStyle(
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
@@ -237,13 +238,12 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
           children: [
             const Row(
               children: [
-                Icon(Icons.restore_rounded,
-                    size: 20, color: AppColors.primary),
+                Icon(Icons.restore_rounded, size: 20, color: AppColors.primary),
                 SizedBox(width: 8),
                 Text(
                   '삭제 예정 다이어리',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: AppColors.primary,
@@ -255,7 +255,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             const Text(
               '이 그룹방은 24시간 후에 완전히 삭제됩니다.\n지금 복구하면 모든 데이터가 유지됩니다.',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13,
                 height: 1.5,
@@ -285,7 +285,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
                       : const Text(
                           '다이어리 복구하기',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
                             fontSize: 14,
                             color: AppColors.white,
@@ -305,19 +305,14 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         GestureDetector(
-          onTap: () =>
-              setState(() => _membersExpanded = !_membersExpanded),
+          onTap: () => setState(() => _membersExpanded = !_membersExpanded),
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(
               horizontal: 16,
               vertical: 14,
             ),
-            decoration: BoxDecoration(
-              color: AppColors.gray50,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.gray100),
-            ),
+            decoration: softCard(radius: 18),
             child: Row(
               children: [
                 const Icon(
@@ -329,7 +324,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
                 const Text(
                   '멤버 관리',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                     color: AppColors.gray900,
@@ -339,7 +334,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
                 Text(
                   '${_members.length}명',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 13,
                     color: AppColors.gray400,
@@ -375,11 +370,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
         horizontal: 14,
         vertical: 12,
       ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.gray100),
-      ),
+      decoration: softCard(radius: 18),
       child: Row(
         children: [
           Container(
@@ -397,14 +388,22 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
                     errorBuilder: (_, __, ___) => Center(
                       child: Text(
                         m.name.isNotEmpty ? m.name[0] : '?',
-                        style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w700, fontSize: 14, color: color),
+                        style: TextStyle(
+                            fontFamily: 'Pretendard',
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                            color: color),
                       ),
                     ),
                   )
                 : Center(
                     child: Text(
                       m.name.isNotEmpty ? m.name[0] : '?',
-                      style: TextStyle(fontFamily: 'Inter', fontWeight: FontWeight.w700, fontSize: 14, color: color),
+                      style: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                          color: color),
                     ),
                   ),
           ),
@@ -416,7 +415,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
                 Text(
                   m.name,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 14,
                     color: AppColors.gray900,
@@ -426,7 +425,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
                   const Text(
                     '방장',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 12,
                       color: AppColors.primary,
@@ -450,7 +449,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
                 child: const Text(
                   '삭제',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 12,
                     color: AppColors.primary,
@@ -475,12 +474,13 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
         ),
         child: const Row(
           children: [
-            Icon(Icons.exit_to_app_outlined, size: 20, color: AppColors.gray700),
+            Icon(Icons.exit_to_app_outlined,
+                size: 20, color: AppColors.gray700),
             SizedBox(width: 10),
             Text(
               '그룹방 나가기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -515,7 +515,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             Text(
               '그룹방 삭제',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -532,8 +532,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.error_outline,
-              size: 48, color: AppColors.gray400),
+          const Icon(Icons.error_outline, size: 48, color: AppColors.gray400),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -541,7 +540,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
               _errorMessage ?? '',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -554,7 +553,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '다시 시도',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -575,16 +574,16 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
         title: const Text(
           '그룹방을 나갈까요?',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: const Text(
           '나가면 이 그룹방의 일정과 일기를\n더 이상 볼 수 없게 됩니다.',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -596,7 +595,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -611,7 +610,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '나가기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -634,16 +633,16 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
         title: const Text(
           '멤버를 삭제할까요?',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: Text(
           '${m.name}님을 이 다이어리에서\n내보내시겠어요?',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -655,7 +654,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -670,7 +669,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '삭제',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -693,16 +692,16 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
         title: const Text(
           '정말 내보내시겠어요?',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: Text(
           '${m.name}님은 이 그룹방의 모든\n기록에 접근할 수 없게 됩니다.',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -714,7 +713,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -729,7 +728,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '내보내기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -752,16 +751,16 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
         title: const Text(
           '그룹방을 삭제할까요?',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: const Text(
           '삭제하면 모든 멤버가 이 그룹방에\n접근할 수 없게 됩니다.',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -773,7 +772,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -788,7 +787,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '삭제',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -811,16 +810,16 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
         title: const Text(
           '정말 삭제하시겠어요?',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: const Text(
           '그룹방은 24시간 후에 완전히 삭제됩니다.\n24시간 이내에 복구할 수 있어요.',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -832,7 +831,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -847,7 +846,7 @@ class _ManageDiaryScreenState extends State<ManageDiaryScreen> {
             child: const Text(
               '삭제하기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,

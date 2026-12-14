@@ -110,7 +110,7 @@ class _EmptyStateScreenState extends State<EmptyStateScreen>
                   const Text(
                     '디그팟',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 20,
                       height: 1.2,
@@ -154,7 +154,7 @@ class _EmptyStateScreenState extends State<EmptyStateScreen>
                 const Text(
                   '아직 참여 중인 다이어리가 없어요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 18,
                     height: 1.3,
@@ -166,7 +166,7 @@ class _EmptyStateScreenState extends State<EmptyStateScreen>
                 const Text(
                   '초대 코드를 입력하거나, 새로 만들어보세요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 14,
                     height: 1.5,
@@ -307,7 +307,7 @@ class _CodeInputBottomSheetState extends State<CodeInputBottomSheet> {
         title: const Text(
           '초대 코드 오류',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -316,7 +316,7 @@ class _CodeInputBottomSheetState extends State<CodeInputBottomSheet> {
         content: Text(
           message,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -328,7 +328,7 @@ class _CodeInputBottomSheetState extends State<CodeInputBottomSheet> {
             child: const Text(
               '확인',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -367,7 +367,7 @@ class _CodeInputBottomSheetState extends State<CodeInputBottomSheet> {
           const Text(
             '초대 코드를 입력하세요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 20,
               height: 1.3,
@@ -379,7 +379,7 @@ class _CodeInputBottomSheetState extends State<CodeInputBottomSheet> {
           const Text(
             '상대방에게 받은 6자리 코드를 입력해주세요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 14,
               height: 1.5,
@@ -403,7 +403,7 @@ class _CodeInputBottomSheetState extends State<CodeInputBottomSheet> {
                     FilteringTextInputFormatter.digitsOnly,
                   ],
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 20,
                     color: AppColors.gray900,

@@ -1,3 +1,4 @@
+import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
 import '../../core/di.dart';
@@ -8,12 +9,14 @@ import '../../features/block/models/block_models.dart';
 import '../../features/common/models/common_models.dart';
 import '../../features/membership/models/membership_models.dart';
 import '../../features/schedule/models/schedule_models.dart' as api;
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
 import '../../widgets/winter/winter_decor.dart';
 import '../../widgets/ad_banner.dart';
 import '../../widgets/app_bottom_nav_bar.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/month_picker_sheet.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/notification_bell_icon.dart';
 
 /// 일정 캘린더 뷰 모드 — 월/주.
@@ -98,9 +101,9 @@ class _Schedule {
         hiddenReason: s.hiddenReason,
       );
     }
-    final cleaned = s.color.replaceAll('#', '');
+    final cleaned = legacyHex(s.color);
     final argb = int.tryParse('FF$cleaned', radix: 16);
-    final color = argb != null ? Color(argb) : AppColors.primary;
+    final color = argb != null ? Color(argb) : AppColors.eventRed;
     String? time;
     var sortMinutes = -1;
     var railLabel = '종일';
@@ -152,8 +155,7 @@ class ScheduleCalendarScreen extends StatefulWidget {
   const ScheduleCalendarScreen({super.key});
 
   @override
-  State<ScheduleCalendarScreen> createState() =>
-      _ScheduleCalendarScreenState();
+  State<ScheduleCalendarScreen> createState() => _ScheduleCalendarScreenState();
 }
 
 class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
@@ -193,10 +195,10 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         _members = members;
         _memberColors.clear();
         for (final m in members) {
-          final cleaned = m.color.replaceAll('#', '');
+          final cleaned = legacyHex(m.color);
           final argb = int.tryParse('FF$cleaned', radix: 16);
           _memberColors[m.userId] =
-              argb != null ? Color(argb) : AppColors.primary;
+              argb != null ? Color(argb) : AppColors.eventRed;
         }
       });
     } catch (_) {
@@ -305,7 +307,8 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
   List<_Schedule> _holidaySchedules = [];
 
   /// 레인/날짜 렌더에 사용하는 전체 목록 — 사용자 일정 + 공휴일.
-  List<_Schedule> get _displaySchedules => [..._schedules, ..._holidaySchedules];
+  List<_Schedule> get _displaySchedules =>
+      [..._schedules, ..._holidaySchedules];
 
   /// 현재 보이는 월 그리드(6주) 범위의 공휴일을 의사 일정으로 변환.
   void _rebuildHolidaySchedules() {
@@ -395,8 +398,10 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
       final Map<_Schedule, int> assignments = {};
 
       for (final schedule in weekSchedules) {
-        final sd = DateTime.utc(schedule.start.year, schedule.start.month, schedule.start.day);
-        final ed = DateTime.utc(schedule.end.year, schedule.end.month, schedule.end.day);
+        final sd = DateTime.utc(
+            schedule.start.year, schedule.start.month, schedule.start.day);
+        final ed = DateTime.utc(
+            schedule.end.year, schedule.end.month, schedule.end.day);
         final visStart = sd.isAfter(weekSun) ? sd : weekSun;
         final visEnd = ed.isBefore(weekSat) ? ed : weekSat;
 
@@ -404,8 +409,10 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         for (int i = 0; i < lanes.length; i++) {
           bool conflict = false;
           for (final existing in lanes[i]) {
-            final exS = DateTime.utc(existing.start.year, existing.start.month, existing.start.day);
-            final exE = DateTime.utc(existing.end.year, existing.end.month, existing.end.day);
+            final exS = DateTime.utc(
+                existing.start.year, existing.start.month, existing.start.day);
+            final exE = DateTime.utc(
+                existing.end.year, existing.end.month, existing.end.day);
             final exVS = exS.isAfter(weekSun) ? exS : weekSun;
             final exVE = exE.isBefore(weekSat) ? exE : weekSat;
             if (!visEnd.isBefore(exVS) && !visStart.isAfter(exVE)) {
@@ -535,8 +542,9 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     bool squareHighlight = false,
   }) {
     final holidayName = isOutside ? null : _getHolidayName(day);
-    final dayTextColor =
-        (holidayName != null && circleBg == null) ? AppColors.eventHoliday : textColor;
+    final dayTextColor = (holidayName != null && circleBg == null)
+        ? AppColors.eventHoliday
+        : textColor;
 
     // 하이브리드 배치(테트리스):
     //  · 멀티데이 일정 = 주(週) 고정 레인(_weekLaneMap) 위치 그대로 → 인접 날과 같은
@@ -555,7 +563,9 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     // 1) 멀티데이 — 주 고정 레인에 배치(표시 범위를 벗어난 레인은 숨김).
     for (final s in dayEvents.where((s) => s.isMultiDay)) {
       final lane = weekLane[s];
-      if (lane != null && lane < maxEvents && !rowToSchedule.containsKey(lane)) {
+      if (lane != null &&
+          lane < maxEvents &&
+          !rowToSchedule.containsKey(lane)) {
         rowToSchedule[lane] = s;
       } else {
         hiddenCount++;
@@ -592,14 +602,13 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
               decoration: BoxDecoration(
                 color: circleBg,
                 shape: squareHighlight ? BoxShape.rectangle : BoxShape.circle,
-                borderRadius:
-                    squareHighlight ? BorderRadius.circular(8) : null,
+                borderRadius: squareHighlight ? BorderRadius.circular(8) : null,
               ),
               child: Center(
                 child: Text(
                   '${day.day}',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
                     color: textColor,
@@ -614,7 +623,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                 child: Text(
                   '${day.day}',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 13,
                     color: dayTextColor,
@@ -665,7 +674,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
           formatAmountCompact(amount),
           maxLines: 1,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w800,
             fontSize: 11,
             color: AppColors.primary,
@@ -683,7 +692,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
       child: Text(
         '⋯ +$count',
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 11,
           color: AppColors.gray500,
@@ -693,10 +702,13 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
   }
 
   /// 현재 주(row) 내에서 이벤트가 차지하는 셀 수와 시작 오프셋 계산
-  ({int span, int offsetFromStart}) _rowSpanInfo(DateTime day, _Schedule schedule) {
+  ({int span, int offsetFromStart}) _rowSpanInfo(
+      DateTime day, _Schedule schedule) {
     final d = DateTime.utc(day.year, day.month, day.day);
-    final s = DateTime.utc(schedule.start.year, schedule.start.month, schedule.start.day);
-    final e = DateTime.utc(schedule.end.year, schedule.end.month, schedule.end.day);
+    final s = DateTime.utc(
+        schedule.start.year, schedule.start.month, schedule.start.day);
+    final e =
+        DateTime.utc(schedule.end.year, schedule.end.month, schedule.end.day);
 
     // 이번 주 일요일~토요일
     final rowSunday = d.subtract(Duration(days: d.weekday % 7));
@@ -750,7 +762,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         child: Text(
           schedule.title,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: fontSize,
             color: fg,
@@ -783,7 +795,8 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     final isVisibleStart = isStart || isRowStart;
     if (isVisibleStart) {
       // 전체 바 너비 = 셀 너비 × span - 좌우 margin 보정
-      final totalBarWidth = cellWidth * info.span - (roundLeft ? 2 : 0) - (roundRight ? 2 : 0);
+      final totalBarWidth =
+          cellWidth * info.span - (roundLeft ? 2 : 0) - (roundRight ? 2 : 0);
       return Container(
         height: barHeight,
         margin: EdgeInsets.only(
@@ -801,7 +814,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
               child: Text(
                 _clampTitle(schedule.title, 7),
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: fontSize,
                   color: fg,
@@ -855,7 +868,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         child: Text(
           schedule.title,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: fontSize,
             color: fg,
@@ -930,7 +943,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                       overflow: TextOverflow.visible,
                       maxLines: 1,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: fontSize,
                         color: fg,
@@ -981,7 +994,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
               Text(
                 on ? '${formatAmountCompact(total)}원' : '가계부',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: on ? AppColors.white : AppColors.gray600,
@@ -1009,23 +1022,16 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
             margin: const EdgeInsets.all(2),
             padding: const EdgeInsets.symmetric(vertical: 7),
             decoration: BoxDecoration(
-              color: active ? AppColors.white : Colors.transparent,
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: active
-                  ? [
-                      BoxShadow(
-                        color: AppColors.gray900.withValues(alpha: 0.08),
-                        blurRadius: 4,
-                        offset: const Offset(0, 1),
-                      ),
-                    ]
-                  : null,
+              color: active
+                  ? AppColors.primary.withValues(alpha: 0.1)
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(10),
             ),
             alignment: Alignment.center,
             child: Text(
               label,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                 fontSize: 13,
                 color: active ? AppColors.primary : AppColors.gray500,
@@ -1041,8 +1047,8 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
       child: Container(
         padding: const EdgeInsets.all(2),
         decoration: BoxDecoration(
-          color: AppColors.gray100,
-          borderRadius: BorderRadius.circular(10),
+          color: AppColors.gray50,
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
           children: [
@@ -1089,7 +1095,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         child: Text(
           '전체',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w600,
             fontSize: 13,
             color: active ? AppColors.white : AppColors.gray500,
@@ -1135,7 +1141,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
               Text(
                 m.name,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
                   color: color,
@@ -1153,7 +1159,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
       child: Text(
         name.isNotEmpty ? name[0] : '?',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 13,
           color: color,
@@ -1192,7 +1198,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
               Text(
                 labels[d.weekday % 7],
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 11,
                   color: dayColor(d).withValues(alpha: 0.7),
@@ -1210,7 +1216,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                 child: Text(
                   '${d.day}',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: today ? AppColors.white : dayColor(d),
@@ -1308,7 +1314,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   const Text(
                     '이번 주에 쓴 돈',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w600,
                       fontSize: 13,
                       color: AppColors.gray500,
@@ -1318,7 +1324,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   Text(
                     formatWon(weekTotal),
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 26,
                       color: AppColors.ledgerInk,
@@ -1344,7 +1350,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   child: Text(
                     '이번 주 일정이 없어요',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 13,
                       color: AppColors.gray400,
@@ -1414,14 +1420,14 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                             autofocus: true,
                             onChanged: (_) => setSheetState(() {}),
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontSize: 15,
                               color: AppColors.gray900,
                             ),
                             decoration: InputDecoration(
                               hintText: '일정 제목 검색',
                               hintStyle: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontSize: 15,
                                 color: AppColors.gray400,
                               ),
@@ -1444,7 +1450,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                                   child: Text(
                                     '이번 달 일정에서 검색해요',
                                     style: TextStyle(
-                                      fontFamily: 'Inter',
+                                      fontFamily: 'Pretendard',
                                       fontSize: 13,
                                       color: AppColors.gray400,
                                     ),
@@ -1455,7 +1461,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                                       child: Text(
                                         '검색 결과가 없어요',
                                         style: TextStyle(
-                                          fontFamily: 'Inter',
+                                          fontFamily: 'Pretendard',
                                           fontSize: 13,
                                           color: AppColors.gray400,
                                         ),
@@ -1517,7 +1523,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   Text(
                     s.title,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: AppColors.gray900,
@@ -1529,7 +1535,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                   Text(
                     dateText,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 12,
                       color: AppColors.gray500,
@@ -1553,48 +1559,37 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
           children: [
             // 헤더 - 제목 "우리 약속" + 우측 아이콘
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
               child: Row(
                 children: [
                   const Text(
                     '우리 약속',
                     style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
                   const Spacer(),
-                  GestureDetector(
-                    onTap: _showSearch,
-                    child: const Icon(
-                      Icons.search,
-                      size: 22,
-                      color: AppColors.gray700,
-                    ),
-                  ),
-                  const SizedBox(width: 16),
+                  HeaderIconButton(
+                      icon: Icons.search_rounded,
+                      tooltip: '검색',
+                      onTap: _showSearch),
                   // 전체 가계부 — 이번 달만 보는 캘린더와 달리 그룹 누적까지 본다.
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.account_balance_wallet_outlined,
+                    tooltip: '가계부',
                     onTap: () => Navigator.of(context).pushNamed('/ledger'),
-                    child: const Icon(
-                      Icons.account_balance_wallet_outlined,
-                      size: 22,
-                      color: AppColors.gray700,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 4),
                   const NotificationBellIcon(),
-                  const SizedBox(width: 16),
-                  GestureDetector(
-                    onTap: () =>
-                        Navigator.of(context).pushNamed('/my-page'),
-                    child: const Icon(
-                      Icons.settings_outlined,
-                      size: 22,
-                      color: AppColors.gray700,
-                    ),
+                  const SizedBox(width: 4),
+                  HeaderIconButton(
+                    icon: Icons.settings_outlined,
+                    tooltip: '설정',
+                    onTap: () => Navigator.of(context).pushNamed('/my-page'),
                   ),
                 ],
               ),
@@ -1633,7 +1628,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 18,
                                 color: AppColors.gray900,
@@ -1665,12 +1660,12 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                       borderRadius: BorderRadius.circular(999),
                       onTap: _goToday,
                       child: const Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 7),
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                         child: Text(
                           '오늘',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
                             color: AppColors.primary,
@@ -1691,193 +1686,184 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
             _buildMemberFilter(),
             // 본문 — 월/주/일 뷰 전환
             Expanded(
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  if (_view == _CalView.week) {
-                    return _buildWeekView(constraints);
-                  }
-                  // 셀 높이는 일정 3개 + "…" 가 들어가도록 처음부터 충분히(최소 100) 확보.
-                  // 화면이 커서 더 여유가 있으면 6주가 화면을 꽉 채우도록 늘린다.
-                  final rowHeight =
-                      ((constraints.maxHeight - 24) / 6).clamp(100.0, 160.0);
-                  final cellWidth = constraints.maxWidth / 7;
-                  final monthCalendar = TableCalendar(
-                    firstDay: DateTime.utc(2020, 1, 1),
-                    lastDay: DateTime.utc(2030, 12, 31),
-                    focusedDay: _focusedDay,
-                    startingDayOfWeek: StartingDayOfWeek.sunday,
-                    // 세로 스크롤 래퍼와 충돌하지 않도록 가로 스와이프만 허용.
-                    availableGestures: AvailableGestures.horizontalSwipe,
-                    selectedDayPredicate: (day) =>
-                        isSameDay(_selectedDay, day),
-                    eventLoader: _eventLoader,
-                    calendarFormat: CalendarFormat.month,
-                    headerVisible: false,
-                    daysOfWeekHeight: 24,
-                    rowHeight: rowHeight,
-                    calendarStyle: const CalendarStyle(
-                      selectedDecoration: BoxDecoration(
-                        color: AppColors.primary,
-                        shape: BoxShape.circle,
+              child: Container(
+                margin: const EdgeInsets.fromLTRB(12, 2, 12, 12),
+                padding: const EdgeInsets.only(top: 10),
+                clipBehavior: Clip.antiAlias,
+                decoration: softCard(radius: 24),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    if (_view == _CalView.week) {
+                      return _buildWeekView(constraints);
+                    }
+                    // 셀 높이는 일정 3개 + "…" 가 들어가도록 처음부터 충분히(최소 100) 확보.
+                    // 화면이 커서 더 여유가 있으면 6주가 화면을 꽉 채우도록 늘린다.
+                    final rowHeight =
+                        ((constraints.maxHeight - 24) / 6).clamp(100.0, 160.0);
+                    final cellWidth = constraints.maxWidth / 7;
+                    final monthCalendar = TableCalendar(
+                      firstDay: DateTime.utc(2020, 1, 1),
+                      lastDay: DateTime.utc(2030, 12, 31),
+                      focusedDay: _focusedDay,
+                      startingDayOfWeek: StartingDayOfWeek.sunday,
+                      // 세로 스크롤 래퍼와 충돌하지 않도록 가로 스와이프만 허용.
+                      availableGestures: AvailableGestures.horizontalSwipe,
+                      selectedDayPredicate: (day) =>
+                          isSameDay(_selectedDay, day),
+                      eventLoader: _eventLoader,
+                      calendarFormat: CalendarFormat.month,
+                      headerVisible: false,
+                      daysOfWeekHeight: 24,
+                      rowHeight: rowHeight,
+                      calendarStyle: const CalendarStyle(
+                        selectedDecoration: BoxDecoration(
+                          color: AppColors.primary,
+                          shape: BoxShape.circle,
+                        ),
+                        selectedTextStyle: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                          color: AppColors.white,
+                        ),
+                        todayDecoration: BoxDecoration(),
+                        todayTextStyle: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                          color: AppColors.white,
+                        ),
+                        defaultTextStyle: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontWeight: FontWeight.w400,
+                          fontSize: 13,
+                          color: AppColors.gray900,
+                        ),
+                        weekendTextStyle: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontWeight: FontWeight.w400,
+                          fontSize: 13,
+                          color: AppColors.primary,
+                        ),
+                        outsideTextStyle: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontWeight: FontWeight.w400,
+                          fontSize: 13,
+                          color: AppColors.gray300,
+                        ),
+                        markersMaxCount: 2,
+                        cellAlignment: Alignment.topCenter,
+                        cellMargin: EdgeInsets.zero,
+                        cellPadding: EdgeInsets.zero,
                       ),
-                      selectedTextStyle: TextStyle(
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13,
-                        color: AppColors.white,
+                      daysOfWeekStyle: const DaysOfWeekStyle(
+                        weekdayStyle: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontWeight: FontWeight.w400,
+                          fontSize: 11,
+                          color: AppColors.gray500,
+                        ),
+                        weekendStyle: TextStyle(
+                          fontFamily: 'Pretendard',
+                          fontWeight: FontWeight.w400,
+                          fontSize: 11,
+                          color: AppColors.gray500,
+                        ),
                       ),
-                      todayDecoration: BoxDecoration(),
-                      todayTextStyle: TextStyle(
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13,
-                        color: AppColors.white,
-                      ),
-                      defaultTextStyle: TextStyle(
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight.w400,
-                        fontSize: 13,
-                        color: AppColors.gray900,
-                      ),
-                      weekendTextStyle: TextStyle(
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight.w400,
-                        fontSize: 13,
-                        color: AppColors.primary,
-                      ),
-                      outsideTextStyle: TextStyle(
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight.w400,
-                        fontSize: 13,
-                        color: AppColors.gray300,
-                      ),
-                      markersMaxCount: 2,
-                      cellAlignment: Alignment.topCenter,
-                      cellMargin: EdgeInsets.zero,
-                      cellPadding: EdgeInsets.zero,
-                    ),
-                    daysOfWeekStyle: const DaysOfWeekStyle(
-                      weekdayStyle: TextStyle(
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight.w400,
-                        fontSize: 11,
-                        color: AppColors.gray500,
-                      ),
-                      weekendStyle: TextStyle(
-                        fontFamily: 'Inter',
-                        fontWeight: FontWeight.w400,
-                        fontSize: 11,
-                        color: AppColors.gray500,
-                      ),
-                    ),
-                    calendarBuilders: CalendarBuilders(
-                      dowBuilder: (context, day) {
-                        const labels = ['월', '화', '수', '목', '금', '토', '일'];
-                        final color = day.weekday == DateTime.saturday
-                            ? AppColors.blue
-                            : day.weekday == DateTime.sunday
-                                ? AppColors.primary
-                                : AppColors.gray500;
-                        return Center(
-                          child: Text(
-                            labels[day.weekday - 1],
-                            style: TextStyle(
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w700,
-                              fontSize: 11,
-                              color: color,
+                      calendarBuilders: CalendarBuilders(
+                        dowBuilder: (context, day) {
+                          const labels = ['월', '화', '수', '목', '금', '토', '일'];
+                          final color = day.weekday == DateTime.saturday
+                              ? AppColors.blue
+                              : day.weekday == DateTime.sunday
+                                  ? AppColors.primary
+                                  : AppColors.gray500;
+                          return Center(
+                            child: Text(
+                              labels[day.weekday - 1],
+                              style: TextStyle(
+                                fontFamily: 'Pretendard',
+                                fontWeight: FontWeight.w700,
+                                fontSize: 11,
+                                color: color,
+                              ),
                             ),
-                          ),
-                        );
+                          );
+                        },
+                        defaultBuilder: (context, day, focusedDay) {
+                          final textColor = day.weekday == DateTime.saturday
+                              ? AppColors.blue
+                              : day.weekday == DateTime.sunday
+                                  ? AppColors.primary
+                                  : AppColors.gray900;
+                          return _buildDayCell(
+                            day,
+                            rowHeight,
+                            cellWidth,
+                            textColor: textColor,
+                          );
+                        },
+                        todayBuilder: (context, day, focusedDay) {
+                          // 오늘 = coral 라운드 스퀘어 강조 (기존 검정 원에서 변경).
+                          return _buildDayCell(
+                            day,
+                            rowHeight,
+                            cellWidth,
+                            circleBg: AppColors.primary,
+                            textColor: AppColors.white,
+                            squareHighlight: true,
+                          );
+                        },
+                        selectedBuilder: (context, day, focusedDay) {
+                          return _buildDayCell(
+                            day,
+                            rowHeight,
+                            cellWidth,
+                            circleBg: AppColors.primary,
+                            textColor: AppColors.white,
+                          );
+                        },
+                        outsideBuilder: (context, day, focusedDay) {
+                          return _buildDayCell(
+                            day,
+                            rowHeight,
+                            cellWidth,
+                            textColor: AppColors.gray300,
+                            isOutside: true,
+                          );
+                        },
+                        markerBuilder: (context, day, events) {
+                          return const SizedBox.shrink();
+                        },
+                      ),
+                      onDaySelected: (selectedDay, focusedDay) {
+                        setState(() {
+                          _selectedDay = selectedDay;
+                          _focusedDay = focusedDay;
+                        });
+                        _showDayDetail(selectedDay);
                       },
-                      defaultBuilder: (context, day, focusedDay) {
-                        final textColor = day.weekday == DateTime.saturday
-                            ? AppColors.blue
-                            : day.weekday == DateTime.sunday
-                                ? AppColors.primary
-                                : AppColors.gray900;
-                        return _buildDayCell(
-                          day,
-                          rowHeight,
-                          cellWidth,
-                          textColor: textColor,
-                        );
+                      onPageChanged: (focusedDay) {
+                        // 가로 스와이프로 달이 바뀌면 해당 월 일정을 다시 불러온다.
+                        // (예전엔 _focusedDay 만 갱신하고 재조회를 안 해, 스와이프로 이동한
+                        //  달엔 일정이 안 뜨다가 다른 화면을 갔다 와야 보이던 버그가 있었다.)
+                        final monthChanged =
+                            focusedDay.year != _focusedDay.year ||
+                                focusedDay.month != _focusedDay.month;
+                        setState(() => _focusedDay = focusedDay);
+                        if (monthChanged) _loadSchedules();
                       },
-                      todayBuilder: (context, day, focusedDay) {
-                        // 오늘 = coral 라운드 스퀘어 강조 (기존 검정 원에서 변경).
-                        return _buildDayCell(
-                          day,
-                          rowHeight,
-                          cellWidth,
-                          circleBg: AppColors.primary,
-                          textColor: AppColors.white,
-                          squareHighlight: true,
-                        );
-                      },
-                      selectedBuilder: (context, day, focusedDay) {
-                        return _buildDayCell(
-                          day,
-                          rowHeight,
-                          cellWidth,
-                          circleBg: AppColors.primary,
-                          textColor: AppColors.white,
-                        );
-                      },
-                      outsideBuilder: (context, day, focusedDay) {
-                        return _buildDayCell(
-                          day,
-                          rowHeight,
-                          cellWidth,
-                          textColor: AppColors.gray300,
-                          isOutside: true,
-                        );
-                      },
-                      markerBuilder: (context, day, events) {
-                        return const SizedBox.shrink();
-                      },
-                    ),
-                    onDaySelected: (selectedDay, focusedDay) {
-                      setState(() {
-                        _selectedDay = selectedDay;
-                        _focusedDay = focusedDay;
-                      });
-                      _showDayDetail(selectedDay);
-                    },
-                    onPageChanged: (focusedDay) {
-                      // 가로 스와이프로 달이 바뀌면 해당 월 일정을 다시 불러온다.
-                      // (예전엔 _focusedDay 만 갱신하고 재조회를 안 해, 스와이프로 이동한
-                      //  달엔 일정이 안 뜨다가 다른 화면을 갔다 와야 보이던 버그가 있었다.)
-                      final monthChanged =
-                          focusedDay.year != _focusedDay.year ||
-                              focusedDay.month != _focusedDay.month;
-                      setState(() => _focusedDay = focusedDay);
-                      if (monthChanged) _loadSchedules();
-                    },
-                  );
-                  // 셀을 키웠을 때 6주가 화면보다 길어지면 세로 스크롤로 처리.
-                  return SingleChildScrollView(
-                    physics: const ClampingScrollPhysics(),
-                    child: monthCalendar,
-                  );
-                },
+                    );
+                    // 셀을 키웠을 때 6주가 화면보다 길어지면 세로 스크롤로 처리.
+                    return SingleChildScrollView(
+                      physics: const ClampingScrollPhysics(),
+                      child: monthCalendar,
+                    );
+                  },
+                ),
               ),
             ),
           ],
-        ),
-      ),
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 60, right: 20),
-        child: SizedBox(
-          width: 68,
-          height: 68,
-          child: FloatingActionButton(
-            onPressed: () =>
-                Navigator.of(context).pushNamed('/add-schedule').then((_) => _loadSchedules()),
-            backgroundColor: AppColors.primary,
-            shape: const CircleBorder(),
-            elevation: 4,
-            child: const Icon(Icons.add, color: AppColors.white, size: 30),
-          ),
         ),
       ),
       bottomNavigationBar: const AppBottomNavBar(currentIndex: 1),
@@ -1941,7 +1927,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                         Text(
                           _formatDayLabel(day),
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 20,
                             color: AppColors.gray900,
@@ -1951,7 +1937,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                         Text(
                           '일정 ${schedules.length}개',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray500,
@@ -1988,8 +1974,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                         padding: EdgeInsets.only(
                           left: 20,
                           right: 24,
-                          bottom:
-                              MediaQuery.of(context).padding.bottom + 16,
+                          bottom: MediaQuery.of(context).padding.bottom + 16,
                         ),
                         itemCount: sorted.length,
                         itemBuilder: (context, index) =>
@@ -2035,7 +2020,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                 railTop,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 11,
                   color: schedule.color,
@@ -2086,7 +2071,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                   Text(
                     timeText,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 11,
                       color: color,
@@ -2096,7 +2081,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                   Text(
                     schedule.title,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: AppColors.gray900,
@@ -2114,7 +2099,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                         Text(
                           formatWon(schedule.expenseTotal),
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 12,
                             color: AppColors.ledgerInk,
@@ -2129,8 +2114,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
             // 공휴일은 참석자 대신 '공휴일' 배지를 보여준다(수정 불가 표시).
             if (schedule.isHoliday)
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.15),
                   borderRadius: BorderRadius.circular(999),
@@ -2138,7 +2122,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                 child: Text(
                   '공휴일',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 11,
                     color: color,
@@ -2170,7 +2154,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
             child: Text(
               hiddenReasonMessage(schedule.hiddenReason, noun: '일정'),
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 13,
                 color: AppColors.gray500,
@@ -2196,7 +2180,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
           Text(
             '일정이 없어요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 14,
               color: AppColors.gray400,
@@ -2253,7 +2237,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
       child: Text(
         name.isNotEmpty ? name[0] : '?',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 12,
           color: color,

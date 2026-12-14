@@ -147,7 +147,7 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
             title: const Text(
               '이미 풀린 문제예요',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 17,
                 color: AppColors.gray900,
@@ -156,7 +156,7 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
             content: const Text(
               '이미 다른 멤버가 푼 문제입니다.\n새로운 퀴즈를 불러올게요.',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -172,7 +172,7 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
                 child: const Text(
                   '확인',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: AppColors.primary,
@@ -218,7 +218,7 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
         title: Text(
           widget.isPractice ? '다시 풀기' : '퀴즈 풀기',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -300,7 +300,7 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
                 Text(
                   q.question,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 19,
                     height: 1.4,
@@ -311,7 +311,7 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
                 Text(
                   '${q.authorName} 님이 출제',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
                     color: AppColors.gray500,
@@ -345,7 +345,7 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
                   Text(
                     '남은 퀴즈 ${q.remainingCount}개',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w600,
                       fontSize: 13,
                       color: AppColors.gray500,
@@ -371,7 +371,7 @@ class _CharacterQuizPlayScreenState extends State<CharacterQuizPlayScreen> {
                     child: Text(
                       _submitting ? '제출 중...' : '제출하기',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                       ),
@@ -405,7 +405,7 @@ class _CategoryChip extends StatelessWidget {
           child: Text(
             text,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 12,
               color: AppColors.primary,
@@ -423,7 +423,7 @@ class _CategoryChip extends StatelessWidget {
           child: Text(
             'EXP x$multiplier',
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 12,
               color: AppColors.gray900,
@@ -482,7 +482,7 @@ class _OptionTile extends StatelessWidget {
                 child: Text(
                   '$index',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: selected ? Colors.white : AppColors.gray700,
@@ -494,7 +494,7 @@ class _OptionTile extends StatelessWidget {
                 child: Text(
                   label,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 15,
                     color: AppColors.gray900,
@@ -528,7 +528,7 @@ class _Empty extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 height: 1.6,
@@ -561,7 +561,7 @@ class _ErrorRetry extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -573,7 +573,7 @@ class _ErrorRetry extends StatelessWidget {
               child: const Text(
                 '다시 시도',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.primary,

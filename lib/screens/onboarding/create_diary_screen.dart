@@ -5,6 +5,7 @@ import '../../core/network/error_message.dart';
 import '../../features/group_room/models/group_room_models.dart';
 import '../../features/upload/models/upload_models.dart';
 import '../../theme/colors.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/primary_button.dart';
 import '../../widgets/image_pick_helper.dart';
@@ -25,18 +26,20 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
   static const List<int?> _presets = [2, 4, 6, 8, 10, null];
 
   File? _pickedImage;
+
   /// edit 모드에서 prefill 된 기존 썸네일 URL.
   String? _existingThumbnailUrl;
+
   /// _existingThumbnailUrl 을 사용자가 명시적으로 제거했는지.
   bool _removedExistingImage = false;
 
   bool _submitting = false;
   bool _loadingExisting = false;
+
   /// edit 모드에서 서버 측 현재 인원수 (이 값보다 적게 설정 불가).
   int _currentMemberCount = 1;
 
-  bool get _canCreate =>
-      _nameController.text.trim().isNotEmpty && !_submitting;
+  bool get _canCreate => _nameController.text.trim().isNotEmpty && !_submitting;
 
   @override
   void initState() {
@@ -111,16 +114,16 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
         title: const Text(
           '인원 변경 불가',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: Text(
           '현재 $_currentMemberCount명이 참여 중이에요.\n참여 인원보다 적게 설정할 수 없어요.',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             color: AppColors.gray700,
@@ -132,7 +135,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
             child: const Text(
               '확인',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -171,9 +174,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
           maxMembers: _maxMembers,
           thumbnailImageId: _pickedImage != null
               ? newImageId
-              : (_removedExistingImage
-                  ? null
-                  : UpdateGroupRoomRequest.unset),
+              : (_removedExistingImage ? null : UpdateGroupRoomRequest.unset),
         );
         final updated = await Di.groupRoomRepository.update(groupId, body);
         if (!mounted) return;
@@ -227,25 +228,22 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
             : Column(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 24, vertical: 8),
+                    padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
                     child: Row(
                       children: [
-                        GestureDetector(
+                        HeaderIconButton(
+                          icon: Icons.arrow_back_ios_new_rounded,
+                          tooltip: '뒤로',
                           onTap: () => Navigator.of(context).pop(),
-                          child: const Icon(
-                            Icons.arrow_back_ios,
-                            size: 14,
-                            color: AppColors.gray900,
-                          ),
                         ),
-                        const SizedBox(width: 16),
+                        const SizedBox(width: 2),
                         const Text(
                           '그룹방',
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w700,
-                            fontSize: 20,
+                          style: const TextStyle(
+                            fontFamily: 'Pretendard',
+                            fontWeight: FontWeight.w800,
+                            fontSize: 22,
+                            letterSpacing: -0.4,
                             color: AppColors.gray900,
                           ),
                         ),
@@ -262,7 +260,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                           const Text(
                             '방 이름',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w600,
                               fontSize: 14,
                               height: 1.3,
@@ -274,7 +272,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                             controller: _nameController,
                             maxLength: 20,
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w400,
                               fontSize: 15,
                               height: 1.4,
@@ -283,13 +281,13 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                             decoration: InputDecoration(
                               hintText: '여행 모임',
                               hintStyle: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w400,
                                 fontSize: 15,
                                 color: AppColors.gray300,
                               ),
                               counterStyle: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontSize: 12,
                                 color: AppColors.gray400,
                               ),
@@ -297,13 +295,13 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                               fillColor: AppColors.gray50,
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                    color: AppColors.gray100),
+                                borderSide:
+                                    const BorderSide(color: AppColors.gray100),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(
-                                    color: AppColors.primary),
+                                borderSide:
+                                    const BorderSide(color: AppColors.primary),
                               ),
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 16,
@@ -318,7 +316,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                               Text(
                                 '대표 이미지',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w600,
                                   fontSize: 14,
                                   height: 1.3,
@@ -329,7 +327,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                               Text(
                                 '(선택)',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w400,
                                   fontSize: 13,
                                   color: AppColors.gray400,
@@ -354,7 +352,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                           const Text(
                             '최대 인원',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w600,
                               fontSize: 14,
                               height: 1.3,
@@ -365,7 +363,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                           const Text(
                             '이 다이어리에 참여할 수 있는 최대 인원을 설정하세요',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w400,
                               fontSize: 12,
                               height: 1.5,
@@ -384,8 +382,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                               border: Border.all(color: AppColors.gray100),
                             ),
                             child: Row(
-                              mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 GestureDetector(
                                   onTap: _decrement,
@@ -396,7 +393,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                                     Text(
                                       '$_maxMembers',
                                       style: const TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w700,
                                         fontSize: 22,
                                         color: AppColors.gray900,
@@ -405,7 +402,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                                     const Text(
                                       '명',
                                       style: TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w400,
                                         fontSize: 12,
                                         color: AppColors.gray500,
@@ -431,8 +428,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                               return Padding(
                                 padding: const EdgeInsets.only(right: 8),
                                 child: GestureDetector(
-                                  onTap: () =>
-                                      _setMaxMembers(preset ?? 99),
+                                  onTap: () => _setMaxMembers(preset ?? 99),
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 12,
@@ -452,7 +448,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                                     child: Text(
                                       label,
                                       style: TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w500,
                                         fontSize: 13,
                                         color: isSelected
@@ -479,19 +475,17 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                                 decoration: BoxDecoration(
                                   color: AppColors.gray50,
                                   borderRadius: BorderRadius.circular(12),
-                                  border:
-                                      Border.all(color: AppColors.gray100),
+                                  border: Border.all(color: AppColors.gray100),
                                 ),
                                 child: const Row(
                                   children: [
                                     Icon(Icons.tune_rounded,
-                                        size: 20,
-                                        color: AppColors.gray700),
+                                        size: 20, color: AppColors.gray700),
                                     SizedBox(width: 10),
                                     Text(
                                       '그룹방 관리',
                                       style: TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14,
                                         color: AppColors.gray900,
@@ -499,8 +493,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                                     ),
                                     Spacer(),
                                     Icon(Icons.arrow_forward_ios,
-                                        size: 14,
-                                        color: AppColors.gray400),
+                                        size: 14, color: AppColors.gray400),
                                   ],
                                 ),
                               ),
@@ -511,7 +504,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                             const Text(
                               '초대 코드',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 14,
                                 height: 1.3,
@@ -540,7 +533,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                                     child: Text(
                                       '그룹방 생성 시 초대 코드가 자동으로\n만들어집니다',
                                       style: TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w400,
                                         fontSize: 13,
                                         height: 1.5,
@@ -575,8 +568,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
   Widget _buildThumbnailBox() {
     if (_pickedImage != null) {
       return _imageWithRemove(
-        Image.file(_pickedImage!,
-            width: 80, height: 80, fit: BoxFit.cover),
+        Image.file(_pickedImage!, width: 80, height: 80, fit: BoxFit.cover),
         () => setState(() => _pickedImage = null),
       );
     }
@@ -598,13 +590,12 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
       child: const Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.camera_alt_outlined,
-              size: 24, color: AppColors.gray400),
+          Icon(Icons.camera_alt_outlined, size: 24, color: AppColors.gray400),
           SizedBox(height: 4),
           Text(
             '사진 추가',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 11,
               color: AppColors.gray400,
@@ -634,8 +625,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                 color: AppColors.gray700,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.close,
-                  size: 12, color: AppColors.white),
+              child: const Icon(Icons.close, size: 12, color: AppColors.white),
             ),
           ),
         ),
