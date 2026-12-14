@@ -120,7 +120,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text(
+            child: Text(
               '양도하기',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -215,7 +215,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                   children: [
                                     Row(
                                       children: [
-                                        const Icon(
+                                        Icon(
                                           Icons.info_outline_rounded,
                                           size: 18,
                                           color: AppColors.primary,
@@ -224,7 +224,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
                                         Expanded(
                                           child: Text(
                                             '$groupName 방장 양도',
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               fontFamily: 'Pretendard',
                                               fontWeight: FontWeight.w700,
                                               fontSize: 14,
@@ -472,7 +472,7 @@ class _TransferOwnerScreenState extends State<TransferOwnerScreen> {
           const SizedBox(height: 12),
           TextButton(
             onPressed: _load,
-            child: const Text(
+            child: Text(
               '다시 시도',
               style: TextStyle(
                 fontFamily: 'Pretendard',

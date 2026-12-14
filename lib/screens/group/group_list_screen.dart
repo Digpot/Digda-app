@@ -119,7 +119,7 @@ class _GroupListScreenState extends State<GroupListScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text(
+            child: Text(
               '복구하기',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -471,7 +471,7 @@ class _EmptyState extends StatelessWidget {
               color: AppColors.primary.withValues(alpha: 0.08),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.auto_stories_rounded,
               size: 44,
               color: AppColors.primary,
@@ -549,7 +549,7 @@ class _GroupLimitGuideDialog extends StatelessWidget {
                 color: AppColors.primary.withValues(alpha: 0.10),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.groups_rounded,
                 size: 34,
                 color: AppColors.primary,
@@ -574,7 +574,7 @@ class _GroupLimitGuideDialog extends StatelessWidget {
                 color: AppColors.primary.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(999),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(Icons.info_outline_rounded,
@@ -705,7 +705,7 @@ class _ErrorView extends StatelessWidget {
         Center(
           child: TextButton(
             onPressed: onRetry,
-            child: const Text(
+            child: Text(
               '다시 시도',
               style: TextStyle(
                 fontFamily: 'Pretendard',

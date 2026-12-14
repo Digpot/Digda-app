@@ -532,6 +532,10 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     });
   }
 
+  /// 칸 높이 [rowHeight] 에 들어가는 일정 행 수(1~3).
+  static int _eventRowsFor(double rowHeight) =>
+      ((rowHeight - 28 - 18) / 18).floor().clamp(1, 3);
+
   Widget _buildDayCell(
     DateTime day,
     double rowHeight,
@@ -551,7 +555,10 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     //    행을 유지해 한 줄로 쭉 이어지고 제목도 구간당 한 번만 뜬다.
     //  · 단일 일정 = 그 날 비어 있는 가장 낮은 행부터 채워(컴팩션) 한산한 날에
     //    허위 "+N" 이 생기지 않게 한다.
-    const int maxEvents = 3;
+    // 칸 높이에 들어가는 만큼만 일정 행을 둔다(날짜 28 + 행당 18 + "+N" 18).
+    // 화면이 작아도 6주가 한 화면에 다 보이게 — 예전엔 3행 고정(칸 최소 100)이라
+    // 배너·카드 여백이 더해지면 달력이 화면을 넘어 스크롤해야 했다.
+    final int maxEvents = _eventRowsFor(rowHeight);
     final weekSun = _weekSunday(day);
     final weekLane = isOutside
         ? <_Schedule, int>{}
@@ -673,7 +680,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
         child: Text(
           formatAmountCompact(amount),
           maxLines: 1,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'Pretendard',
             fontWeight: FontWeight.w800,
             fontSize: 11,
@@ -1659,7 +1666,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                     child: InkWell(
                       borderRadius: BorderRadius.circular(999),
                       onTap: _goToday,
-                      child: const Padding(
+                      child: Padding(
                         padding:
                             EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                         child: Text(
@@ -1696,10 +1703,10 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                     if (_view == _CalView.week) {
                       return _buildWeekView(constraints);
                     }
-                    // 셀 높이는 일정 3개 + "…" 가 들어가도록 처음부터 충분히(최소 100) 확보.
-                    // 화면이 커서 더 여유가 있으면 6주가 화면을 꽉 채우도록 늘린다.
+                    // 6주가 항상 한 화면에 들어가게 칸 높이를 가용 높이로 나눈다. 들어가는 일정 수는
+                    // 칸 높이에 맞춰 줄어든다(_eventRowsFor). 64 미만인 아주 작은 화면만 스크롤.
                     final rowHeight =
-                        ((constraints.maxHeight - 24) / 6).clamp(100.0, 160.0);
+                        ((constraints.maxHeight - 24) / 6).clamp(64.0, 160.0);
                     final cellWidth = constraints.maxWidth / 7;
                     final monthCalendar = TableCalendar(
                       firstDay: DateTime.utc(2020, 1, 1),
@@ -1715,7 +1722,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                       headerVisible: false,
                       daysOfWeekHeight: 24,
                       rowHeight: rowHeight,
-                      calendarStyle: const CalendarStyle(
+                      calendarStyle: CalendarStyle(
                         selectedDecoration: BoxDecoration(
                           color: AppColors.primary,
                           shape: BoxShape.circle,
@@ -1951,7 +1958,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
                       child: Container(
                         width: 36,
                         height: 36,
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: AppColors.primary,
                           shape: BoxShape.circle,
                         ),
@@ -2194,7 +2201,7 @@ class _DayDetailBottomSheet extends StatelessWidget {
   Widget _buildAvatarStack(_Schedule schedule) {
     final participants = schedule.participants.take(3).toList();
     if (participants.isEmpty) return const SizedBox.shrink();
-    const palette = [
+    final palette = [
       AppColors.primary,
       AppColors.blue,
       AppColors.green,

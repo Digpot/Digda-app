@@ -552,7 +552,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
               ),
               child: Text(
                 _rejectNote!,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 12.5,
@@ -611,7 +611,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
               height: 52,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: [Color(0xFFFF9A86), AppColors.primary],
@@ -844,7 +844,7 @@ class _WordChainGameScreenState extends State<WordChainGameScreen> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(999),
-                  borderSide: const BorderSide(color: AppColors.primary),
+                  borderSide: BorderSide(color: AppColors.primary),
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(999),

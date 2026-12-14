@@ -136,7 +136,7 @@ class _CodeInputScreenState extends State<CodeInputScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
+            child: Text(
               '확인',
               style: TextStyle(
                 fontFamily: 'Pretendard',

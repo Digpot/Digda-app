@@ -255,7 +255,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
 
   Widget _body() {
     if (_loading) {
-      return const Center(
+      return Center(
           child: CircularProgressIndicator(
               color: AppColors.primary, strokeWidth: 2));
     }
@@ -293,7 +293,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
               TextButton(
                 onPressed: onAction,
                 child: Text(actionLabel,
-                    style: const TextStyle(color: AppColors.primary)),
+                    style: TextStyle(color: AppColors.primary)),
               ),
           ],
         ),
@@ -543,7 +543,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                           curve: Curves.easeOutCubic,
                           builder: (_, v, __) => Text(
                             '$v',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 52,
@@ -710,7 +710,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                gradient: const LinearGradient(
+                                gradient: LinearGradient(
                                   colors: [AppColors.primary, _coralSoft],
                                 ),
                                 borderRadius: BorderRadius.circular(9),
@@ -815,7 +815,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
 
   Widget _initialText(String s) => Text(
         s,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: 'Pretendard',
           fontWeight: FontWeight.w800,
           fontSize: 16,
@@ -924,7 +924,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                         _miniStat('💬', '${diary.commentCount}'),
                       ],
                       const Spacer(),
-                      const Text(
+                      Text(
                         '일기 보러가기',
                         style: TextStyle(
                           fontFamily: 'Pretendard',
@@ -933,7 +933,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
                           color: AppColors.primary,
                         ),
                       ),
-                      const Icon(Icons.chevron_right_rounded,
+                      Icon(Icons.chevron_right_rounded,
                           size: 18, color: AppColors.primary),
                     ],
                   ),
@@ -968,7 +968,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
   Widget _miniStat(String icon, String value) => Row(
         children: [
           Text(icon,
-              style: const TextStyle(fontSize: 13, color: AppColors.primary)),
+              style: TextStyle(fontSize: 13, color: AppColors.primary)),
           const SizedBox(width: 4),
           Text(
             value,
@@ -1007,7 +1007,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
               color: AppColors.primary.withValues(alpha: 0.55),
             ),
           ),
-          const Text(
+          Text(
             '이달의 이야기',
             style: TextStyle(
               fontFamily: 'Pretendard',
@@ -1039,7 +1039,7 @@ class _HighlightScreenState extends State<HighlightScreen> {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [AppColors.primary, Color(0xFFFF8E72)],
@@ -1117,7 +1117,7 @@ class _FallbackHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -1178,7 +1178,7 @@ class _RingPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
       ..strokeCap = StrokeCap.round
-      ..shader = const SweepGradient(
+      ..shader = SweepGradient(
         startAngle: -math.pi / 2,
         endAngle: math.pi * 1.5,
         colors: [Color(0xFFFF9A8B), AppColors.primary],

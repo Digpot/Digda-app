@@ -19,10 +19,10 @@ class CharacterSpeechBubble extends StatefulWidget {
     super.key,
     required this.text,
     this.speakerLabel,
-    this.accent = AppColors.primary,
+    Color? accent,
     this.tail = BubbleTailDirection.bottomCenter,
     this.maxWidth = 168,
-  });
+  }) : _accent = accent;
 
   final String text;
 
@@ -30,7 +30,8 @@ class CharacterSpeechBubble extends StatefulWidget {
   final String? speakerLabel;
 
   /// 화자 색 — 테두리·라벨·그림자 틴트에 쓰인다.
-  final Color accent;
+  final Color? _accent;
+  Color get accent => _accent ?? AppColors.primary;
 
   final BubbleTailDirection tail;
   final double maxWidth;

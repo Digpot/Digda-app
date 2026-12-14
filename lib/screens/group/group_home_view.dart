@@ -17,6 +17,7 @@ import '../../widgets/notice_banner.dart';
 import '../../widgets/notification_bell_icon.dart';
 import '../../widgets/tap_scale.dart';
 import '../../widgets/winter/winter_decor.dart';
+import 'hero_headline.dart';
 
 /// 그룹 홈의 **표현 계층**. 데이터 로딩·다이얼로그는 `GroupHomeScreen` 이 맡고,
 /// 여기는 받은 값을 그리기만 한다.
@@ -168,7 +169,7 @@ class _GroupHomeViewState extends State<GroupHomeView>
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding:
-                    EdgeInsets.only(top: topPad + (kWinterSeason ? 26 : 4)),
+                    EdgeInsets.only(top: topPad + (isChristmasSeason ? 26 : 4)),
                 children: [
                   _TopBar(
                     group: group,
@@ -192,6 +193,7 @@ class _GroupHomeViewState extends State<GroupHomeView>
                     _pad(_XmasHero(
                       groupName: group.name,
                       today: widget.today,
+                      nextEvent: group.nextEvent,
                       onSchedule: widget.onSchedule,
                       onDiary: widget.onDiary,
                       onUnread: widget.onNotifications,
@@ -260,12 +262,12 @@ class _GroupHomeViewState extends State<GroupHomeView>
               left: 0,
               right: 0,
               top: 0,
-              height: topPad + (kWinterSeason ? 22 : 0),
+              height: topPad + (isChristmasSeason ? 22 : 0),
               child: const IgnorePointer(
                 child: ColoredBox(color: GroupHomeView.background),
               ),
             ),
-            if (kWinterSeason)
+            if (isChristmasSeason)
               Positioned(
                 left: 0,
                 right: 0,
@@ -481,8 +483,8 @@ class _Greeting extends StatelessWidget {
   static String _greeting() {
     final h = DateTime.now().hour;
     if (h < 6) return '늦은 밤이에요 🌙';
-    if (kWinterSeason && h < 11) return '포근한 아침이에요 ❄️';
-    if (kWinterSeason && h < 17) return '따뜻한 겨울 보내요 🎄';
+    if (isChristmasSeason && h < 11) return '포근한 아침이에요 ❄️';
+    if (isChristmasSeason && h < 17) return '따뜻한 겨울 보내요 🎄';
     if (h < 11) return '좋은 아침이에요 ☀️';
     if (h < 17) return '오늘도 반가워요 👋';
     if (h < 21) return '오늘 하루 어땠어요? 🌆';
@@ -883,12 +885,14 @@ class _XmasHero extends StatelessWidget {
   const _XmasHero({
     required this.groupName,
     required this.today,
+    this.nextEvent,
     required this.onSchedule,
     required this.onDiary,
     required this.onUnread,
   });
 
   final String groupName;
+  final HomeNextEvent? nextEvent;
   final TodaySummary today;
   final VoidCallback onSchedule;
   final VoidCallback onDiary;
@@ -897,24 +901,20 @@ class _XmasHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
-    final xmas = kWinterSeason && now.month == 12 && now.day <= 25;
-    final left = 25 - now.day;
-    final colors = kWinterSeason
+    final colors = isChristmasSeason
         ? const [Color(0xFF2C7A5B), Color(0xFF1F5C46), Color(0xFF17473A)]
-        : const [Color(0xFFFF8A80), AppColors.primary, Color(0xFFF0566A)];
+        : [Color(0xFFFF8A80), AppColors.primary, Color(0xFFF0566A)];
 
-    final String kicker;
-    final String headline;
-    if (xmas) {
-      kicker = '🎄 $groupName의 크리스마스';
-      headline = left == 0 ? '메리 크리스마스!' : '크리스마스까지\nD-$left';
-    } else if (kWinterSeason) {
-      kicker = '❄️ $groupName';
-      headline = '따뜻한 연말\n함께 보내요';
-    } else {
-      kicker = groupName;
-      headline = '오늘도\n함께해요';
-    }
+    // 크리스마스 → 새해 → 다음 일정 순으로 D-day 가 이어진다(hero_headline.dart).
+    final h = HeroHeadline.of(
+      now: now,
+      groupName: groupName,
+      christmasSeason: isChristmasSeason,
+      nextEventTitle: nextEvent?.title,
+      nextEventDate: nextEvent?.startDate,
+    );
+    final kicker = h.kicker;
+    final headline = h.headline;
 
     return Container(
       clipBehavior: Clip.antiAlias,
@@ -935,7 +935,7 @@ class _XmasHero extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          if (kWinterSeason) ...[
+          if (isChristmasSeason) ...[
             const Positioned.fill(
                 child: IgnorePointer(child: SnowFall(count: 30))),
             const Positioned(
@@ -960,7 +960,7 @@ class _XmasHero extends StatelessWidget {
             ),
           ],
           Padding(
-            padding: EdgeInsets.fromLTRB(20, kWinterSeason ? 30 : 20, 14, 16),
+            padding: EdgeInsets.fromLTRB(20, isChristmasSeason ? 30 : 20, 14, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1024,11 +1024,13 @@ class _XmasHero extends StatelessWidget {
                               part: MochiCharacterPart.body,
                             ),
                           ),
-                          if (kWinterSeason)
+                          // 모찌와 같은 자리·크기로 겹쳐 정수리에 정확히 씌운다.
+                          if (isChristmasSeason)
                             const Positioned(
-                              left: 25,
-                              top: -1,
-                              child: SantaHat(size: 64, angle: 0.3),
+                              left: -20,
+                              right: -20,
+                              bottom: -20,
+                              child: MochiSantaHat(size: 160),
                             ),
                         ],
                       ),
@@ -1639,7 +1641,7 @@ class _EmptyActivity extends StatelessWidget {
                   color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Text(
+                child: Text(
                   '첫 일기 남기기',
                   style: TextStyle(
                     fontFamily: 'Pretendard',
@@ -1762,7 +1764,7 @@ class _ActivityRow extends StatelessWidget {
                   Container(
                     width: 6,
                     height: 6,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                         color: AppColors.primary, shape: BoxShape.circle),
                   ),
                 ],

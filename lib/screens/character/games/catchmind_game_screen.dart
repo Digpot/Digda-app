@@ -1244,7 +1244,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(999),
-                  borderSide: const BorderSide(color: AppColors.primary),
+                  borderSide: BorderSide(color: AppColors.primary),
                 ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(999),
@@ -1381,7 +1381,7 @@ class _CatchmindGameScreenState extends State<CatchmindGameScreen> {
                       ),
                     Text(
                       '${p.score}점',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 15,

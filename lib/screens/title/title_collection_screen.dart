@@ -73,7 +73,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
 
   Widget _buildBody() {
     if (_loading) {
-      return const Center(
+      return Center(
           child: CircularProgressIndicator(color: AppColors.primary));
     }
     if (_error != null) {
@@ -122,7 +122,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.workspace_premium_rounded,
+              Icon(Icons.workspace_premium_rounded,
                   size: 20, color: AppColors.primary),
               const SizedBox(width: 8),
               const Text(
@@ -137,7 +137,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
               const Spacer(),
               Text(
                 '$owned / $total',
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
@@ -154,7 +154,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
               minHeight: 7,
               backgroundColor: Colors.white,
               valueColor:
-                  const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                  AlwaysStoppedAnimation<Color>(AppColors.primary),
             ),
           ),
         ],

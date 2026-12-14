@@ -8,7 +8,7 @@ ThemeData buildAppTheme() {
     useMaterial3: false,
     fontFamily: 'Pretendard',
     primaryColor: AppColors.primary,
-    colorScheme: const ColorScheme.light(
+    colorScheme: ColorScheme.light(
       primary: AppColors.primary,
       onPrimary: AppColors.white,
       surface: AppColors.white,
@@ -86,24 +86,8 @@ ThemeData buildAppTheme() {
             fontFamily: 'Pretendard', fontWeight: FontWeight.w600),
       ),
     ),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: AppColors.gray50,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      hintStyle: const TextStyle(color: AppColors.gray400),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide.none,
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide.none,
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
-      ),
-    ),
+    // 입력창 전역 테마는 두지 않는다. 일기·댓글 등 입력창마다 자체 디자인이 있어서
+    // 전역 포커스 테두리(빨간 박스)·회색 채움이 그 위에 덧씌워졌었다 (2.6.1 제거).
     dividerTheme: const DividerThemeData(
         color: AppColors.gray100, thickness: 1, space: 1),
     popupMenuTheme: PopupMenuThemeData(
@@ -113,6 +97,6 @@ ThemeData buildAppTheme() {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     progressIndicatorTheme:
-        const ProgressIndicatorThemeData(color: AppColors.primary),
+        ProgressIndicatorThemeData(color: AppColors.primary),
   );
 }

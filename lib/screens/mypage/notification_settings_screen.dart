@@ -283,7 +283,7 @@ class _NotiTipCard extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
-            child: const Icon(Icons.lightbulb_outline,
+            child: Icon(Icons.lightbulb_outline,
                 size: 18, color: AppColors.primary),
           ),
           const SizedBox(width: 12),

@@ -12,6 +12,7 @@ import 'core/update_gate.dart';
 import 'features/title/title_catalog.dart';
 import 'features/title/widgets/title_earned_dialog.dart';
 import 'theme/app_theme.dart';
+import 'theme/season.dart';
 
 class DigdaApp extends StatefulWidget {
   const DigdaApp({super.key});
@@ -143,6 +144,14 @@ class _DigdaAppState extends State<DigdaApp> {
 
   @override
   Widget build(BuildContext context) {
+    // 시즌(어드민 설정)이 스플래시 중에 바뀌면 테마 색을 다시 만든다.
+    return ValueListenableBuilder<Season>(
+      valueListenable: SeasonController.notifier,
+      builder: (context, _, __) => _buildApp(),
+    );
+  }
+
+  Widget _buildApp() {
     return MaterialApp(
       navigatorKey: _navigatorKey,
       navigatorObservers: [appRouteObserver],

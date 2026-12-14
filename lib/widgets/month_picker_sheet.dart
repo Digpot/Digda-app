@@ -276,12 +276,12 @@ class _MonthPickerSheetState extends State<_MonthPickerSheet> {
                   key: const ValueKey('notice'),
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.info_outline_rounded,
+                    Icon(Icons.info_outline_rounded,
                         size: 14, color: AppColors.primary),
                     const SizedBox(width: 6),
                     Text(
                       notice,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 12,

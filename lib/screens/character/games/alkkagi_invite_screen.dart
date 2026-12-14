@@ -220,7 +220,7 @@ class _AlkkagiInviteScreenState extends State<AlkkagiInviteScreen> {
                 ),
                 child: Text(
                   '$_stoneCount개',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 14,

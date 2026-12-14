@@ -10,6 +10,7 @@ class AppConfig {
     this.storeUrlIos = '',
     this.maintenanceEnabled = false,
     this.maintenanceMessage = '',
+    this.seasonTheme,
   });
 
   final bool noticeEnabled;
@@ -29,6 +30,9 @@ class AppConfig {
 
   /// 점검 안내 문구. 빈 값이면 앱 기본 문구.
   final String maintenanceMessage;
+
+  /// 어드민이 고른 시즌 디자인 코드(NONE, CHRISTMAS ...). 구버전 서버면 null.
+  final String? seasonTheme;
 
   static const empty = AppConfig(
     noticeEnabled: false,
@@ -54,6 +58,7 @@ class AppConfig {
       storeUrlIos: json['storeUrlIos'] as String? ?? '',
       maintenanceEnabled: json['maintenanceEnabled'] as bool? ?? false,
       maintenanceMessage: json['maintenanceMessage'] as String? ?? '',
+      seasonTheme: json['seasonTheme'] as String?,
     );
   }
 }
