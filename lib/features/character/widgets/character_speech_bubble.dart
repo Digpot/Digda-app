@@ -108,7 +108,7 @@ class _CharacterSpeechBubbleState extends State<CharacterSpeechBubble>
                     Text(
                       widget.speakerLabel!,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 10,
                         letterSpacing: 0.4,
@@ -122,7 +122,7 @@ class _CharacterSpeechBubbleState extends State<CharacterSpeechBubble>
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
                       height: 1.25,

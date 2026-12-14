@@ -114,7 +114,7 @@ class _PageOne extends StatelessWidget {
                     '모찌를 소개해요!',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 28,
                       color: Colors.white,
@@ -126,7 +126,7 @@ class _PageOne extends StatelessWidget {
                     '디그팟과 함께하는 작은 마스코트,\n모찌예요. 함께 키워볼까요?',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w400,
                       fontSize: 16,
                       color: Colors.white,
@@ -173,7 +173,7 @@ class _PageTwo extends StatelessWidget {
                   Text(
                     '이렇게 키워요',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 24,
                       color: AppColors.primary,
@@ -233,7 +233,7 @@ class _GuideRow extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 15,
                   color: Color(0xFF191F28),
@@ -243,7 +243,7 @@ class _GuideRow extends StatelessWidget {
               Text(
                 body,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 13,
                   height: 1.5,
@@ -316,7 +316,7 @@ class _BottomBar extends StatelessWidget {
               child: Text(
                 isLast ? '시작하기' : '다음',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 17,
                   color: AppColors.primary,

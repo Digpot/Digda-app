@@ -146,7 +146,7 @@ class _GroupGameListScreenState extends State<GroupGameListScreen> {
                                 Text(
                                   '오늘은 뭐 하고 놀까?',
                                   style: TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w800,
                                     fontSize: 16.5,
                                     color: Colors.white,
@@ -156,7 +156,7 @@ class _GroupGameListScreenState extends State<GroupGameListScreen> {
                                 Text(
                                   '그룹원을 초대해 실시간으로 대결해요',
                                   style: TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w500,
                                     fontSize: 12,
                                     color: Color(0xF2FFFFFF),
@@ -211,7 +211,7 @@ class _GroupGameListScreenState extends State<GroupGameListScreen> {
                         const Text(
                           '전체 게임',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 14,
                             color: AppColors.gray900,
@@ -285,7 +285,7 @@ class _GroupGameListScreenState extends State<GroupGameListScreen> {
     return Text(
       text,
       style: TextStyle(
-        fontFamily: 'Inter',
+        fontFamily: 'Pretendard',
         fontWeight: FontWeight.w800,
         fontSize: 14,
         color: color,
@@ -348,7 +348,7 @@ class _InviteCard extends StatelessWidget {
                       title,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
                         color: AppColors.gray900,
@@ -359,7 +359,7 @@ class _InviteCard extends StatelessWidget {
                       subtitle,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 11.5,
                         color: accent,
@@ -444,7 +444,7 @@ class _GameCard extends StatelessWidget {
                             title,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 16,
                               color: AppColors.gray900,
@@ -462,7 +462,7 @@ class _GameCard extends StatelessWidget {
                           child: Text(
                             players,
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w700,
                               fontSize: 10,
                               color: AppColors.primary,
@@ -477,7 +477,7 @@ class _GameCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
                         height: 1.4,

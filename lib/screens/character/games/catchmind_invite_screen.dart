@@ -134,7 +134,7 @@ class _CatchmindInviteScreenState extends State<CatchmindInviteScreen> {
             child: Text(
               label,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 12.5,
                 color: AppColors.gray700,
@@ -167,7 +167,7 @@ class _CatchmindInviteScreenState extends State<CatchmindInviteScreen> {
                         child: Text(
                           text(o),
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 12,
                             color: o == selected
@@ -247,7 +247,7 @@ class _CatchmindInviteScreenState extends State<CatchmindInviteScreen> {
                 _errorMessage!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   color: AppColors.gray700,
@@ -268,7 +268,7 @@ class _CatchmindInviteScreenState extends State<CatchmindInviteScreen> {
             '아직 함께할 그룹원이 없어요.\n그룹에 멤버를 초대한 뒤 즐겨보세요!',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 14,
               height: 1.5,
@@ -289,7 +289,7 @@ class _CatchmindInviteScreenState extends State<CatchmindInviteScreen> {
             child: Text(
               '함께할 그룹원을 모두 골라주세요 (여러 명 가능)',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 13,
                 color: AppColors.gray500,
@@ -364,7 +364,7 @@ class _SelectableMemberTile extends StatelessWidget {
                 child: Text(
                   member.name.isEmpty ? '?' : member.name.characters.first,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
                     color: _accent,
@@ -377,7 +377,7 @@ class _SelectableMemberTile extends StatelessWidget {
                   member.name,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: AppColors.gray900,

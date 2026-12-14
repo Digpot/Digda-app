@@ -16,6 +16,7 @@ import '../../features/character/widgets/mochi_diko_stage.dart';
 import '../../features/title/models/title_models.dart';
 import '../../features/title/title_catalog.dart';
 import '../../features/title/widgets/title_badge.dart';
+import '../../theme/card_style.dart';
 import '../../theme/colors.dart';
 import '../../widgets/app_dialog.dart';
 import '../../widgets/app_bottom_nav_bar.dart';
@@ -456,7 +457,7 @@ class _CharacterMainScreenState extends State<CharacterMainScreen> {
             const Text(
               '모찌 키우기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 20,
                 color: AppColors.gray900,
@@ -536,7 +537,7 @@ class _CharacterMainScreenState extends State<CharacterMainScreen> {
                 Text(
                   def.name,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: def.accent,
@@ -584,7 +585,7 @@ class _CharacterMainScreenState extends State<CharacterMainScreen> {
                 : '탭하거나 꾹 눌러서 쓰다듬어 봐요',
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 12,
               color: AppColors.gray400,
@@ -617,7 +618,7 @@ class _CharacterMainScreenState extends State<CharacterMainScreen> {
               label: const Text(
                 '퀴즈 풀기',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 17,
                 ),
@@ -755,7 +756,7 @@ class _GradientCta extends StatelessWidget {
                 child: Text(
                   label,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
                     color: Colors.white,
@@ -773,7 +774,7 @@ class _GradientCta extends StatelessWidget {
                   child: Text(
                     'Lv.$requiredLevel 해금',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 12,
                       color: Colors.white,
@@ -876,7 +877,7 @@ class _ExhibitCta extends StatelessWidget {
                 child: Text(
                   '디그다 역대 별명 전시관',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
                     color: Colors.white,
@@ -924,7 +925,7 @@ class _QuizCountBubble extends StatelessWidget {
               Text(
                 '지금 풀 수 있는 퀴즈 $count개!',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: Colors.white,
@@ -996,7 +997,7 @@ class _MasterGameCta extends StatelessWidget {
                     Text(
                       title,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 18,
                         color: Colors.white,
@@ -1007,7 +1008,7 @@ class _MasterGameCta extends StatelessWidget {
                     Text(
                       subtitle,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w500,
                         fontSize: 11,
                         color: Colors.white,
@@ -1039,10 +1040,15 @@ class _MiniTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.gray50,
-      borderRadius: BorderRadius.circular(14),
+      color: AppColors.white,
+      elevation: 3,
+      shadowColor: const Color(0x22191F28),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: Color(0xFFF0F1F4)),
+      ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(18),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -1052,7 +1058,7 @@ class _MiniTile extends StatelessWidget {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color: AppColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Icon(icon, color: AppColors.primary, size: 20),
@@ -1063,7 +1069,7 @@ class _MiniTile extends StatelessWidget {
                   label,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: AppColors.gray900,
@@ -1088,18 +1094,7 @@ class _StatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.gray100),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
+      decoration: softCard(radius: 24),
       child: Column(
         children: [
           Row(
@@ -1114,7 +1109,7 @@ class _StatusCard extends StatelessWidget {
                 child: Text(
                   'Lv. ${state.level}',
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: AppColors.white,
@@ -1127,7 +1122,7 @@ class _StatusCard extends StatelessWidget {
                   state.stageDisplayName,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 16,
                     color: AppColors.gray900,
@@ -1157,7 +1152,7 @@ class _StatusCard extends StatelessWidget {
                       child: const Text(
                         'C',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 10,
                           color: Colors.white,
@@ -1168,7 +1163,7 @@ class _StatusCard extends StatelessWidget {
                     Text(
                       '${state.coin}',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 13.5,
                         color: AppColors.gray900,
@@ -1204,7 +1199,7 @@ class _StatusCard extends StatelessWidget {
             Text(
               'Lv.20 · 진화 시험에 도전하세요',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 12.5,
                 color: AppColors.gray900,
@@ -1233,7 +1228,7 @@ class _StatusCard extends StatelessWidget {
             Text(
               '마스터 도달!',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 12.5,
                 color: Colors.white,
@@ -1270,7 +1265,7 @@ class _StatusCard extends StatelessWidget {
             const Text(
               'EXP',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 10.5,
                 letterSpacing: 0.5,
@@ -1281,7 +1276,7 @@ class _StatusCard extends StatelessWidget {
             Text(
               '${state.exp} / ${state.expForNextLevel}',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 11.5,
                 color: AppColors.gray600,
@@ -1313,7 +1308,7 @@ class _ErrorRetry extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray700,
@@ -1325,7 +1320,7 @@ class _ErrorRetry extends StatelessWidget {
               child: const Text(
                 '다시 시도',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: AppColors.primary,
@@ -1376,7 +1371,7 @@ class _CharacterInfoSheet extends StatelessWidget {
             const Text(
               '모찌 키우기란?',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
                 color: AppColors.gray900,
@@ -1388,7 +1383,7 @@ class _CharacterInfoSheet extends StatelessWidget {
               '경험치를 모아 레벨업하면 진화 단계가 바뀌고,\n'
               '코인을 모아 상점에서 모자·안경·스킨 같은 아이템을 해금하고\n원하는 조합으로 모찌를 꾸며줄 수 있어요.',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w400,
                 fontSize: 14,
                 height: 1.6,
@@ -1432,7 +1427,7 @@ class _CharacterInfoSheet extends StatelessWidget {
                 label: const Text(
                   '모찌 소개 다시 보기',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: AppColors.primary,
@@ -1485,7 +1480,7 @@ class _MochiCaptureCard extends StatelessWidget {
             Text(
               state.stageDisplayName,
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w800,
                 fontSize: 22,
                 color: AppColors.gray900,
@@ -1495,7 +1490,7 @@ class _MochiCaptureCard extends StatelessWidget {
             Text(
               'Lv. ${state.level}',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -1518,7 +1513,7 @@ class _MochiCaptureCard extends StatelessWidget {
                     Text(
                       def.name,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 14,
                         color: def.accent,
@@ -1532,7 +1527,7 @@ class _MochiCaptureCard extends StatelessWidget {
             const Text(
               '디그팟',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
                 letterSpacing: 1.0,
@@ -1622,7 +1617,7 @@ class _DownloadSheet extends StatelessWidget {
               child: Text(
                 '모찌 사진 저장',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 18,
                   color: AppColors.gray900,
@@ -1635,7 +1630,7 @@ class _DownloadSheet extends StatelessWidget {
               child: Text(
                 '레벨을 올리면 저장할 수 있는 사진이 늘어나요',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
                   fontSize: 12,
                   color: AppColors.gray500,
@@ -1688,10 +1683,15 @@ class _DownloadOption extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: unlocked ? AppColors.gray50 : AppColors.gray100,
-      borderRadius: BorderRadius.circular(14),
+      color: unlocked ? AppColors.white : AppColors.gray100,
+      elevation: 3,
+      shadowColor: const Color(0x22191F28),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: Color(0xFFF0F1F4)),
+      ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(18),
         onTap: unlocked ? onTap : null,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
@@ -1721,7 +1721,7 @@ class _DownloadOption extends StatelessWidget {
                     Text(
                       title,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: unlocked ? AppColors.gray900 : AppColors.gray500,
@@ -1731,7 +1731,7 @@ class _DownloadOption extends StatelessWidget {
                     Text(
                       unlocked ? subtitle : 'Lv.$requiredLevel 달성 시 해금',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
                         color: unlocked ? AppColors.gray500 : AppColors.gray400,
@@ -1783,7 +1783,7 @@ class _InfoRow extends StatelessWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: AppColors.gray900,
@@ -1793,7 +1793,7 @@ class _InfoRow extends StatelessWidget {
                 Text(
                   body,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 13,
                     height: 1.55,

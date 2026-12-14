@@ -175,7 +175,7 @@ class _ExploreSpotExtrasState extends State<ExploreSpotExtras>
                         Text(
                           _shiny ? '반짝이 기념품 획득!' : '기념품을 획득했어요!',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 14.5,
                             color: accent,
@@ -191,7 +191,7 @@ class _ExploreSpotExtrasState extends State<ExploreSpotExtras>
                     Text(
                       '${widget.spotName} 스탬프',
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                         color: Colors.white,
@@ -204,7 +204,7 @@ class _ExploreSpotExtrasState extends State<ExploreSpotExtras>
                         Text(
                           complete ? '탐험 도감 완성' : '탐험 도감',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
                             fontSize: 11,
                             color: Colors.white.withValues(alpha: 0.7),
@@ -214,7 +214,7 @@ class _ExploreSpotExtrasState extends State<ExploreSpotExtras>
                         Text(
                           '${widget.collected}/${widget.total}',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 11.5,
                             color: complete ? const Color(0xFFFCD34D) : accent,
@@ -263,7 +263,7 @@ class _ExploreSpotExtrasState extends State<ExploreSpotExtras>
           child: Text(
             '✨ 반짝이 도장을 이미 찍었어요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 13,
               color: Colors.white.withValues(alpha: 0.75),
@@ -308,7 +308,7 @@ class _ExploreSpotExtrasState extends State<ExploreSpotExtras>
                         Text(
                           '광고 불러오는 중...',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 14.5,
                             color: Colors.black87,
@@ -324,7 +324,7 @@ class _ExploreSpotExtrasState extends State<ExploreSpotExtras>
                         const Text(
                           '광고 보고 반짝이 도장 찍기',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 14.5,
                           ),
@@ -340,7 +340,7 @@ class _ExploreSpotExtrasState extends State<ExploreSpotExtras>
                           child: const Text(
                             '리워드',
                             style: TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w800,
                               fontSize: 10,
                             ),
@@ -358,7 +358,7 @@ class _ExploreSpotExtrasState extends State<ExploreSpotExtras>
               '광고를 불러오지 못했어요. 잠시 후 다시 시도해주세요.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 11.5,
                 color: Colors.white.withValues(alpha: 0.55),

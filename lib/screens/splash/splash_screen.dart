@@ -89,7 +89,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     const Text(
                       '디그팟',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 32,
                         height: 1.1,
@@ -101,7 +101,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     const Text(
                       '디지털 그룹 포켓',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
                         height: 1.2,
@@ -112,7 +112,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     const Text(
                       'DIGITAL  GROUP  POCKET',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w500,
                         fontSize: 10,
                         letterSpacing: 3.2,

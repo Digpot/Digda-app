@@ -204,7 +204,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
               const Text(
                 '오천 년 역사 완전 정복!',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
                   color: Colors.white,
@@ -215,7 +215,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                 '고조선부터 대한민국까지,\n모찌가 시간여행을 완주했어요.\n진짜 역사 박사네요!',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13.5,
                   height: 1.55,
@@ -239,7 +239,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                   child: const Text(
                     '최고야!',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                     ),
@@ -350,7 +350,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                   s.name,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 13.5,
                     color: Colors.white,
@@ -363,7 +363,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                   s.period,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 10,
                     color: s.glow.withValues(alpha: 0.95),
@@ -385,7 +385,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                     child: Text(
                       '탐험 완료 ✓',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 10,
                         color: s.glow,
@@ -464,7 +464,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
               child: Text(
                 '🔍 ${s.name} 탐험하기',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: Colors.white,
@@ -510,7 +510,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                   const Text(
                     '한국의 역사 탐험',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 19,
                       color: Colors.white,
@@ -539,7 +539,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                         child: Text(
                           '${done >= total ? '🏆' : '📜'} $done/$total',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 12.5,
                             color: done >= total
@@ -569,7 +569,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                   child: Text(
                     '🕰 지금은 ${era.name} · ${era.period}',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 11.5,
                       color: era.glow,
@@ -631,7 +631,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 12,
                       color: target.glow,
@@ -671,7 +671,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
               Text(
                 '시간여행 조종법',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 16,
                   color: Colors.white,
@@ -684,7 +684,7 @@ class _KoreaExploreScreenState extends State<KoreaExploreScreen>
                 '고조선부터 대한민국까지 일곱 시대를 찾아가 보세요.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 13,
                   height: 1.55,
@@ -1006,7 +1006,7 @@ class _KoreaWorldPainter extends CustomPainter {
         text: TextSpan(
           text: era.name,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w800,
             fontSize: 64,
             letterSpacing: 8,
@@ -2051,7 +2051,7 @@ class _EraSheet extends StatelessWidget {
                               child: Text(
                                 '🕰 ${s.period}',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 11,
                                   color: s.glow,
@@ -2062,7 +2062,7 @@ class _EraSheet extends StatelessWidget {
                             Text(
                               '${s.name} 도착!',
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w800,
                                 fontSize: 21,
                                 color: Colors.white,
@@ -2072,7 +2072,7 @@ class _EraSheet extends StatelessWidget {
                             Text(
                               s.tagline,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w600,
                                 fontSize: 13,
                                 color: Color(0xFFE7CBA9),
@@ -2103,7 +2103,7 @@ class _EraSheet extends StatelessWidget {
                                 Text(
                                   stat.$1,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w600,
                                     fontSize: 11,
                                     color: Color(0xFFC9A87F),
@@ -2114,7 +2114,7 @@ class _EraSheet extends StatelessWidget {
                                   stat.$2,
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
-                                    fontFamily: 'Inter',
+                                    fontFamily: 'Pretendard',
                                     fontWeight: FontWeight.w800,
                                     fontSize: 12,
                                     color: Colors.white,
@@ -2134,7 +2134,7 @@ class _EraSheet extends StatelessWidget {
                     child: Text(
                       s.story,
                       style: const TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w500,
                         fontSize: 13.5,
                         height: 1.65,
@@ -2174,7 +2174,7 @@ class _EraSheet extends StatelessWidget {
                                     Text(
                                       p.$2,
                                       style: const TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w800,
                                         fontSize: 13.5,
                                         color: Colors.white,
@@ -2184,7 +2184,7 @@ class _EraSheet extends StatelessWidget {
                                     Text(
                                       p.$3,
                                       style: const TextStyle(
-                                        fontFamily: 'Inter',
+                                        fontFamily: 'Pretendard',
                                         fontWeight: FontWeight.w500,
                                         fontSize: 12,
                                         height: 1.4,
@@ -2242,7 +2242,7 @@ class _EraSheet extends StatelessWidget {
                             child: Text(
                               name,
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 12,
                                 color: s.glow,
@@ -2287,7 +2287,7 @@ class _EraSheet extends StatelessWidget {
                       child: const Text(
                         '다음 시대로!',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 16,
                         ),
@@ -2335,7 +2335,7 @@ class _EraCard extends StatelessWidget {
               Text(
                 title,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: Colors.white,
@@ -2421,7 +2421,7 @@ class _EraTimelineRow extends StatelessWidget {
                         child: Text(
                           year,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 11,
                             color: dotColor,
@@ -2433,7 +2433,7 @@ class _EraTimelineRow extends StatelessWidget {
                         child: Text(
                           war ? '⚔️ $title' : title,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 13.5,
                             color: Colors.white,
@@ -2446,7 +2446,7 @@ class _EraTimelineRow extends StatelessWidget {
                   Text(
                     desc,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 12.5,
                       height: 1.5,
@@ -2525,7 +2525,7 @@ class _EraQuizCardState extends State<_EraQuizCard> {
               Text(
                 '깜짝 역사 퀴즈',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: accent,
@@ -2537,7 +2537,7 @@ class _EraQuizCardState extends State<_EraQuizCard> {
           Text(
             widget.question,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 14,
               height: 1.5,
@@ -2579,7 +2579,7 @@ class _EraQuizCardState extends State<_EraQuizCard> {
                       child: Text(
                         opt,
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
                           color: Colors.white,
@@ -2601,7 +2601,7 @@ class _EraQuizCardState extends State<_EraQuizCard> {
               child: Text(
                 _correct ? '🎉 정답! 역사 박사 모찌 인정!' : '아쉬워요! 정답을 확인해 보세요.',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 13,
                   color: _correct

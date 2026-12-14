@@ -90,7 +90,7 @@ class _MaintenanceDialogState extends State<_MaintenanceDialog> {
             child: Text(
               '서버 업데이트 중이에요',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 17,
                 color: AppColors.gray900,
@@ -102,7 +102,7 @@ class _MaintenanceDialogState extends State<_MaintenanceDialog> {
       content: Text(
         widget.message,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 14,
           height: 1.5,
@@ -134,7 +134,7 @@ class _MaintenanceDialogState extends State<_MaintenanceDialog> {
                 : const Text(
                     '다시 확인',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: AppColors.white,

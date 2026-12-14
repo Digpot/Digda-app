@@ -91,7 +91,7 @@ class _CodeGenerateScreenState extends State<CodeGenerateScreen> {
                     const Text(
                       '초대 코드가 생성됐어요!',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 20,
                         height: 1.3,
@@ -110,7 +110,7 @@ class _CodeGenerateScreenState extends State<CodeGenerateScreen> {
                         child: Text(
                           code,
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 36,
                             letterSpacing: 6,
@@ -142,7 +142,7 @@ class _CodeGenerateScreenState extends State<CodeGenerateScreen> {
                       child: Text(
                         '상대방이 이 코드를 입력하면 연결돼요',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w400,
                           fontSize: 13,
                           color: AppColors.gray500,
@@ -154,7 +154,7 @@ class _CodeGenerateScreenState extends State<CodeGenerateScreen> {
                       child: Text(
                         '코드는 24시간 후 만료됩니다',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w400,
                           fontSize: 12,
                           color: AppColors.gray400,

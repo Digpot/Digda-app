@@ -83,7 +83,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
           children: [
             Text(_error!,
                 style: const TextStyle(
-                    fontFamily: 'Inter', fontSize: 13, color: AppColors.gray500)),
+                    fontFamily: 'Pretendard', fontSize: 13, color: AppColors.gray500)),
             const SizedBox(height: 12),
             TextButton(onPressed: _load, child: const Text('다시 시도')),
           ],
@@ -128,7 +128,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
               const Text(
                 '내 칭호',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 16,
                   color: AppColors.gray900,
@@ -138,7 +138,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
               Text(
                 '$owned / $total',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: AppColors.primary,
@@ -173,7 +173,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
           Text(
             cat.label,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 14,
               color: AppColors.gray700,
@@ -223,7 +223,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 11.5,
                 height: 1.2,
@@ -236,7 +236,7 @@ class _TitleCollectionScreenState extends State<TitleCollectionScreen> {
                 _shortDate(e.earnedAt),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 10,
                   color: AppColors.gray400,
@@ -360,7 +360,7 @@ class _TitleDetailSheetState extends State<_TitleDetailSheet> {
                   Text(
                     _isEarned ? def.name : '???',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 20,
                       color: _isEarned ? AppColors.gray900 : AppColors.gray400,
@@ -371,7 +371,7 @@ class _TitleDetailSheetState extends State<_TitleDetailSheet> {
                     def.description,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 13,
                       color: AppColors.gray500,
@@ -404,7 +404,7 @@ class _TitleDetailSheetState extends State<_TitleDetailSheet> {
                       _earnedText,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 12.5,
                         color: accent,
@@ -443,7 +443,7 @@ class _TitleDetailSheetState extends State<_TitleDetailSheet> {
                   label: Text(
                     _sharing ? '준비 중...' : '칭호 이미지 저장',
                     style: const TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 15,
                       color: AppColors.white,

@@ -161,7 +161,7 @@ class _AppGuideScreenState extends State<AppGuideScreen> {
                             child: const Text(
                               '건너뛰기',
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w500,
                                 fontSize: 14,
                                 color: AppColors.gray500,
@@ -225,7 +225,7 @@ class _AppGuideScreenState extends State<AppGuideScreen> {
                       child: Text(
                         isLastPage ? (data.cta ?? '시작하기') : '다음',
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w700,
                           fontSize: 16,
                           color: AppColors.white,
@@ -254,7 +254,7 @@ class _AppGuideScreenState extends State<AppGuideScreen> {
           Text(
             data.eyebrow,
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 13,
               letterSpacing: 1.5,
@@ -265,7 +265,7 @@ class _AppGuideScreenState extends State<AppGuideScreen> {
           Text(
             data.title,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 26,
               height: 1.3,
@@ -277,7 +277,7 @@ class _AppGuideScreenState extends State<AppGuideScreen> {
           Text(
             data.body,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w500,
               fontSize: 15,
               height: 1.6,
@@ -426,7 +426,7 @@ class _WelcomeIllo extends StatelessWidget {
       child: Text(
         text,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 13,
           color: AppColors.gray800,
@@ -467,7 +467,7 @@ class _InviteIllo extends StatelessWidget {
               const Text(
                 '초대코드',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
                   color: AppColors.gray500,
@@ -480,7 +480,7 @@ class _InviteIllo extends StatelessWidget {
                   Text(
                     'A8K-2F9',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 26,
                       letterSpacing: 3,
@@ -544,7 +544,7 @@ class _InviteIllo extends StatelessWidget {
       child: Text(
         letter,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 15,
           color: AppColors.white,
@@ -611,7 +611,7 @@ class _DiaryIllo extends StatelessWidget {
                   const SizedBox(width: 4),
                   const Text('3',
                       style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: AppColors.gray500)),
@@ -621,7 +621,7 @@ class _DiaryIllo extends StatelessWidget {
                   const SizedBox(width: 4),
                   const Text('2',
                       style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: AppColors.gray500)),
@@ -697,7 +697,7 @@ class _CalendarIllo extends StatelessWidget {
           const Text(
             '6월',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w800,
               fontSize: 16,
               color: AppColors.gray900,
@@ -763,7 +763,7 @@ class _CalendarIllo extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 12,
               color: AppColors.gray700,
@@ -848,7 +848,7 @@ class _FootprintIllo extends StatelessWidget {
                 Text(
                   '여행가 칭호 획득!',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 13,
                     color: accent,
@@ -1026,7 +1026,7 @@ class _MochiLevelUpIllo extends StatelessWidget {
                 const SizedBox(width: 5),
                 Text('Lv.5',
                     style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
                         color: data.accent)),
@@ -1045,14 +1045,14 @@ class _MochiLevelUpIllo extends StatelessWidget {
               children: const [
                 Text('Q',
                     style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
                         color: AppColors.gray900)),
                 SizedBox(width: 6),
                 Text('오늘의 퀴즈',
                     style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
                         color: AppColors.gray700)),

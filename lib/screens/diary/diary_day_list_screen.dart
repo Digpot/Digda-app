@@ -80,16 +80,16 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
         title: const Text(
           '대표 썸네일 변경',
           style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w700,
-            fontSize: 17,
+            fontFamily: 'Pretendard',
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
             color: AppColors.gray900,
           ),
         ),
         content: Text(
           '\'${diary.title}\' 일기를 이 날의 대표 썸네일로 지정할까요?\n캘린더에 이 일기가 표시돼요.',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w400,
             fontSize: 14,
             height: 1.5,
@@ -102,7 +102,7 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
             child: const Text(
               '취소',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
                 color: AppColors.gray500,
@@ -114,7 +114,7 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
             child: const Text(
               '지정하기',
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: AppColors.primary,
@@ -181,13 +181,14 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
         backgroundColor: AppColors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.gray900),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              size: 20, color: AppColors.gray900),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           '${d.month}월 ${d.day}일 일기',
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontWeight: FontWeight.w700,
             fontSize: 17,
             color: AppColors.gray900,
@@ -214,7 +215,7 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
                     child: const Text(
                       '나도 이 날 일기 쓰기',
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: AppColors.white,
@@ -247,7 +248,7 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
                 _error!,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   color: AppColors.gray700,
@@ -259,7 +260,7 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
                 child: const Text(
                   '다시 시도',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: AppColors.primary,
@@ -277,7 +278,7 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
         child: Text(
           '이 날 작성된 일기가 없어요',
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontSize: 13,
             color: AppColors.gray500,
           ),
@@ -297,7 +298,7 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
               child: Text(
                 '총 ${day.diaries.length}편 · 대표 썸네일은 캘린더에 표시돼요',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 12,
                   color: AppColors.gray500,
@@ -313,8 +314,9 @@ class _DiaryDayListScreenState extends State<DiaryDayListScreen> {
               diary: diary,
               isRepresentative: isRep,
               onTap: diary.hidden ? null : () => _openDetail(diary),
-              onSetRepresentative:
-                  (diary.hidden || isRep) ? null : () => _changeRepresentative(diary),
+              onSetRepresentative: (diary.hidden || isRep)
+                  ? null
+                  : () => _changeRepresentative(diary),
             ),
           );
         },
@@ -412,7 +414,7 @@ class _DayDiaryCard extends StatelessWidget {
                               child: const Text(
                                 '대표',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w700,
                                   fontSize: 10,
                                   color: AppColors.primary,
@@ -430,7 +432,7 @@ class _DayDiaryCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 15,
                                 color: hidden
@@ -453,7 +455,7 @@ class _DayDiaryCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w500,
                                 fontSize: 12,
                                 color: AppColors.gray500,
@@ -471,7 +473,7 @@ class _DayDiaryCard extends StatelessWidget {
                           Text(
                             '${diary.likeCount}',
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontSize: 11,
                               color: AppColors.gray500,
                             ),
@@ -483,7 +485,7 @@ class _DayDiaryCard extends StatelessWidget {
                           Text(
                             '${diary.commentCount}',
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontSize: 11,
                               color: AppColors.gray500,
                             ),

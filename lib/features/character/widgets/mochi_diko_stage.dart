@@ -225,7 +225,7 @@ class _CareButtonState extends State<_CareButton> {
               child: Text(
                 widget.label,
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w700,
                   fontSize: 10,
                   color: AppColors.gray700,

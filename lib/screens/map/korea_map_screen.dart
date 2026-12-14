@@ -434,7 +434,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                   const Text(
                     '지도 채우는 법',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w800,
                       fontSize: 19,
                       color: AppColors.white,
@@ -444,7 +444,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                   Text(
                     '우리가 다녀온 곳을 코랄빛으로 물들여요',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w500,
                       fontSize: 12.5,
                       color: Colors.white.withValues(alpha: 0.92),
@@ -500,7 +500,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                   child: const Text(
                     '알겠어요',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 16,
                     ),
@@ -539,7 +539,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                 Text(
                   title,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 14.5,
                     color: AppColors.gray900,
@@ -549,7 +549,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                 Text(
                   body,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w400,
                     fontSize: 12.5,
                     height: 1.45,
@@ -617,7 +617,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
             Text(
               _error ?? '지도를 불러오지 못했어요',
               style: const TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontSize: 13,
                 color: AppColors.gray500,
               ),
@@ -820,7 +820,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
             Text(
               g == null ? '전체' : _groupDisplayName(g),
               style: TextStyle(
-                fontFamily: 'Inter',
+                fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 12.5,
                 color: active ? AppColors.white : AppColors.gray700,
@@ -871,7 +871,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                 Text(
                   '북한 · 업데이트 예정',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w800,
                     fontSize: 14,
                     color: AppColors.gray900,
@@ -881,7 +881,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                 Text(
                   '곧 북한 지역도 발자취에 담을 수 있어요',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w500,
                     fontSize: 12,
                     color: AppColors.gray500,
@@ -943,7 +943,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
               Text(
                 _groupDisplayName(group),
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 14,
                   color: AppColors.gray900,
@@ -956,7 +956,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
               Text(
                 '$done/${keys.length}',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w600,
                   fontSize: 12,
                   color: AppColors.gray400,
@@ -966,7 +966,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
               Text(
                 '$pct%',
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 13,
                   color: accent,
@@ -1034,7 +1034,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                         Text(
                           data.keyLabel[key] ?? key,
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight:
                                 selected ? FontWeight.w700 : FontWeight.w600,
                             fontSize: 12,
@@ -1089,7 +1089,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                         const Text(
                           '우리가 채운 지역',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
                             fontSize: 12,
                             color: AppColors.gray500,
@@ -1114,7 +1114,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                         Text(
                           '$done곳',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 24,
                             height: 1.0,
@@ -1125,7 +1125,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                         Text(
                           '/ $total곳',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
                             fontSize: 13,
                             color: AppColors.gray400,
@@ -1139,7 +1139,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
               Text(
                 '${(frac * 100).round()}%',
                 style: const TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
                   color: AppColors.primary,
@@ -1176,7 +1176,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
           hint,
           textAlign: TextAlign.center,
           style: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontSize: 12,
             color: AppColors.gray400,
           ),
@@ -1243,7 +1243,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                             label,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontFamily: 'Inter',
+                              fontFamily: 'Pretendard',
                               fontWeight: FontWeight.w700,
                               fontSize: 16,
                               color: AppColors.gray900,
@@ -1262,7 +1262,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                             child: Text(
                               _groupDisplayName(group),
                               style: TextStyle(
-                                fontFamily: 'Inter',
+                                fontFamily: 'Pretendard',
                                 fontWeight: FontWeight.w700,
                                 fontSize: 11,
                                 color: accent,
@@ -1276,7 +1276,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                     Text(
                       statusText,
                       style: TextStyle(
-                        fontFamily: 'Inter',
+                        fontFamily: 'Pretendard',
                         fontSize: 12,
                         color: colored ? accent : AppColors.gray500,
                       ),
@@ -1320,7 +1320,7 @@ class _KoreaMapScreenState extends State<KoreaMapScreen>
                 child: const Text(
                   '일기 보기',
                   style: TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: AppColors.white,

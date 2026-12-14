@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/di.dart';
+import '../../theme/card_style.dart';
+import '../../widgets/header_icon_button.dart';
 import '../../theme/colors.dart';
 import '../onboarding/code_input_screen.dart';
 import '../feedback/feedback_form_screen.dart';
@@ -14,7 +16,6 @@ import '../../features/app_config/models/app_config.dart';
 /// 디그팟 개인정보처리방침 호스팅 URL.
 const String _privacyPolicyUrl =
     'https://digpot.github.io/Digda-app/privacy-policy.html';
-
 
 class MyPageScreen extends StatefulWidget {
   const MyPageScreen({super.key});
@@ -71,38 +72,32 @@ class _MyPageScreenState extends State<MyPageScreen> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 8, 4),
               child: Row(
                 children: [
-                  GestureDetector(
+                  HeaderIconButton(
+                    icon: Icons.arrow_back_ios_new_rounded,
+                    tooltip: '뒤로',
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 14,
-                      color: AppColors.gray900,
-                    ),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 2),
                   const Text(
                     '마이페이지',
                     style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontWeight: FontWeight.w700,
-                      fontSize: 20,
+                      fontFamily: 'Pretendard',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 22,
+                      letterSpacing: -0.4,
                       color: AppColors.gray900,
                     ),
                   ),
                   const Spacer(),
                   const NotificationBellIcon(),
-                  const SizedBox(width: 16),
-                  GestureDetector(
-                    onTap: () => Navigator.of(context)
-                        .pushNamed('/privacy-settings'),
-                    child: const Icon(
-                      Icons.settings_outlined,
-                      size: 22,
-                      color: AppColors.gray700,
-                    ),
+                  HeaderIconButton(
+                    icon: Icons.settings_outlined,
+                    tooltip: '설정',
+                    onTap: () =>
+                        Navigator.of(context).pushNamed('/privacy-settings'),
                   ),
                 ],
               ),
@@ -152,8 +147,8 @@ class _MyPageScreenState extends State<MyPageScreen> {
                         icon: Icons.block_rounded,
                         iconColor: AppColors.primary,
                         label: '차단 사용자 관리',
-                        onTap: () => Navigator.of(context)
-                            .pushNamed('/blocked-users'),
+                        onTap: () =>
+                            Navigator.of(context).pushNamed('/blocked-users'),
                       ),
                     ]),
                     const SizedBox(height: 20),
@@ -207,7 +202,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                         trailing: Text(
                           _appVersion.isEmpty ? '' : 'v$_appVersion',
                           style: const TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w400,
                             fontSize: 13,
                             color: AppColors.gray400,
@@ -265,17 +260,9 @@ class _MyPageScreenState extends State<MyPageScreen> {
     final imageUrl = profile?.profileImage;
     final initial = name.isNotEmpty ? name[0] : '';
     return Container(
-      margin: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFFFF1ED), Color(0xFFFDF5FB)],
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.gray100),
-      ),
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      padding: const EdgeInsets.all(20),
+      decoration: softCard(radius: 24),
       child: Row(
         children: [
           GestureDetector(
@@ -286,7 +273,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                   width: 64,
                   height: 64,
                   decoration: BoxDecoration(
-                    color: AppColors.white,
+                    color: AppColors.primary.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                     border: Border.all(color: AppColors.white, width: 2),
                     boxShadow: [
@@ -343,7 +330,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                 Text(
                   name.isEmpty ? '사용자' : name,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w700,
                     fontSize: 18,
                     color: AppColors.gray900,
@@ -356,8 +343,8 @@ class _MyPageScreenState extends State<MyPageScreen> {
                 GestureDetector(
                   onTap: () => Navigator.of(context).pushNamed('/titles'),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 9, vertical: 5),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                     decoration: BoxDecoration(
                       color: AppColors.primary.withValues(alpha: 0.10),
                       borderRadius: BorderRadius.circular(9),
@@ -371,7 +358,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                         Text(
                           '칭호를 확인해보세요',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w700,
                             fontSize: 12,
                             color: AppColors.primary,
@@ -386,14 +373,13 @@ class _MyPageScreenState extends State<MyPageScreen> {
                 ),
                 const SizedBox(height: 7),
                 GestureDetector(
-                  onTap: () =>
-                      Navigator.of(context).pushNamed('/edit-profile'),
+                  onTap: () => Navigator.of(context).pushNamed('/edit-profile'),
                   child: const Row(
                     children: [
                       Text(
                         '프로필 편집',
                         style: TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w400,
                           fontSize: 13,
                           color: AppColors.gray500,
@@ -428,7 +414,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
       child: Text(
         initial,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 24,
           color: AppColors.primary,
@@ -439,11 +425,11 @@ class _MyPageScreenState extends State<MyPageScreen> {
 
   Widget _buildSectionLabel(String label) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
       child: Text(
         label,
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 13,
           color: AppColors.gray500,
@@ -467,12 +453,9 @@ class _MyPageScreenState extends State<MyPageScreen> {
       }
     }
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.gray100),
-      ),
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      clipBehavior: Clip.antiAlias,
+      decoration: softCard(radius: 22),
       child: Column(children: children),
     );
   }
@@ -490,7 +473,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             children: [
               Container(
@@ -508,7 +491,7 @@ class _MyPageScreenState extends State<MyPageScreen> {
                 child: Text(
                   label,
                   style: const TextStyle(
-                    fontFamily: 'Inter',
+                    fontFamily: 'Pretendard',
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
                     color: AppColors.gray900,

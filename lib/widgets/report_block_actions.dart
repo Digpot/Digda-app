@@ -35,7 +35,7 @@ Future<bool> showReportSheet(
       title: const Text(
         '정말 신고할까요?',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 17,
           color: AppColors.gray900,
@@ -44,7 +44,7 @@ Future<bool> showReportSheet(
       content: const Text(
         '허위·악의적 신고를 반복하면 신고자 본인이\n이용 제한 등 불이익을 받을 수 있어요.\n신중하게 신고해주세요.',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 14,
           height: 1.5,
@@ -57,7 +57,7 @@ Future<bool> showReportSheet(
           child: const Text(
             '취소',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 14,
               color: AppColors.gray500,
@@ -69,7 +69,7 @@ Future<bool> showReportSheet(
           child: const Text(
             '신고하기',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 14,
               color: AppColors.primary,
@@ -128,7 +128,7 @@ Future<bool> confirmBlockUser(
       title: const Text(
         '이 사용자를 차단할까요?',
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 17,
           color: AppColors.gray900,
@@ -137,7 +137,7 @@ Future<bool> confirmBlockUser(
       content: Text(
         "'$userName' 님의 모든 일기·댓글·일정이\n내 화면에서 보이지 않게 돼요.\n차단은 마이페이지에서 해제할 수 있어요.",
         style: const TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontWeight: FontWeight.w400,
           fontSize: 14,
           color: AppColors.gray700,
@@ -149,7 +149,7 @@ Future<bool> confirmBlockUser(
           child: const Text(
             '취소',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w600,
               fontSize: 14,
               color: AppColors.gray500,
@@ -161,7 +161,7 @@ Future<bool> confirmBlockUser(
           child: const Text(
             '차단하기',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 14,
               color: AppColors.primary,
@@ -221,7 +221,7 @@ class _ReportReasonSheet extends StatelessWidget {
           const Text(
             '신고 사유를 선택해주세요',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 18,
               color: AppColors.gray900,
@@ -231,7 +231,7 @@ class _ReportReasonSheet extends StatelessWidget {
           const Text(
             '신고하면 검토 후 조치되며, 해당 콘텐츠는 회원님께 바로 숨겨져요.',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 13,
               color: AppColors.gray500,
@@ -250,7 +250,7 @@ class _ReportReasonSheet extends StatelessWidget {
                       child: Text(
                         reason.label,
                         style: const TextStyle(
-                          fontFamily: 'Inter',
+                          fontFamily: 'Pretendard',
                           fontWeight: FontWeight.w500,
                           fontSize: 15,
                           color: AppColors.gray900,

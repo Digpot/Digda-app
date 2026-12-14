@@ -233,7 +233,7 @@ class KoreaBasePainter extends CustomPainter {
       text: const TextSpan(
         text: text,
         style: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Pretendard',
           fontSize: 21,
           fontWeight: FontWeight.w800,
           height: 1.0,
@@ -474,7 +474,7 @@ class KoreaOverlayPainter extends CustomPainter {
         text: TextSpan(
           text: text,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontSize: fontSize,
             fontWeight: FontWeight.w800,
             height: 1.0,
@@ -493,7 +493,7 @@ class KoreaOverlayPainter extends CustomPainter {
         text: TextSpan(
           text: text,
           style: TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Pretendard',
             fontSize: fontSize,
             fontWeight: FontWeight.w800,
             height: 1.0,

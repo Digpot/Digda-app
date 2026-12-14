@@ -92,7 +92,7 @@ class CharacterDikoIntroScreen extends StatelessWidget {
                 '모찌의 새로운 친구\n디코가 등장했어요!',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w800,
                   fontSize: 22,
                   height: 1.3,
@@ -132,7 +132,7 @@ class CharacterDikoIntroScreen extends StatelessWidget {
                 '디코는 모찌의 조력자예요.\n레벨업이나 성장 시스템은 없지만,\n모찌의 곁에서 늘 함께 해줄 거예요.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontFamily: 'Inter',
+                  fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
                   height: 1.6,
@@ -156,7 +156,7 @@ class CharacterDikoIntroScreen extends StatelessWidget {
                   child: const Text(
                     '디코와 인사하기',
                     style: TextStyle(
-                      fontFamily: 'Inter',
+                      fontFamily: 'Pretendard',
                       fontWeight: FontWeight.w700,
                       fontSize: 16,
                     ),

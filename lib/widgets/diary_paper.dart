@@ -177,7 +177,7 @@ String formatDiaryTimestamp(DateTime t) {
 /// `_RuledText` / `_RuledTextField` / 측정용 TextPainter 가 동일한 메트릭을
 /// 공유해야 줄 위치가 어긋나지 않는다. 한 곳에서만 정의한다.
 const TextStyle diaryContentTextStyle = TextStyle(
-  fontFamily: 'Inter',
+  fontFamily: 'Pretendard',
   fontWeight: FontWeight.w400,
   fontSize: DiaryStyle.contentFontSize,
   height: DiaryStyle.contentLineHeight,
@@ -185,7 +185,7 @@ const TextStyle diaryContentTextStyle = TextStyle(
 );
 
 const StrutStyle diaryContentStrutStyle = StrutStyle(
-  fontFamily: 'Inter',
+  fontFamily: 'Pretendard',
   fontSize: DiaryStyle.contentFontSize,
   height: DiaryStyle.contentLineHeight,
   forceStrutHeight: true,
@@ -451,7 +451,7 @@ class _DiaryImageCropSheetState extends State<DiaryImageCropSheet> {
           const Text(
             '사진 편집',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w700,
               fontSize: 17,
               color: AppColors.gray900,
@@ -461,7 +461,7 @@ class _DiaryImageCropSheetState extends State<DiaryImageCropSheet> {
           const Text(
             '핀치로 확대/축소, 드래그로 위치 조정',
             style: TextStyle(
-              fontFamily: 'Inter',
+              fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
               fontSize: 13,
               color: AppColors.gray500,
@@ -517,7 +517,7 @@ class _DiaryImageCropSheetState extends State<DiaryImageCropSheet> {
                         child: Text(
                           '다른 사진',
                           style: TextStyle(
-                            fontFamily: 'Inter',
+                            fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w600,
                             fontSize: 15,
                             color: AppColors.gray700,
@@ -550,7 +550,7 @@ class _DiaryImageCropSheetState extends State<DiaryImageCropSheet> {
                             : const Text(
                                 '확인',
                                 style: TextStyle(
-                                  fontFamily: 'Inter',
+                                  fontFamily: 'Pretendard',
                                   fontWeight: FontWeight.w600,
                                   fontSize: 15,
                                   color: AppColors.white,
