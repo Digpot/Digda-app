@@ -82,7 +82,7 @@ class _MaintenanceDialogState extends State<_MaintenanceDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: const Row(
+      title: Row(
         children: [
           Icon(Icons.construction_rounded, color: AppColors.primary, size: 22),
           SizedBox(width: 8),

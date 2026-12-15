@@ -121,7 +121,7 @@ class _VideoDownloadDialogState extends State<_VideoDownloadDialog> {
               const SizedBox(height: 4),
               Text(
                 '$percent%',
-                style: const TextStyle(
+                style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 32,
                     color: AppColors.primary),

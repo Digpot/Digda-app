@@ -1250,7 +1250,7 @@ class _StatusCard extends StatelessWidget {
               alignment: Alignment.centerLeft,
               widthFactor: state.progress.clamp(0.0, 1.0),
               child: Container(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [Color(0xFFFF9A86), AppColors.primary],
                   ),
@@ -1317,7 +1317,7 @@ class _ErrorRetry extends StatelessWidget {
             const SizedBox(height: 16),
             TextButton(
               onPressed: onRetry,
-              child: const Text(
+              child: Text(
                 '다시 시도',
                 style: TextStyle(
                   fontFamily: 'Pretendard',
@@ -1422,9 +1422,9 @@ class _CharacterInfoSheet extends StatelessWidget {
                     ),
                   );
                 },
-                icon: const Icon(Icons.auto_stories_outlined,
+                icon: Icon(Icons.auto_stories_outlined,
                     size: 18, color: AppColors.primary),
-                label: const Text(
+                label: Text(
                   '모찌 소개 다시 보기',
                   style: TextStyle(
                     fontFamily: 'Pretendard',
@@ -1435,7 +1435,7 @@ class _CharacterInfoSheet extends StatelessWidget {
                 ),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 13),
-                  side: const BorderSide(color: AppColors.primary, width: 1.5),
+                  side: BorderSide(color: AppColors.primary, width: 1.5),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -1489,7 +1489,7 @@ class _MochiCaptureCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               'Lv. ${state.level}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Pretendard',
                 fontWeight: FontWeight.w700,
                 fontSize: 14,

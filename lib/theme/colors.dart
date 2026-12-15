@@ -4,17 +4,13 @@ import 'season.dart';
 class AppColors {
   AppColors._();
 
-  // Primary
-  static const Color primary = kWinterSeason ? Color(0xFFD63D4E) : Color(0xFFFF6B6B); // 메인 빨강(겨울: 베리 레드)
-  static const Color primaryDark = kWinterSeason ? Color(0xFFB4293A) : Color(0xFFFF4D4D); // 삭제/위험 빨강
+  // Primary — 시즌(어드민 설정)에 따라 바뀐다. 화면용이며 데이터로 저장하지 말 것.
+  static Color get primary => SeasonPalette.of(Season.current).primary; // 메인 빨강
+  static Color get primaryDark => SeasonPalette.of(Season.current).primaryDark; // 삭제/위험 빨강
 
   // 히어로 그라데이션 / 강조 카드
-  static const List<Color> heroGradient = kWinterSeason
-      ? [Color(0xFFE4616A), Color(0xFFC53347), Color(0xFF85203A)]
-      : [Color(0xFFFF9A76), Color(0xFFFF6B6B), Color(0xFFF9527F)];
-  static const List<Color> inkCardGradient = kWinterSeason
-      ? [Color(0xFF1F5240), Color(0xFF12352A)]
-      : [Color(0xFF232A38), Color(0xFF141922)];
+  static List<Color> get heroGradient => SeasonPalette.of(Season.current).heroGradient;
+  static List<Color> get inkCardGradient => SeasonPalette.of(Season.current).inkCardGradient;
 
   // Accent
   static const Color blue = Color(0xFF60A5FA);           // 투두리스트 파랑
@@ -42,7 +38,7 @@ class AppColors {
   static const Color black = Color(0xFF000000);
   static const Color kakaoText = Color(0xFF3C1E1E);      // 카카오 텍스트
   static const Color inputHint = Color(0xFF888888);       // 일기 입력 힌트
-  static const Color sundayRed = primary;                  // 일요일 빨강 = primary
+  static Color get sundayRed => primary;                  // 일요일 빨강 = primary
 
   // Background
   static const Color scaffoldBg = Color(0xFFFFFFFF);      // 기본 배경 흰색

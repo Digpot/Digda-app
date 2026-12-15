@@ -110,7 +110,7 @@ class _SocialLoginScreenState extends State<SocialLoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
+                Text(
                   'DIGITAL  GROUP  POCKET',
                   style: TextStyle(
                     fontFamily: 'Pretendard',

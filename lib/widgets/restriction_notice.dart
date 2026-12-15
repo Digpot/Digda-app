@@ -27,7 +27,7 @@ class RestrictionNotice extends StatelessWidget {
                 color: AppColors.primary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.lock_outline_rounded,
+              child: Icon(Icons.lock_outline_rounded,
                   size: 36, color: AppColors.primary),
             ),
             const SizedBox(height: 16),

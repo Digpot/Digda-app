@@ -24,7 +24,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
   final Map<int, dynamic> _answers = {};
   final Map<int, TextEditingController> _textControllers = {};
 
-  static const LinearGradient _heroGradient = LinearGradient(
+  static LinearGradient get _heroGradient => LinearGradient(
     colors: [AppColors.primary, Color(0xFFFF9E7D)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -429,7 +429,7 @@ class _FeedbackFormScreenState extends State<FeedbackFormScreen> {
         ),
         children: [
           if (q.required)
-            const TextSpan(
+            TextSpan(
               text: '  *',
               style: TextStyle(color: AppColors.primary, fontSize: 15.5),
             ),

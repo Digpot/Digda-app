@@ -182,7 +182,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 colors: [Color(0xFFFF9A9E), AppColors.primary],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -464,7 +464,7 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
                 }
               }
             },
-            child: const Text(
+            child: Text(
               '로그아웃',
               style: TextStyle(
                 fontFamily: 'Pretendard',

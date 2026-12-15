@@ -28,7 +28,7 @@ class DiaryStyle {
 
   // ── 강조/포인트 ──────────────────────────────────────────────
   /// 메인 핑크 (primary 와 통일)
-  static const Color accent = AppColors.primary;
+  static Color get accent => AppColors.primary;
 
   /// 옅은 핑크 — 칩/뱃지 배경
   static const Color accentSoft = Color(0xFFFFEDED);

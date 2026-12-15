@@ -12,7 +12,7 @@ import '../../../theme/colors.dart';
 const Color gameSurface = Color(0xFFF7F8FA);
 
 /// 강조 그라디언트 — 주요 버튼/포커스 요소에 공통으로 쓴다.
-const LinearGradient gamePrimaryGradient = LinearGradient(
+LinearGradient get gamePrimaryGradient => LinearGradient(
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
   colors: [Color(0xFFFF8A7A), AppColors.primary],
@@ -155,14 +155,15 @@ class GamePill extends StatelessWidget {
   const GamePill({
     super.key,
     required this.label,
-    this.color = AppColors.primary,
+    Color? color,
     this.icon,
     this.solid = false,
     this.fontSize = 12,
-  });
+  }) : _color = color;
 
   final String label;
-  final Color color;
+  final Color? _color;
+  Color get color => _color ?? AppColors.primary;
   final IconData? icon;
 
   /// true 면 색을 꽉 채우고 흰 글씨.
