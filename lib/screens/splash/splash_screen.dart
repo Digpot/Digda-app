@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/di.dart';
 import '../../theme/colors.dart';
 import '../../theme/season.dart';
 import '../../widgets/winter/winter_decor.dart';
 import '../../theme/text_styles.dart';
+import '../../widgets/season_logo.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -102,11 +102,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SvgPicture.asset(
-                      'assets/svg/logo.svg',
-                      width: 96,
-                      height: 99,
-                    ),
+                    const SeasonLogo(width: 96, height: 99),
                     const SizedBox(height: 22),
                     const Text(
                       '디그팟',
