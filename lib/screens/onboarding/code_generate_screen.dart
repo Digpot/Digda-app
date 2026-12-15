@@ -109,7 +109,7 @@ class _CodeGenerateScreenState extends State<CodeGenerateScreen> {
                       child: Center(
                         child: Text(
                           code,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Pretendard',
                             fontWeight: FontWeight.w800,
                             fontSize: 36,

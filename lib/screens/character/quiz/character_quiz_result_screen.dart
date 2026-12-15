@@ -165,7 +165,7 @@ class _CharacterQuizResultScreenState extends State<CharacterQuizResultScreen>
                         ),
                         child: Row(
                           children: [
-                            const Icon(Icons.lightbulb_outline,
+                            Icon(Icons.lightbulb_outline,
                                 color: AppColors.primary, size: 18),
                             const SizedBox(width: 8),
                             Expanded(

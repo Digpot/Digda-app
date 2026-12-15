@@ -61,7 +61,7 @@ class _NoticeBannerState extends State<NoticeBanner>
               color: AppColors.primary.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Icons.campaign_rounded,
+            child: Icon(Icons.campaign_rounded,
                 size: 18, color: AppColors.primary),
           ),
           const SizedBox(width: 10),

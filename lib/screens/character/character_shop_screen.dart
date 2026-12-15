@@ -675,7 +675,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
         children: [
           Row(
             children: [
-              const Icon(Icons.workspace_premium_rounded,
+              Icon(Icons.workspace_premium_rounded,
                   size: 18, color: AppColors.primary),
               const SizedBox(width: 6),
               const Text(
@@ -749,7 +749,7 @@ class _CharacterShopScreenState extends State<CharacterShopScreen>
                                   top: 2,
                                   child: Container(
                                     padding: const EdgeInsets.all(2),
-                                    decoration: const BoxDecoration(
+                                    decoration: BoxDecoration(
                                       color: AppColors.primary,
                                       shape: BoxShape.circle,
                                     ),
@@ -1387,7 +1387,7 @@ class _ErrorRetry extends StatelessWidget {
             const SizedBox(height: 16),
             TextButton(
               onPressed: onRetry,
-              child: const Text(
+              child: Text(
                 '다시 시도',
                 style: TextStyle(
                   fontFamily: 'Pretendard',

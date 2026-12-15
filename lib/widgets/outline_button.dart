@@ -4,18 +4,20 @@ import '../theme/colors.dart';
 class AppOutlineButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
-  final Color borderColor;
-  final Color textColor;
+  final Color? _borderColor;
+  final Color? _textColor;
+  Color get borderColor => _borderColor ?? AppColors.primary;
+  Color get textColor => _textColor ?? AppColors.primary;
   final double height;
 
   const AppOutlineButton({
     super.key,
     required this.text,
     this.onPressed,
-    this.borderColor = AppColors.primary,
-    this.textColor = AppColors.primary,
+    Color? borderColor,
+    Color? textColor,
     this.height = 52,
-  });
+  }) : _borderColor = borderColor, _textColor = textColor;
 
   @override
   Widget build(BuildContext context) {

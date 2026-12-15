@@ -23,7 +23,7 @@ class _App extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: false,
         fontFamily: 'Pretendard',
-        colorScheme: const ColorScheme.light(primary: AppColors.primary),
+        colorScheme: ColorScheme.light(primary: AppColors.primary),
         scaffoldBackgroundColor: AppColors.white,
       ),
       home: const _Home(),

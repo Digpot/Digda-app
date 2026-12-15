@@ -2,6 +2,7 @@ import 'package:digda/core/format/color_hex.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../core/di.dart';
+import '../../core/text/keep_all.dart';
 import '../../core/format/money.dart';
 import '../../core/network/error_message.dart';
 import '../../features/block/models/block_models.dart';
@@ -238,7 +239,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                 showErrorDialog(context, errorMessageOf(e));
               }
             },
-            child: const Text(
+            child: Text(
               '삭제',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -464,7 +465,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
             const SizedBox(height: 12),
             TextButton(
               onPressed: _load,
-              child: const Text(
+              child: Text(
                 '다시 시도',
                 style: TextStyle(
                   fontFamily: 'Pretendard',
@@ -851,7 +852,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
   }
 
   Color _avatarColor(int i) {
-    const palette = [
+    final palette = [
       AppColors.primary,
       AppColors.blue,
       AppColors.green,
@@ -962,7 +963,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
                 color: AppColors.primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(4),
               ),
-              child: const Text(
+              child: Text(
                 '나',
                 style: TextStyle(
                   fontFamily: 'Pretendard',
@@ -1100,7 +1101,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
               ),
               const SizedBox(height: 2),
               Text(
-                c.text,
+                keepAllWords(c.text),
                 style: const TextStyle(
                   fontFamily: 'Pretendard',
                   fontWeight: FontWeight.w400,
@@ -1266,7 +1267,7 @@ class _ScheduleDetailScreenState extends State<ScheduleDetailScreen> {
             child: Container(
               width: 40,
               height: 40,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.primary,
                 shape: BoxShape.circle,
               ),
@@ -1401,7 +1402,7 @@ class _AddExpenseHint extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(

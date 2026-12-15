@@ -132,7 +132,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
+            child: Text(
               '확인',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -301,7 +301,7 @@ class _CreateDiaryScreenState extends State<CreateDiaryScreen> {
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 borderSide:
-                                    const BorderSide(color: AppColors.primary),
+                                    BorderSide(color: AppColors.primary),
                               ),
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 16,

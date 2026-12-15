@@ -219,7 +219,7 @@ class AppTextStyles {
     color: AppColors.gray700,
   );
 
-  static const TextStyle calendarEvent = TextStyle(
+  static TextStyle get calendarEvent => TextStyle(
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w400,
     fontSize: 9,
@@ -238,7 +238,7 @@ class AppTextStyles {
   );
 
   // Code display
-  static const TextStyle codeDisplay = TextStyle(
+  static TextStyle get codeDisplay => TextStyle(
     fontFamily: _fontFamily,
     fontWeight: FontWeight.w700,
     fontSize: 34,

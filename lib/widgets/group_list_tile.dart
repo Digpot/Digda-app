@@ -108,7 +108,7 @@ class GroupListTile extends StatelessWidget {
                             color: AppColors.primary.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: const Text(
+                          child: Text(
                             '삭제 예정',
                             style: TextStyle(
                               fontFamily: 'Pretendard',
@@ -137,7 +137,7 @@ class GroupListTile extends StatelessWidget {
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        const Icon(Icons.schedule_rounded,
+                        Icon(Icons.schedule_rounded,
                             size: 13, color: AppColors.primary),
                         const SizedBox(width: 4),
                         if (deleteScheduledAt != null)
@@ -146,7 +146,7 @@ class GroupListTile extends StatelessWidget {
                             onExpired: onCountdownExpired,
                           )
                         else
-                          const Text(
+                          Text(
                             '24시간 내 복구 가능',
                             style: TextStyle(
                               fontFamily: 'Pretendard',
@@ -295,7 +295,7 @@ class _DeleteCountdownTextState extends State<_DeleteCountdownText> {
         : '${_format(_remaining)} 후 자동 삭제';
     return Text(
       label,
-      style: const TextStyle(
+      style: TextStyle(
         fontFamily: 'Pretendard',
         fontWeight: FontWeight.w500,
         fontSize: 12,

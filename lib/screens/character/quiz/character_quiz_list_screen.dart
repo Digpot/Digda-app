@@ -1142,7 +1142,7 @@ class _CategoryChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
           fontSize: 11,
@@ -1238,7 +1238,7 @@ class _ErrorRetry extends StatelessWidget {
             const SizedBox(height: 16),
             TextButton(
               onPressed: onRetry,
-              child: const Text(
+              child: Text(
                 '다시 시도',
                 style: TextStyle(
                   fontFamily: 'Pretendard',

@@ -119,13 +119,13 @@ class _CharacterStageTreeScreenState extends State<CharacterStageTreeScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.trending_up,
+                  Icon(Icons.trending_up,
                       color: AppColors.primary, size: 18),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       '다음 진화까지 $needed 레벨 남았어요',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
@@ -320,7 +320,7 @@ class _ErrorRetry extends StatelessWidget {
             const SizedBox(height: 16),
             TextButton(
               onPressed: onRetry,
-              child: const Text(
+              child: Text(
                 '다시 시도',
                 style: TextStyle(
                   fontFamily: 'Pretendard',

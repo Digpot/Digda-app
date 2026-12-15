@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/di.dart';
+import '../../core/text/keep_all.dart';
 import '../../core/network/error_message.dart';
 import '../../features/block/models/block_models.dart';
 import '../../features/common/models/common_models.dart';
@@ -26,7 +27,7 @@ class DiaryDetailScreen extends StatefulWidget {
 }
 
 class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
-  static const Color _coral = AppColors.primary;
+  static Color get _coral => AppColors.primary;
   static const Color _coralSoft = Color(0xFFFFEDED);
   static const Color _ink = Color(0xFF191F28);
   static const Color _sub = Color(0xFF4E5968);
@@ -358,7 +359,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
     );
   }
 
-  Widget _buildLoading() => const Center(
+  Widget _buildLoading() => Center(
         child: CircularProgressIndicator(color: _coral),
       );
 
@@ -804,7 +805,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
               author.profileImage),
           const SizedBox(height: 18),
           Text(
-            diary.content,
+            keepAllWords(diary.content),
             style: const TextStyle(
               fontFamily: 'Pretendard',
               fontWeight: FontWeight.w400,
@@ -1030,7 +1031,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
               padding: const EdgeInsets.only(bottom: 8),
               child: Row(
                 children: [
-                  const Icon(Icons.subdirectory_arrow_right_rounded,
+                  Icon(Icons.subdirectory_arrow_right_rounded,
                       size: 15, color: _coral),
                   const SizedBox(width: 6),
                   Expanded(
@@ -1038,7 +1039,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
                       '${_replyTarget!.createdBy.name}님에게 답글 남기는 중',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w600,
                         fontSize: 12,
@@ -1117,7 +1118,7 @@ class _DiaryDetailScreenState extends State<DiaryDetailScreen> {
             child: Container(
               width: 40,
               height: 40,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: _coral,
                 shape: BoxShape.circle,
               ),
@@ -1419,7 +1420,7 @@ class _CommentRow extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      comment.text,
+                      keepAllWords(comment.text),
                       style: const TextStyle(
                         fontFamily: 'Pretendard',
                         fontWeight: FontWeight.w500,

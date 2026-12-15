@@ -66,7 +66,7 @@ Future<bool> showReportSheet(
         ),
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(true),
-          child: const Text(
+          child: Text(
             '신고하기',
             style: TextStyle(
               fontFamily: 'Pretendard',
@@ -158,7 +158,7 @@ Future<bool> confirmBlockUser(
         ),
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(true),
-          child: const Text(
+          child: Text(
             '차단하기',
             style: TextStyle(
               fontFamily: 'Pretendard',

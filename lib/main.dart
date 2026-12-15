@@ -11,6 +11,7 @@ import 'core/config/env.dart';
 import 'core/di.dart';
 import 'core/push_service.dart';
 import 'firebase_options.dart';
+import 'theme/season.dart';
 
 Future<void> main() async {
   // iOS 흰 화면 방지 원칙: 첫 프레임(runApp)을 막을 수 있는 작업을 runApp 앞에
@@ -44,6 +45,8 @@ Future<void> main() async {
     // DI 는 화면들이 즉시 참조하므로 부팅에 필수(동기·비throw). 세션 복원은
     // 실패해도 로그인 화면부터 시작하면 되므로 감싼다.
     Di.bootstrap();
+    // 지난번 시즌 디자인으로 첫 프레임부터 그린다(서버 값은 스플래시에서 갱신).
+    await SeasonController.restore();
     try {
       await Di.authSession.hydrate();
     } catch (e) {

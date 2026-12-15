@@ -161,7 +161,15 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
             TextField(
               maxLength: 60,
               onChanged: (v) => title = v,
-              decoration: const InputDecoration(hintText: '제목 (선택)'),
+              decoration: InputDecoration(
+                hintText: '제목 (선택)',
+                filled: true,
+                fillColor: AppColors.gray50,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+              ),
             ),
             const Text(
               '용량이 크면 Wi-Fi 를 권장해요. 다 올라갈 때까지 다른 화면은 쓸 수 없어요.',
@@ -294,7 +302,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
     final vault = _vault;
     if (vault == null) {
       if (_error == null) {
-        return const Center(child: CircularProgressIndicator(color: AppColors.primary));
+        return Center(child: CircularProgressIndicator(color: AppColors.primary));
       }
       return Center(
         child: Column(
@@ -415,7 +423,7 @@ class _VideoVaultScreenState extends State<VideoVaultScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: AppColors.heroGradient,

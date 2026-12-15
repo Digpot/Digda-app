@@ -188,7 +188,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text(
+            child: Text(
               '삭제',
               style: TextStyle(
                 fontFamily: 'Pretendard',
@@ -504,7 +504,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
                               child: Container(
                                 width: 44,
                                 height: 44,
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   color: AppColors.primary,
                                   shape: BoxShape.circle,
                                 ),
@@ -547,7 +547,7 @@ class _TodoListScreenState extends State<TodoListScreen> {
           const SizedBox(height: 12),
           TextButton(
             onPressed: _load,
-            child: const Text(
+            child: Text(
               '다시 시도',
               style: TextStyle(
                 fontFamily: 'Pretendard',

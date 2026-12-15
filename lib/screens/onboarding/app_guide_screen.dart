@@ -25,7 +25,7 @@ class _AppGuideScreenState extends State<AppGuideScreen> {
 
   // 읽는 가이드 → 보는 가이드: 페이지마다 일러스트 1개 + 한 문장 가치.
   // 환영 → 그룹·초대 → 그림일기 → 일정 → 퀴즈·모찌 (5단계 흐름).
-  final List<_GuidePageData> _pages = const [
+  final List<_GuidePageData> _pages = [
     _GuidePageData(
       illo: _Illo.welcome,
       accent: AppColors.primary,
