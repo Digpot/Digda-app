@@ -47,6 +47,15 @@ List<Map<String, dynamic>> get _schedules => [
       _schedule('s4', '영화 보기', '#60A5FA', 0, time: '19:30', who: const [_me, _jun]),
       _schedule('s5', '헬스장', '#34D399', -2, time: '07:00', who: const [_me]),
       _schedule('s6', '송년회', '#FBBF24', 9, time: '19:00', who: const [_me, _mina, _jun, _sora]),
+      // 한 날에 일정 여러 개 — 3개는 다 보이고, 4개부터 "+N".
+      _schedule('s7', '브런치', '#60A5FA', -4, time: '10:00'),
+      _schedule('s8', '장보기', '#34D399', -4, time: '14:00'),
+      _schedule('s9', '케이크 픽업', '#FBBF24', -4, time: '17:00'),
+      _schedule('s10', '병원', '#A78BFA', -1, time: '09:00'),
+      _schedule('s11', '점심 약속', '#60A5FA', -1, time: '12:00'),
+      _schedule('s12', '카페', '#34D399', -1, time: '15:00'),
+      _schedule('s13', '저녁 외식', '#FF6B6B', -1, time: '18:00'),
+      _schedule('s14', '산책', '#FBBF24', -1, time: '21:00'),
     ];
 
 Map<String, dynamic> _diary(String id, String title, int dayOffset, int mood, Map<String, dynamic> by) => {
