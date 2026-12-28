@@ -532,9 +532,17 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     });
   }
 
-  /// 칸 높이 [rowHeight] 에 들어가는 일정 행 수(1~3).
-  static int _eventRowsFor(double rowHeight) =>
-      ((rowHeight - 28 - 18) / 18).floor().clamp(1, 3);
+  // ─── 월 달력 칸 치수 ─────────────────────────────────────────────────────────
+  // 한 칸 = 날짜(22) + 일정 3줄(줄당 15) + "+N"(12) = 79 → 최소 칸 높이 80.
+  // 2.6.1 에서 칸 높이에 맞춰 줄 수를 줄였더니(칸이 작으면 1줄) 일정이 2개만 돼도
+  // "+1" 로 숨어 불편했다. 그래서 줄 수는 3줄로 고정하고 막대를 슬림하게 줄여
+  // 보통 폰에서도 3개가 다 보이게 한다. 4번째부터 "+N".
+  static const int _monthMaxEvents = 3;
+  static const double _monthDateHeight = 22;
+  static const double _monthBarHeight = 14; // + 위 여백 1 = 줄 높이 15
+  static const double _monthRowHeight = _monthBarHeight + 1;
+  static const double _monthMoreHeight = 12;
+  static const double _monthMinCellHeight = 80;
 
   Widget _buildDayCell(
     DateTime day,
@@ -555,10 +563,8 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     //    행을 유지해 한 줄로 쭉 이어지고 제목도 구간당 한 번만 뜬다.
     //  · 단일 일정 = 그 날 비어 있는 가장 낮은 행부터 채워(컴팩션) 한산한 날에
     //    허위 "+N" 이 생기지 않게 한다.
-    // 칸 높이에 들어가는 만큼만 일정 행을 둔다(날짜 28 + 행당 18 + "+N" 18).
-    // 화면이 작아도 6주가 한 화면에 다 보이게 — 예전엔 3행 고정(칸 최소 100)이라
-    // 배너·카드 여백이 더해지면 달력이 화면을 넘어 스크롤해야 했다.
-    final int maxEvents = _eventRowsFor(rowHeight);
+    // 일정은 항상 3줄까지 보이고 4번째부터 "+N"(치수는 _monthMaxEvents 위 주석).
+    const int maxEvents = _monthMaxEvents;
     final weekSun = _weekSunday(day);
     final weekLane = isOutside
         ? <_Schedule, int>{}
@@ -601,15 +607,15 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
       height: rowHeight,
       child: Column(
         children: [
-          const SizedBox(height: 2),
+          const SizedBox(height: 1),
           if (circleBg != null)
             Container(
-              width: 24,
-              height: 24,
+              width: 20,
+              height: 20,
               decoration: BoxDecoration(
                 color: circleBg,
                 shape: squareHighlight ? BoxShape.rectangle : BoxShape.circle,
-                borderRadius: squareHighlight ? BorderRadius.circular(8) : null,
+                borderRadius: squareHighlight ? BorderRadius.circular(7) : null,
               ),
               child: Center(
                 child: Text(
@@ -625,7 +631,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
             )
           else
             SizedBox(
-              height: 24,
+              height: 20,
               child: Center(
                 child: Text(
                   '${day.day}',
@@ -638,7 +644,7 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                 ),
               ),
             ),
-          const SizedBox(height: 2),
+          const SizedBox(height: _monthDateHeight - 21),
           // 가계부 모드 — 일정 막대를 전부 걷어내고 그날 쓴 금액만 남긴다.
           if (_ledgerMode)
             _buildDayAmount(day, isOutside: isOutside)
@@ -647,8 +653,14 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
             // 막대가 인접 셀과 정확히 같은 높이에서 맞닿는다. 빈 행은 placeholder.
             for (int row = 0; row < maxEvents; row++)
               rowToSchedule[row] != null
-                  ? _buildMonthEventPill(day, rowToSchedule[row]!, cellWidth)
-                  : const SizedBox(height: 18),
+                  ? _buildMonthEventPill(
+                      day,
+                      rowToSchedule[row]!,
+                      cellWidth,
+                      barHeight: _monthBarHeight,
+                      fontSize: 10,
+                    )
+                  : const SizedBox(height: _monthRowHeight),
             // 오버플로우: 4번째부터 숨기고 "…"로 남은 개수 표시
             if (hasOverflow) _buildMorePill(hiddenCount),
           ],
@@ -693,15 +705,15 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
 
   Widget _buildMorePill(int count) {
     return Container(
-      height: 17,
-      margin: const EdgeInsets.only(top: 1, left: 2, right: 2),
+      height: _monthMoreHeight,
       alignment: Alignment.center,
       child: Text(
-        '⋯ +$count',
+        '+$count',
         style: const TextStyle(
           fontFamily: 'Pretendard',
           fontWeight: FontWeight.w700,
-          fontSize: 11,
+          fontSize: 10,
+          height: 1.1,
           color: AppColors.gray500,
         ),
       ),
@@ -709,8 +721,13 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
   }
 
   /// 현재 주(row) 내에서 이벤트가 차지하는 셀 수와 시작 오프셋 계산
+  ///
+  /// [month] 를 주면 그 달 밖 날짜(앞뒤 회색 칸)는 구간에서 뺀다. 월 달력은 회색 칸에
+  /// 일정을 그리지 않아서, 빼지 않으면 30~다음 달 1일 일정의 제목이 3칸 기준으로
+  /// 가운데 정렬돼 보이는 2칸에서 잘렸다.
   ({int span, int offsetFromStart}) _rowSpanInfo(
-      DateTime day, _Schedule schedule) {
+      DateTime day, _Schedule schedule,
+      {DateTime? month}) {
     final d = DateTime.utc(day.year, day.month, day.day);
     final s = DateTime.utc(
         schedule.start.year, schedule.start.month, schedule.start.day);
@@ -720,10 +737,21 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     // 이번 주 일요일~토요일
     final rowSunday = d.subtract(Duration(days: d.weekday % 7));
     final rowSaturday = rowSunday.add(const Duration(days: 6));
+    // 월 달력이면 회색 칸(다른 달)은 구간에서 뺀다.
+    final monthFirst =
+        month == null ? null : DateTime.utc(month.year, month.month, 1);
+    final monthLast =
+        month == null ? null : DateTime.utc(month.year, month.month + 1, 0);
+    final lo = (monthFirst != null && monthFirst.isAfter(rowSunday))
+        ? monthFirst
+        : rowSunday;
+    final hi = (monthLast != null && monthLast.isBefore(rowSaturday))
+        ? monthLast
+        : rowSaturday;
 
     // 이번 주 내 실제 보이는 구간
-    final visStart = s.isAfter(rowSunday) ? s : rowSunday;
-    final visEnd = e.isBefore(rowSaturday) ? e : rowSaturday;
+    final visStart = s.isAfter(lo) ? s : lo;
+    final visEnd = e.isBefore(hi) ? e : hi;
 
     final span = visEnd.difference(visStart).inDays + 1; // 셀 수
     final offsetFromStart = d.difference(visStart).inDays; // 현재 셀이 구간 시작에서 몇 번째
@@ -892,8 +920,12 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     // 주마다 한 번씩 표시된다.
     final bool isSunday = day.weekday == DateTime.sunday;
     final bool isSaturday = day.weekday == DateTime.saturday;
-    final bool runStart = schedule.isStartDay(day) || isSunday;
-    final bool runEnd = schedule.isEndDay(day) || isSaturday;
+    // 달의 첫날·마지막 날도 구간 끝(회색 칸엔 막대를 안 그리므로 둥글게 닫는다).
+    final bool isMonthFirst = day.day == 1;
+    final bool isMonthLast =
+        DateTime(day.year, day.month, day.day + 1).month != day.month;
+    final bool runStart = schedule.isStartDay(day) || isSunday || isMonthFirst;
+    final bool runEnd = schedule.isEndDay(day) || isSaturday || isMonthLast;
 
     // 제목은 '구간(run) 전체 폭'에 가운데 정렬하되, 셀마다 자기 위치의 슬라이스만
     // 클립해 그린다. 이렇게 해야 글자가 옆 칸으로 넘쳐 다음 칸 막대에 가려지지 않고,
@@ -903,7 +935,8 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
     // 준 바깥 여백(둥근 모서리용 2px)을 OverflowBox 가 같이 먹으면 칸마다 기준 폭이
     // 달라져 2일(2칸)짜리에서 가운데 글자가 어긋나 깨졌다. 그래서 배경 막대(여백·
     // 둥근 모서리)와 제목 레이어(여백 없는 셀 전체 폭)를 Stack 으로 분리한다.
-    final info = _rowSpanInfo(day, schedule); // span=구간 칸 수, offset=이 칸의 위치
+    final info = _rowSpanInfo(day, schedule,
+        month: _focusedDay); // span=구간 칸 수, offset=이 칸의 위치
     final int n = info.span;
     final int k = info.offsetFromStart;
     final double alignX = n <= 1 ? 0.0 : (2 * k / (n - 1) - 1);
@@ -1703,10 +1736,10 @@ class _ScheduleCalendarScreenState extends State<ScheduleCalendarScreen> {
                     if (_view == _CalView.week) {
                       return _buildWeekView(constraints);
                     }
-                    // 6주가 항상 한 화면에 들어가게 칸 높이를 가용 높이로 나눈다. 들어가는 일정 수는
-                    // 칸 높이에 맞춰 줄어든다(_eventRowsFor). 64 미만인 아주 작은 화면만 스크롤.
-                    final rowHeight =
-                        ((constraints.maxHeight - 24) / 6).clamp(64.0, 160.0);
+                    // 6주를 가용 높이로 나눈다. 일정 3줄 + "+N" 이 들어가는 80 보다 작아지는
+                    // 아주 작은 화면만 세로 스크롤.
+                    final rowHeight = ((constraints.maxHeight - 24) / 6)
+                        .clamp(_monthMinCellHeight, 160.0);
                     final cellWidth = constraints.maxWidth / 7;
                     final monthCalendar = TableCalendar(
                       firstDay: DateTime.utc(2020, 1, 1),

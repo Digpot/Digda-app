@@ -11,10 +11,11 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// ## 새 시즌(예: 설날) 추가하는 법
 /// 1. 여기 [Season] 에 값 추가 (`lunarNewYear('LUNAR_NEW_YEAR')`)
 /// 2. [SeasonPalette.of] 에 그 시즌 색 추가
-/// 3. 장식이 필요하면 `lib/widgets/season/` 아래에 위젯을 만들고
+/// 3. [Season.logoAsset] · [Season.logoSquareAsset] 에 그 시즌 로고 추가 (`assets/svg/`)
+/// 4. 장식이 필요하면 `lib/widgets/season/` 아래에 위젯을 만들고
 ///    `Season.current == Season.lunarNewYear` 일 때만 그리게 한다
 ///    (크리스마스 장식은 `lib/widgets/winter/winter_decor.dart`)
-/// 4. 서버 `SeasonTheme` enum · 어드민 선택지에 같은 코드를 추가
+/// 5. 서버 `SeasonTheme` enum · 어드민 선택지에 같은 코드를 추가
 enum Season {
   /// 기본 디자인(코랄).
   none('NONE'),
@@ -26,6 +27,18 @@ enum Season {
 
   /// 서버·어드민과 주고받는 코드.
   final String code;
+
+  /// 둥근 로고(스플래시·로그인·헤더). 기본은 코랄 활짝 모찌, 크리스마스는 그린 산타 모찌.
+  String get logoAsset => switch (this) {
+        Season.none => 'assets/svg/logo_basic.svg',
+        Season.christmas => 'assets/svg/logo.svg',
+      };
+
+  /// 각진 로고(그룹 기본 썸네일).
+  String get logoSquareAsset => switch (this) {
+        Season.none => 'assets/svg/logo_square_basic.svg',
+        Season.christmas => 'assets/svg/logo_square.svg',
+      };
 
   static Season fromCode(String? code) {
     final c = code?.trim().toUpperCase();

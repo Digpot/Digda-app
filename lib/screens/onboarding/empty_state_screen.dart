@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import '../../core/di.dart';
 import '../../core/network/error_message.dart';
 import '../../core/route_observer.dart';
@@ -8,6 +7,7 @@ import '../../theme/colors.dart';
 import '../../widgets/notification_bell_icon.dart';
 import '../../widgets/primary_button.dart';
 import '../../widgets/outline_button.dart';
+import '../../widgets/season_logo.dart';
 
 class EmptyStateScreen extends StatefulWidget {
   const EmptyStateScreen({super.key});
@@ -101,11 +101,7 @@ class _EmptyStateScreenState extends State<EmptyStateScreen>
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 children: [
-                  SvgPicture.asset(
-                    'assets/svg/logo.svg',
-                    width: 28,
-                    height: 29,
-                  ),
+                  const SeasonLogo(width: 28, height: 29),
                   const SizedBox(width: 8),
                   const Text(
                     '디그팟',
