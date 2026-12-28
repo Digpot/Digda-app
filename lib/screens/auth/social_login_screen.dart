@@ -10,6 +10,7 @@ import '../../theme/colors.dart';
 import '../../widgets/winter/winter_decor.dart';
 import '../../theme/text_styles.dart';
 import '../../widgets/app_dialog.dart';
+import '../../widgets/season_logo.dart';
 
 class SocialLoginScreen extends StatefulWidget {
   const SocialLoginScreen({super.key});
@@ -81,11 +82,7 @@ class _SocialLoginScreenState extends State<SocialLoginScreen> {
               children: [
                 const Spacer(flex: 2),
                 // 스플래시 화면과 동일한 로고·문구 블록.
-                SvgPicture.asset(
-                  'assets/svg/logo.svg',
-                  width: 96,
-                  height: 99,
-                ),
+                const SeasonLogo(width: 96, height: 99),
                 const SizedBox(height: 22),
                 const Text(
                   '디그팟',
